@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Language, INDUSTRY_BADGES } from '../content';
 import { BenefitsShowcase, AudiencePanels } from './HomeInteractive';
 import { PageId } from './Header';
@@ -11,18 +10,7 @@ interface HomePageProps {
   onSelectService?: (serviceName: string) => void;
 }
 
-const SectionLabel: React.FC<{ index: string; children: React.ReactNode; dark?: boolean }> = ({ index, children, dark }) => (
-  <p className={`flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] ${dark ? 'text-white/55' : 'text-ink-muted'}`}>
-    <span className={dark ? 'text-white' : 'text-ink'}>{index}</span>
-    <span className={`h-px w-8 ${dark ? 'bg-white/30' : 'bg-rule'}`} aria-hidden="true" />
-    {children}
-  </p>
-);
-
 export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
-  // Doubled so the marquee loops seamlessly.
-  const marquee = [...INDUSTRY_BADGES, ...INDUSTRY_BADGES];
-
   return (
     <div className="page-enter">
       {/* 1. HERO */}
@@ -31,11 +19,8 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       {/* 2. FIVE HIGHLIGHTS */}
       <section className="bg-paper py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-8 mb-14 lg:mb-20">
-            <div className="lg:col-span-4">
-              <SectionLabel index="01">{lang === 'es' ? 'Qué aporto' : 'What I bring'}</SectionLabel>
-            </div>
-            <h2 className="lg:col-span-8 text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
+          <div className="mb-14 lg:mb-20">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
               {lang === 'es'
                 ? 'Simular antes de construir: decisiones de diseño respaldadas por datos.'
                 : 'Simulate before you build: design decisions backed by data.'}
@@ -46,32 +31,21 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. SOFTWARE — black band with marquee */}
-      <section className="bg-pine-deep text-white py-20 lg:py-24 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-12">
-          <SectionLabel index="02" dark>{lang === 'es' ? 'Herramientas de cálculo' : 'Calculation tools'}</SectionLabel>
-        </div>
-
-        <div className="relative" aria-hidden="true">
-          <div className="marquee-track flex w-max items-center">
-            {marquee.map((s, i) => (
-              <span key={i} className="flex items-center">
-                <span className="px-8 lg:px-12 text-5xl sm:text-6xl lg:text-7xl font-light tracking-[-0.03em] text-white/90 whitespace-nowrap">
-                  {s.name}
-                </span>
-                <span className="w-2 h-2 rounded-full bg-emerald shrink-0" />
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-16">
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-8 border-t border-white/15">
+      {/* 3. SOFTWARE — black band, typographic list */}
+      <section className="bg-pine-deep text-white py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] max-w-3xl">
+            {lang === 'es' ? 'Las herramientas con las que calculo.' : 'The tools I calculate with.'}
+          </h2>
+          <ul className="mt-14 lg:mt-20 border-t border-white/20">
             {INDUSTRY_BADGES.map((s) => (
-              <li key={s.name} className="py-6 border-b border-white/15 flex items-baseline justify-between gap-6">
-                <span className="text-lg">{s.name}</span>
+              <li
+                key={s.name}
+                className="py-5 sm:py-6 border-b border-white/20 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-8"
+              >
+                <span className="text-3xl sm:text-5xl font-light tracking-[-0.03em]">{s.name}</span>
                 {lang === 'es' && s.description && (
-                  <span className="text-sm text-white/55 text-right">{s.description}</span>
+                  <span className="text-sm sm:text-base text-white/55 sm:text-right">{s.description}</span>
                 )}
               </li>
             ))}
@@ -82,11 +56,8 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       {/* 4. WHO IT IS FOR */}
       <section className="bg-paper py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-8 mb-14 lg:mb-20">
-            <div className="lg:col-span-4">
-              <SectionLabel index="03">{lang === 'es' ? 'Para quién' : 'Who it is for'}</SectionLabel>
-            </div>
-            <h2 className="lg:col-span-8 text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
+          <div className="mb-14 lg:mb-20">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
               {lang === 'es'
                 ? 'Soluciones técnicas para cada agente de la edificación.'
                 : 'Technical solutions for every building stakeholder.'}
@@ -106,10 +77,9 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('contacto')}
-            className="self-start lg:self-auto inline-flex items-center gap-3 bg-ink text-white hover:bg-emerald px-7 py-4 text-sm font-medium transition-colors cursor-pointer"
+            className="self-start lg:self-auto inline-flex items-center bg-ink text-white hover:bg-emerald px-7 py-4 text-sm font-medium transition-colors cursor-pointer"
           >
-            {lang === 'es' ? 'Contactar' : 'Contact'}
-            <ArrowRight className="w-4 h-4" />
+            {lang === 'es' ? 'Cuéntame tu proyecto' : 'Tell me about your project'}
           </button>
         </div>
       </section>

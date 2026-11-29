@@ -66,18 +66,17 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, lang, on
         <div className="h-full px-8 sm:px-10 pt-28 pb-10 flex flex-col">
           <nav aria-label={lang === 'es' ? 'Menú principal' : 'Main menu'} className="flex-1">
             <ul className="space-y-3 sm:space-y-5">
-              {MENU.map((item, i) => (
+              {MENU.map((item) => (
                 <li key={item.id}>
                   <button
                     type="button"
                     tabIndex={open ? 0 : -1}
                     onClick={() => go(item.id)}
                     aria-current={activePage === item.id ? 'page' : undefined}
-                    className={`group flex items-baseline gap-5 text-left cursor-pointer text-4xl sm:text-5xl font-light tracking-[-0.03em] transition-colors ${
+                    className={`group flex items-center gap-4 text-left cursor-pointer text-4xl sm:text-5xl font-light tracking-[-0.03em] transition-colors ${
                       activePage === item.id ? 'text-white' : 'text-white/55 hover:text-white'
                     }`}
                   >
-                    <span className="font-mono text-xs text-white/40 tracking-normal">{String(i + 1).padStart(2, '0')}</span>
                     {item[lang]}
                     {activePage === item.id && <span className="w-2.5 h-2.5 rounded-full bg-emerald self-center" aria-hidden="true" />}
                   </button>
@@ -95,11 +94,11 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, lang, on
                   tabIndex={open ? 0 : -1}
                   onClick={() => onLanguageChange(l)}
                   aria-pressed={lang === l}
-                  className={`px-3 py-1.5 uppercase cursor-pointer transition-colors ${
+                  className={`px-3 py-1.5 cursor-pointer transition-colors ${
                     lang === l ? 'bg-white text-ink' : 'text-white/60 hover:text-white'
                   }`}
                 >
-                  {l}
+                  {l.toUpperCase()}
                 </button>
               ))}
             </div>

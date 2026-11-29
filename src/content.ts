@@ -152,8 +152,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Sustainable Design & Efficiency'
     },
     badge: {
-      es: 'Bioclimatismo · Passivhaus',
-      en: 'Bioclimatic · Passivhaus'
+      es: 'Bioclimatismo, Passivhaus',
+      en: 'Bioclimatic, Passivhaus'
     },
     description: {
       es: 'Consultoría de anteproyecto para optimizar forma, orientación, envolvente, huecos, protecciones solares, iluminación natural y ventilación natural, con criterios de diseño pasivo y Passivhaus.',
@@ -171,7 +171,7 @@ export const SERVICES: ServiceItem[] = [
         'Natural ventilation, passive comfort and Passivhaus standards'
       ]
     },
-    software: 'DesignBuilder · EnergyPlus · Radiance'
+    software: 'DesignBuilder, EnergyPlus, Radiance'
   },
   {
     id: 'certificaciones-oficiales',
@@ -184,8 +184,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Official Certifications'
     },
     badge: {
-      es: 'LEED · BREEAM · WELL · ICAEN',
-      en: 'LEED · BREEAM · WELL · ICAEN'
+      es: 'LEED, BREEAM, WELL, ICAEN',
+      en: 'LEED, BREEAM, WELL, ICAEN'
     },
     description: {
       es: 'Modelización energética, térmica, lumínica y de flujo de aire para certificación y verificación de desempeño, incluyendo CEE oficial para el registro en el ICAEN, y evidencias de simulación para BREEAM ES, LEED y WELL.',
@@ -203,7 +203,7 @@ export const SERVICES: ServiceItem[] = [
         'Computational Fluid Dynamics (CFD) and WELL thermal comfort'
       ]
     },
-    software: 'TeKton 3D · EnergyPlus · Radiance · CFD'
+    software: 'TeKton 3D, EnergyPlus, Radiance, CFD'
   },
   {
     id: 'rehabilitacion-energetica',
@@ -216,8 +216,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Energy Renovation'
     },
     badge: {
-      es: 'Digital Twin · ROI',
-      en: 'Digital Twin · Payback'
+      es: 'Digital Twin, ROI',
+      en: 'Digital Twin, Payback'
     },
     description: {
       es: 'Modelo del edificio existente calibrado con consumos reales cuando existan datos suficientes. Comparación paramétrica de mejoras de envolvente, instalaciones y control para priorizar paquetes de intervención.',
@@ -235,7 +235,7 @@ export const SERVICES: ServiceItem[] = [
         'Detailed energy savings, CAPEX/OPEX budgets and payback periods'
       ]
     },
-    software: 'EnergyPlus · DesignBuilder · Python'
+    software: 'EnergyPlus, DesignBuilder, Python'
   },
   {
     id: 'instalaciones-renovables',
@@ -248,8 +248,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Renewable Installations'
     },
     badge: {
-      es: 'Solar FV · Aerotermia · Geotermia',
-      en: 'PV Solar · Aerothermal · Geothermal'
+      es: 'Solar FV, Aerotermia, Geotermia',
+      en: 'PV Solar, Aerothermal, Geothermal'
     },
     description: {
       es: 'Dimensionamiento técnico-económico a partir de demanda y perfiles horarios. Comparación de alternativas, autoconsumo, cobertura renovable, ahorro y desarrollo de proyecto cuando sea necesario.',
@@ -267,7 +267,7 @@ export const SERVICES: ServiceItem[] = [
         'Renewable hybrids, bespoke building solutions and green hydrogen'
       ]
     },
-    software: 'Simulación horaria · Perfiles horarios · Autoconsumo'
+    software: 'Simulación horaria, Perfiles horarios, Autoconsumo'
   },
   {
     id: 'huella-de-carbono',
@@ -280,8 +280,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Carbon Footprint'
     },
     badge: {
-      es: 'One Click LCA · Carbono Embebido',
-      en: 'One Click LCA · Embodied Carbon'
+      es: 'One Click LCA, Carbono Embebido',
+      en: 'One Click LCA, Embodied Carbon'
     },
     description: {
       es: 'Modelo ACV del edificio mediante One Click LCA para cuantificar carbono embebido por etapas del ciclo de vida, localizar partidas críticas y comparar materiales y sistemas constructivos con menor impacto.',
@@ -299,7 +299,7 @@ export const SERVICES: ServiceItem[] = [
         'Comparative benchmarking of low-carbon structural and envelope materials'
       ]
     },
-    software: 'One Click LCA · Bases Ecoinvent / ITeC'
+    software: 'One Click LCA, Bases Ecoinvent / ITeC'
   }
 ];
 
@@ -389,8 +389,8 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
       en: 'Simulation, Comfort & Technical Evidence'
     },
     badge: {
-      es: 'LEED · BREEAM · WELL · ICAEN',
-      en: 'LEED · BREEAM · WELL · ICAEN'
+      es: 'LEED, BREEAM, WELL, ICAEN',
+      en: 'LEED, BREEAM, WELL, ICAEN'
     },
     description: {
       es: 'Modelización computacional avanzada tridimensional para la justificación rigurosa de sellos ambientales internacionales y exigencias normativas oficiales. Empleo EnergyPlus para la simulación energética y térmica horaria (8.760 h/año), Radiance para el cálculo óptico de luz natural útil (sDA y ASE) y herramientas CFD para dinámica de fluidos y velocidades de aire interior. Proporciono toda la documentación reglamentaria del CEE oficial para el registro en el ICAEN y registros autonómicos.',
@@ -420,24 +420,24 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
     },
     certEvidence: {
       es: [
-        'BREEAM® · SyB1 Confort visual: Simulación de luz natural y comprobación del desempeño.',
-        'BREEAM® · SyB2 Calidad del aire interior: Cálculos de ventilación y análisis del comportamiento del aire cuando el alcance lo requiera.',
-        'BREEAM® · SyB3 Confort térmico: Simulación térmica, temperaturas operativas y evaluación de confort en espacios ocupados.',
-        'BREEAM® · ENE1 Eficiencia Energética: Modelización energética dinámica y análisis de demanda, consumo y estrategias de mejora.',
-        'LEED® · EQ Credit: Daylight: Simulación de luz natural útil, cálculo de autonomía espacial de luz natural (sDA) y exposición solar anual (ASE) para optimizar la iluminación diurna minimizando el deslumbramiento.',
-        'LEED® · EQ Credit: Thermal Comfort: Evaluación cuantitativa de confort térmico dinámico y temperaturas operativas según los criterios del estándar ASHRAE 55.',
-        'LEED® · EA Credit: Optimize Energy Performance: Modelización energética comparativa mediante ASHRAE 90.1 Appendix G (Performance Rating Method) frente al edificio de referencia para justificar la reducción de consumo y maximizar créditos.',
+        'BREEAM®, SyB1 Confort visual: Simulación de luz natural y comprobación del desempeño.',
+        'BREEAM®, SyB2 Calidad del aire interior: Cálculos de ventilación y análisis del comportamiento del aire cuando el alcance lo requiera.',
+        'BREEAM®, SyB3 Confort térmico: Simulación térmica, temperaturas operativas y evaluación de confort en espacios ocupados.',
+        'BREEAM®, ENE1 Eficiencia Energética: Modelización energética dinámica y análisis de demanda, consumo y estrategias de mejora.',
+        'LEED®, EQ Credit: Daylight: Simulación de luz natural útil, cálculo de autonomía espacial de luz natural (sDA) y exposición solar anual (ASE) para optimizar la iluminación diurna minimizando el deslumbramiento.',
+        'LEED®, EQ Credit: Thermal Comfort: Evaluación cuantitativa de confort térmico dinámico y temperaturas operativas según los criterios del estándar ASHRAE 55.',
+        'LEED®, EA Credit: Optimize Energy Performance: Modelización energética comparativa mediante ASHRAE 90.1 Appendix G (Performance Rating Method) frente al edificio de referencia para justificar la reducción de consumo y maximizar créditos.',
         'WELL v2: Verificación cuantitativa de confort térmico T01/T02 y cálculo de iluminación natural y acceso a la luz diurna L06.',
         'CEE Oficial: Archivos de cálculo oficiales y tramitación administrativa completa para el registro en el ICAEN y registros autonómicos.'
       ],
       en: [
-        'BREEAM® · Hea 01 Visual comfort: Daylight simulation and performance verification.',
-        'BREEAM® · Hea 02 Indoor air quality: Ventilation calculations and airflow analysis as required by scope.',
-        'BREEAM® · Hea 04 Thermal comfort: Thermal simulation, operative temperatures, and occupied zone comfort assessment.',
-        'BREEAM® · Ene 01 Energy efficiency: Dynamic energy modeling, demand/consumption analysis, and improvement strategies.',
-        'LEED® · EQ Credit: Daylight: Spatial daylight autonomy (sDA) and annual sunlight exposure (ASE) simulation to maximize daylight while avoiding glare.',
-        'LEED® · EQ Credit: Thermal Comfort: Quantitative thermal comfort modeling and operative temperatures following ASHRAE Standard 55.',
-        'LEED® · EA Credit: Optimize Energy Performance: Comparative whole-building energy modeling using ASHRAE 90.1 Appendix G (Performance Rating Method) against the baseline building to prove energy savings and maximize points.',
+        'BREEAM®, Hea 01 Visual comfort: Daylight simulation and performance verification.',
+        'BREEAM®, Hea 02 Indoor air quality: Ventilation calculations and airflow analysis as required by scope.',
+        'BREEAM®, Hea 04 Thermal comfort: Thermal simulation, operative temperatures, and occupied zone comfort assessment.',
+        'BREEAM®, Ene 01 Energy efficiency: Dynamic energy modeling, demand/consumption analysis, and improvement strategies.',
+        'LEED®, EQ Credit: Daylight: Spatial daylight autonomy (sDA) and annual sunlight exposure (ASE) simulation to maximize daylight while avoiding glare.',
+        'LEED®, EQ Credit: Thermal Comfort: Quantitative thermal comfort modeling and operative temperatures following ASHRAE Standard 55.',
+        'LEED®, EA Credit: Optimize Energy Performance: Comparative whole-building energy modeling using ASHRAE 90.1 Appendix G (Performance Rating Method) against the baseline building to prove energy savings and maximize points.',
         'WELL v2: Quantitative thermal comfort modeling T01/T02 and daylight access calculations L06.',
         'Official EPC: Mandatory regulatory calculation models and full documentation for registration in ICAEN and regional boards.'
       ]
@@ -509,8 +509,8 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
       en: 'Renewable Systems: Design & Engineering'
     },
     badge: {
-      es: 'Solar FV · Aerotermia · Geotermia · Biomasa',
-      en: 'Solar PV · Heat Pumps · Geothermal · Biomass'
+      es: 'Solar FV, Aerotermia, Geotermia, Biomasa',
+      en: 'Solar PV, Heat Pumps, Geothermal, Biomass'
     },
     description: {
       es: 'Diseño, cálculo y dimensionamiento técnico-económico de sistemas de generación renovable de alta eficiencia, partiendo de la curva horaria real de demanda térmica y eléctrica del activo. Diseño todas estas tipologías de instalaciones: solar fotovoltaica en cubierta y fachada para autoconsumo individual o colectivo, aerotermia y bombas de calor de alta eficiencia, geotermia de baja entalpía con campo de captación cerrado, calderas y redes de biomasa, sistemas híbridos centralizados y almacenamiento electroquímico o térmico. Desarrollo los balances de cobertura horaria, esquemas de principio y memorias de dimensionamiento para proyecto.',
@@ -557,8 +557,8 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
       en: 'Carbon Footprint & Life Cycle Assessment'
     },
     badge: {
-      es: 'One Click LCA · EN 15978',
-      en: 'One Click LCA · EN 15978'
+      es: 'One Click LCA, EN 15978',
+      en: 'One Click LCA, EN 15978'
     },
     description: {
       es: 'Evaluación integral del ciclo de vida del edificio (Whole Building LCA) bajo normativa europea EN 15978 e ISO 14040/44 mediante software especializado One Click LCA. Cuantifico con exactitud matemática el carbono embebido en las fases de producto (A1-A3), construcción (A4-A5), uso y mantenimiento (B1-B5) y fin de vida (C1-C4). Identifico los elementos con mayor impacto de la estructura y la envolvente, prescribiendo alternativas de bajo carbono respaldadas por Declaraciones Ambientales de Producto (DAP / EPD) con trazabilidad verificable.',
@@ -620,8 +620,8 @@ export const VALUES: ValueCard[] = [
       en: 'My methodology integrates advanced AI tools such as Claude, Google AI Studio, and NotebookLM, combined with technical workflow automation and custom scripts, drastically accelerating delivery times while ensuring maximum physical and regulatory rigor.'
     },
     highlight: {
-      es: 'Automatizaciones IA · Claude & Google AI Studio · NotebookLM',
-      en: 'AI Automations · Claude & Google AI Studio · NotebookLM'
+      es: 'Automatizaciones IA, Claude & Google AI Studio, NotebookLM',
+      en: 'AI Automations, Claude & Google AI Studio, NotebookLM'
     }
   },
   {
@@ -639,8 +639,8 @@ export const VALUES: ValueCard[] = [
       en: '4 years of specialized technical experience in building energy certification, advanced photovoltaic system engineering, electrical infrastructure sizing, and multidisciplinary project management.'
     },
     highlight: {
-      es: '4 años de experiencia · Residencial & Terciario · Modelos Validados',
-      en: '4 years experience · Residential & Commercial · Validated Models'
+      es: '4 años de experiencia, Residencial & Terciario, Modelos Validados',
+      en: '4 years experience, Residential & Commercial, Validated Models'
     }
   },
   {
@@ -658,8 +658,8 @@ export const VALUES: ValueCard[] = [
       en: 'Complete transparency in every calculation and simulation. All results are fully verifiable through detailed technical reports, open 3D model sources, and continuous engineering support across all project stages.'
     },
     highlight: {
-      es: 'Resultados auditables · Informes ejecutivos · Soporte continuo',
-      en: 'Auditable results · Executive reports · Continuous support'
+      es: 'Resultados auditables, Informes ejecutivos, Soporte continuo',
+      en: 'Auditable results, Executive reports, Continuous support'
     }
   }
 ];
@@ -922,8 +922,8 @@ export const FOOTER_CONTENT: FooterContent = {
   },
   ourStory: {
     title: {
-      es: 'Nuestra Historia · Elirbea',
-      en: 'Our Story · Elirbea'
+      es: 'Nuestra Historia, Elirbea',
+      en: 'Our Story, Elirbea'
     },
     desc: {
       es: 'Elirbea nace de la confluencia entre la ingeniería industrial rigurosa, la arquitectura bioclimática y la analítica computacional avanzada. Con 4 años de experiencia técnica modelizando activos singulares, fundé Elirbea para ofrecer una herramienta de precisión matemática: simular antes de construir para diseñar los edificios del mañana.',

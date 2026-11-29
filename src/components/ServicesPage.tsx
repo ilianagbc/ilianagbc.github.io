@@ -100,7 +100,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-rule/70">
-                    <span className="text-xs font-mono text-ink-muted">
+                    <span className="text-xs text-ink-muted">
                       {service.software}
                     </span>
                   </div>

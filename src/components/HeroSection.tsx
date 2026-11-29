@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Language, LocalizedString } from '../content';
 import { PageId } from './Header';
 
@@ -14,29 +13,29 @@ interface HeroSlide {
   zoom: number;
 }
 
-// Casa VUEL (own project): south façade, north façade and interior.
+// Casa VUEL (own project): night views of both façades and the interior.
 const SLIDES: HeroSlide[] = [
   {
     word: { es: 'Diseñar', en: 'Design' },
-    caption: { es: 'Casa VUEL · arquitectura bioclimática en madera', en: 'Casa VUEL · bioclimatic timber architecture' },
-    image: 'images/proyectos/vuel-fachada-sur.jpg',
-    alt: { es: 'Casa VUEL: fachada sur con galería acristalada y jardín', en: 'Casa VUEL: south façade with glazed gallery and garden' },
-    position: '50% 45%',
+    caption: { es: 'Casa VUEL, vivienda bioclimática de madera en Sant Cugat', en: 'Casa VUEL, a bioclimatic timber house in Sant Cugat' },
+    image: 'images/proyectos/vuel-sur-noche.jpg',
+    alt: { es: 'Casa VUEL de noche: fachada sur con galería acristalada iluminada', en: 'Casa VUEL at night: south façade with the lit glazed gallery' },
+    position: '50% 55%',
     zoom: 1,
   },
   {
     word: { es: 'Verificar', en: 'Verify' },
-    caption: { es: 'Passivhaus Classic · calefacción 3,12 kWh/m²a', en: 'Passivhaus Classic · heating 3.12 kWh/m²a' },
-    image: 'images/proyectos/portada-vuel-norte.jpg',
-    alt: { es: 'Casa VUEL: fachada norte con celosía vegetal y muro de piedra', en: 'Casa VUEL: north façade with planted screen and stone wall' },
-    position: '50% 40%',
+    caption: { es: 'Demanda de calefacción de 3,12 kWh/m²a, dentro de Passivhaus Classic', en: 'Heating demand of 3.12 kWh/m²a, within Passivhaus Classic' },
+    image: 'images/proyectos/vuel-norte-noche.jpg',
+    alt: { es: 'Casa VUEL de noche: fachada norte con celosía de madera y muro de piedra', en: 'Casa VUEL at night: north façade with timber screen and stone wall' },
+    position: '50% 45%',
     zoom: 1,
   },
   {
     word: { es: 'Optimizar', en: 'Optimise' },
-    caption: { es: 'Interior de madera con luz natural', en: 'Timber interior with natural light' },
-    image: 'images/proyectos/portada-vuel-interior.jpg',
-    alt: { es: 'Casa VUEL: salón, comedor y cocina en madera', en: 'Casa VUEL: timber living, dining and kitchen' },
+    caption: { es: 'Luz natural cenital y madera en el interior', en: 'Top light and timber inside' },
+    image: 'images/proyectos/vuel-interior.jpg',
+    alt: { es: 'Casa VUEL: salón, comedor y cocina con lucernarios y madera', en: 'Casa VUEL: living, dining and kitchen with rooflights and timber' },
     position: '50% 50%',
     zoom: 1,
   },
@@ -111,10 +110,9 @@ export const HeroSection: React.FC<{ lang: Language; onNavigate: (page: PageId) 
                 <button
                   type="button"
                   onClick={() => onNavigate('contacto')}
-                  className="inline-flex items-center gap-2 bg-white text-ink hover:bg-white/85 px-6 py-3 rounded-none text-sm font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center bg-white text-ink hover:bg-white/85 px-6 py-3 rounded-none text-sm font-medium transition-colors cursor-pointer"
                 >
-                  {lang === 'es' ? 'Contactar' : 'Contact'}
-                  <ArrowRight className="w-4 h-4" />
+                  {lang === 'es' ? 'Cuéntame tu proyecto' : 'Tell me about your project'}
                 </button>
                 <button
                   type="button"
@@ -138,7 +136,7 @@ export const HeroSection: React.FC<{ lang: Language; onNavigate: (page: PageId) 
                 <div key={i} className={`flex flex-col ${align}`}>
                   {/* caption sits right above its own word */}
                   <p
-                    className={`font-mono text-[11px] sm:text-xs text-white/80 mb-3 min-h-[2.5em] flex items-end transition-[opacity,transform] duration-500 ${
+                    className={`text-xs sm:text-sm text-white/80 mb-3 max-w-[30ch] min-h-[2.5em] flex items-end transition-[opacity,transform] duration-500 ${
                       on ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                     }`}
                     aria-live={on ? 'polite' : undefined}

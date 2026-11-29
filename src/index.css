@@ -3,21 +3,20 @@
 @theme {
   --font-display: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Elirbea palette: black & white, green only as an occasional accent.
      Token names are kept from the original design so every page picks them up. */
   --color-plaster: #ffffff;      /* page background */
   --color-paper: #ffffff;        /* surfaces */
-  --color-mist: #f3f3f1;         /* light grey bands */
-  --color-pine: #0b0b0b;         /* primary: near-black */
+  --color-mist: #ede9e1;         /* stone, from the Casa VUEL wall: quiet bands */
+  --color-pine: #000000;         /* primary: black */
   --color-pine-deep: #000000;    /* darkest surfaces (footer, hero) */
   --color-emerald: #1e7a4d;      /* accent green (sparingly) */
   --color-emerald-soft: #eef4f0;
   --color-brass: #8a8a86;        /* neutral accent */
-  --color-brass-soft: #f3f3f1;
-  --color-ink: #0b0b0b;
-  --color-ink-muted: #6b6b68;
+  --color-brass-soft: #ede9e1;
+  --color-ink: #000000;
+  --color-ink-muted: #66645f;
   --color-rule: #e4e4e1;
 }
 
@@ -106,17 +105,6 @@
   scrollbar-width: none;
 }
 
-/* Software marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee 40s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
 
 /* Small entrance animation for swapped content */
 @keyframes fadeUp {

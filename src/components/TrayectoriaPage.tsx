@@ -176,7 +176,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
               {selectedModalValue.detail[lang]}
             </p>
 
-            <div className="pt-4 border-t border-rule text-xs font-mono text-emerald">
+            <div className="pt-4 border-t border-rule text-sm text-emerald">
               {selectedModalValue.highlight[lang]}
             </div>
           </div>
