@@ -25,16 +25,16 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
                 onNavigate('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center text-left cursor-pointer rounded-md"
+              className="inline-flex items-center text-left cursor-pointer rounded-none"
             >
-              <div className="bg-paper rounded-md px-3.5 py-2">
+              <span className="flex items-center gap-3">
                 <img
-                  src="/logo.png"
-                  alt="IBNB — Green Building Energy Analysis"
-                  className="h-8 w-auto object-contain"
-                  referrerPolicy="no-referrer"
+                  src={`${import.meta.env.BASE_URL}logo-symbol-white.png`}
+                  alt=""
+                  className="h-9 w-auto"
                 />
-              </div>
+                <span className="text-2xl font-medium tracking-[0.08em] text-white">ELIRBEA</span>
+              </span>
             </button>
 
             <p className="text-sm text-white/70 leading-relaxed max-w-xs">
@@ -43,18 +43,18 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
 
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href="mailto:ilianagbc@gmail.com"
-                className="w-9 h-9 rounded-md bg-white/8 border border-white/12 hover:bg-emerald hover:border-emerald flex items-center justify-center text-white/85 hover:text-white transition-colors"
-                title="Email: ilianagbc@gmail.com"
-                aria-label="Email: ilianagbc@gmail.com"
+                href="mailto:info@elirbea.com"
+                className="w-9 h-9 rounded-none bg-white/8 border border-white/12 hover:bg-emerald hover:border-emerald flex items-center justify-center text-white/85 hover:text-white transition-colors"
+                title="Email: info@elirbea.com"
+                aria-label="Email: info@elirbea.com"
               >
                 <Mail className="w-4 h-4" />
               </a>
               <a
-                href="https://www.linkedin.com/in/iliana-gbc"
+                href="https://www.linkedin.com/in/ilianabartis"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-md bg-white/8 border border-white/12 hover:bg-emerald hover:border-emerald flex items-center justify-center text-white/85 hover:text-white transition-colors"
+                className="w-9 h-9 rounded-none bg-white/8 border border-white/12 hover:bg-emerald hover:border-emerald flex items-center justify-center text-white/85 hover:text-white transition-colors"
                 title="LinkedIn Profile"
                 aria-label="LinkedIn Profile"
               >
@@ -94,12 +94,23 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
               <li>
                 <button
                   onClick={() => {
+                    onNavigate('proyectos');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  {lang === 'es' ? 'Proyectos' : 'Projects'}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => {
                     onNavigate('contacto');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  {lang === 'es' ? 'Contacto directo' : 'Direct contact'}
+                  {lang === 'es' ? 'Contacto' : 'Contact'}
                 </button>
               </li>
             </ul>
@@ -128,9 +139,8 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
 
         {/* Bottom Legal / Copyright Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-white/55 gap-3">
-          <p>© {new Date().getFullYear()} IBNB green building energy analysis. {lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}</p>
+          <p>© {new Date().getFullYear()} Elirbea. {lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}</p>
           <div className="flex items-center gap-5">
-            <span>UPC ETSEIB Alumni</span>
             <span>Barcelona, Spain</span>
           </div>
         </div>

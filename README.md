@@ -1,9 +1,18 @@
-# IBNB · Green Building Energy Analysis
+# Elirbea
 
-Web de IBNB: simulación energética computacional, gemelos digitales y certificaciones
-(LEED, BREEAM, WELL) para la descarbonización de la edificación. Bilingüe (ES / EN).
+Web de Elirbea: simulación energética, certificación ambiental (LEED, BREEAM, WELL) y
+descarbonización de edificios. Bilingüe (ES / EN).
 
-Publicada en **https://ilianagbc.github.io**
+Publicada en **https://elirbea.com** con Cloudflare Workers.
+
+## Estructura
+
+| Ruta | Qué es |
+|---|---|
+| `src/content.ts` | Textos (ES/EN): servicios, metodología, FAQ, formación |
+| `src/projects.ts`, `src/services.ts` | Proyectos y servicios (ES/EN) |
+| `src/components/` | Páginas: Inicio, Servicios, Proyectos, Trayectoria y Contacto |
+| `wrangler.jsonc` | Configuración de Cloudflare |
 
 ## Desarrollo local
 
@@ -11,23 +20,20 @@ Requisitos: Node.js 20 o superior.
 
 ```bash
 npm install
-npm run dev       # http://localhost:3000
-npm run lint      # comprobación de tipos
-npm run build     # genera dist/
+npm run dev        # solo la web (http://localhost:3000); el formulario no guarda
+npm run lint       # comprobación de tipos
+npm run build      # genera dist/
 ```
-
-## Estructura
-
-- `src/content.ts` — textos (ES/EN), servicios y formación.
-- `src/components/` — páginas: Inicio, Servicios, Trayectoria, Contacto, cabecera y pie.
-- `public/` — logo y favicon. `npm run logo` los regenera desde `scripts/generate-logo.cjs`.
 
 ## Formulario de contacto
 
-El formulario envía los datos a un Google Apps Script (URL en `src/components/ContactPage.tsx`).
+El formulario envía los datos a un Google Apps Script que los guarda en una hoja de cálculo
+(URL en `src/components/ContactPage.tsx`). Incluye un campo trampa para bots.
 
 ## Despliegue
 
-Cada push a `main` construye la web y la publica en GitHub Pages mediante
-`.github/workflows/deploy.yml`. En *Settings → Pages* del repositorio, la fuente debe ser
-**GitHub Actions**.
+Workers Builds (Cloudflare conectado a este repositorio) construye y despliega en cada push a `main`:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- El nombre del Worker en Cloudflare debe coincidir con `name` en `wrangler.jsonc` (`ilianagbc-github-io`).

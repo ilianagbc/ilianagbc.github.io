@@ -1,3 +1,4 @@
+import { Backdrop } from './Backdrop';
 import React, { useState, FormEvent } from 'react';
 import {
   Mail,
@@ -7,7 +8,8 @@ import {
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
-import { Language, SERVICES } from '../content';
+import { Language } from '../content';
+import { SERVICES } from '../services';
 
 interface ContactPageProps {
   lang: Language;
@@ -33,6 +35,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
   const [emailError, setEmailError] = useState('');
+  // Honeypot: hidden from people, bots tend to fill it in.
+  const [honeypot, setHoneypot] = useState('');
 
   const projectTypes = [
     { id: 'terciario', es: 'Terciario / Oficinas / Dotacional', en: 'Commercial / Offices / Institutional' },
@@ -80,14 +84,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     };
 
     try {
-      // Envío a Google Apps Script con mode 'no-cors' para salvar redirecciones cruzadas de Google
+      // Honeypot filled: a bot. Pretend success and send nothing.
+      if (honeypot) {
+        setFormStatus('success');
+        return;
+      }
+      // Google Apps Script (writes to the contact spreadsheet). no-cors: the
+      // response is opaque, so only network errors can be detected.
       await fetch('https://script.google.com/macros/s/AKfycbwqCjh6ag-l_VABxTJw_u52kn9Yqf096NhIUlnvZ6Jf3X-YmkaZsXNoM5_ffmZT_xoV5A/exec', {
         method: 'POST',
         mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify(payload)
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, idioma: lang })
       });
 
       setFormStatus('success');
@@ -107,16 +115,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   const fieldClasses =
-    'w-full px-3.5 py-2.5 rounded-md border border-rule bg-plaster/50 focus:bg-paper focus:border-emerald focus:ring-2 focus:ring-emerald/15 text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors';
+    'w-full px-3.5 py-2.5 rounded-none border border-rule bg-plaster/50 focus:bg-paper focus:border-emerald focus:ring-2 focus:ring-emerald/15 text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors';
 
   return (
     <div className="page-enter">
 
       {/* Page Intro */}
-      <section className="bg-paper border-b border-rule py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-paper border-b border-rule py-12 lg:py-16">
+        <Backdrop src="images/web/barcelona-skyline.jpg" position="50% 50%" opacity={0.9} />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <h1 className="font-display text-3xl sm:text-5xl font-bold text-pine tracking-[-0.03em] leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
               {lang === 'es' ? '¿Cómo puedo ayudarte?' : 'How can I help you?'}
             </h1>
             <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
@@ -136,12 +145,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             {/* Left Column: Direct Info (5 cols) */}
             <div className="lg:col-span-5 space-y-5">
 
-              <div className="bg-pine text-white p-7 rounded-lg space-y-5">
+              <div className="bg-pine text-white p-7 rounded-none space-y-5">
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-[#7dd3a5] block">
                     {lang === 'es' ? 'Asesoría directa' : 'Direct advisory'}
                   </span>
-                  <h2 className="font-display font-bold text-2xl text-white leading-snug">
+                  <h2 className="font-display font-medium text-2xl text-white leading-snug">
                     {lang === 'es' ? 'Trato directo conmigo' : 'Direct contact with me'}
                   </h2>
                 </div>
@@ -162,53 +171,40 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <span>{lang === 'es' ? 'Modelos abiertos y transparentes' : 'Open and transparent model sources'}</span>
                   </div>
                 </div>
-              </div>
 
-              <div className="bg-paper rounded-lg border border-rule divide-y divide-rule">
-                <a
-                  href="mailto:ilianagbc@gmail.com"
-                  className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
-                >
-                  <div className="w-9 h-9 rounded-md bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-ink-muted block">Email</span>
-                    <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      ilianagbc@gmail.com
+                <div className="border-t border-white/15 pt-5 space-y-4">
+                  <a href="mailto:info@elirbea.com" className="flex items-center gap-4 group">
+                    <span className="w-10 h-10 border border-white/25 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-ink transition-colors">
+                      <Mail className="w-4 h-4" />
                     </span>
-                  </div>
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/iliana-gbc"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
-                >
-                  <div className="w-9 h-9 rounded-md bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
-                    <Linkedin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-ink-muted block">LinkedIn</span>
-                    <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      linkedin.com/in/iliana-gbc
+                    <span>
+                      <span className="block text-xs text-white/55">Email</span>
+                      <span className="text-[15px] group-hover:underline underline-offset-4">info@elirbea.com</span>
                     </span>
-                  </div>
-                </a>
+                  </a>
+                  <a href="https://www.linkedin.com/in/ilianabartis" target="_blank" rel="noreferrer" className="flex items-center gap-4 group">
+                    <span className="w-10 h-10 border border-white/25 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-ink transition-colors">
+                      <Linkedin className="w-4 h-4" />
+                    </span>
+                    <span>
+                      <span className="block text-xs text-white/55">LinkedIn</span>
+                      <span className="text-[15px] group-hover:underline underline-offset-4">linkedin.com/in/ilianabartis</span>
+                    </span>
+                  </a>
+                </div>
               </div>
 
             </div>
 
             {/* Right Column: Form Surface (7 cols) */}
-            <div className="lg:col-span-7 bg-paper rounded-lg border border-rule p-6 sm:p-9">
+            <div className="lg:col-span-7 relative bg-paper rounded-none border border-rule p-6 sm:p-9">
 
               {formStatus === 'success' ? (
                 <div className="py-10 text-center space-y-4">
                   <div className="w-12 h-12 bg-emerald-soft text-emerald rounded-full flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-pine">
+                  <h3 className="font-display font-medium text-2xl text-pine">
                     {lang === 'es' ? 'Consulta enviada con éxito' : 'Inquiry sent successfully'}
                   </h3>
                   <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
@@ -220,7 +216,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setFormStatus('idle')}
-                      className="px-5 py-2.5 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-none text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
                     >
                       {lang === 'es' ? 'Enviar otra consulta' : 'Send another inquiry'}
                     </button>
@@ -231,19 +227,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="w-12 h-12 bg-red-50 text-red-700 rounded-full flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-pine">
+                  <h3 className="font-display font-medium text-2xl text-pine">
                     {lang === 'es' ? 'No se pudo enviar el mensaje' : 'Could not send message'}
                   </h3>
                   <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
                     {lang === 'es'
-                      ? 'Ha ocurrido un problema al enviar el formulario. Por favor, inténtalo de nuevo o escríbeme directamente a ilianagbc@gmail.com.'
-                      : 'An error occurred while submitting the form. Please try again or email me directly at ilianagbc@gmail.com.'}
+                      ? 'Ha ocurrido un problema al enviar el formulario. Por favor, inténtalo de nuevo o escríbeme directamente a info@elirbea.com.'
+                      : 'An error occurred while submitting the form. Please try again or email me directly at info@elirbea.com.'}
                   </p>
                   <div className="pt-2">
                     <button
                       type="button"
                       onClick={() => setFormStatus('idle')}
-                      className="px-5 py-2.5 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-none text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
                     >
                       {lang === 'es' ? 'Reintentar' : 'Try again'}
                     </button>
@@ -251,6 +247,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+                    <label>
+                      Website
+                      <input type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                    </label>
+                  </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     {/* Name */}
@@ -284,7 +286,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                           setFormData({ ...formData, email: e.target.value });
                           if (emailError) setEmailError('');
                         }}
-                        className={`w-full px-3.5 py-2.5 rounded-md border text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors ${
+                        className={`w-full px-3.5 py-2.5 rounded-none border text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors ${
                           emailError
                             ? 'border-red-600 bg-red-50/30 focus:ring-2 focus:ring-red-200'
                             : 'border-rule bg-plaster/50 focus:bg-paper focus:border-emerald focus:ring-2 focus:ring-emerald/15'
@@ -400,7 +402,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <button
                     type="submit"
                     disabled={formStatus === 'sending'}
-                    className="w-full py-3.5 rounded-md text-sm font-semibold bg-pine hover:bg-emerald text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+                    className="w-full py-3.5 rounded-none text-sm font-semibold bg-pine hover:bg-emerald text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
                   >
                     {formStatus === 'sending'
                       ? (lang === 'es' ? 'Enviando...' : 'Sending...')
@@ -412,6 +414,21 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
           </div>
+        </div>
+      </section>
+
+      {/* Closing banner: mirrors the header so the page reads as a sandwich */}
+      <section className="relative overflow-hidden bg-paper py-20 lg:py-28">
+        <Backdrop src="images/web/barcelona-skyline.jpg" position="50% 50%" opacity={0.9} tone="fadeTop" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-5xl font-normal leading-[1.1]">
+            {lang === 'es' ? 'Gracias por tu confianza.' : 'Thank you for your trust.'}
+          </h2>
+          <p className="mt-4 text-lg text-ink-muted max-w-xl mx-auto">
+            {lang === 'es'
+              ? 'Leo cada mensaje personalmente y te respondo en un plazo de 48 horas laborables.'
+              : 'I read every message myself and reply within two working days.'}
+          </p>
         </div>
       </section>
 

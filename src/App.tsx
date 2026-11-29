@@ -6,15 +6,18 @@ import { HomePage } from './components/HomePage';
 import { ServicesPage } from './components/ServicesPage';
 import { TrayectoriaPage } from './components/TrayectoriaPage';
 import { ContactPage } from './components/ContactPage';
+import { ProjectsPage } from './components/ProjectsPage';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('es');
   const [activePage, setActivePage] = useState<PageId>('home');
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [projectId, setProjectId] = useState<string | null>(null);
 
   // Smooth scroll to top on page change
   const handleNavigate = (page: PageId) => {
     setActivePage(page);
+    setProjectId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -45,7 +48,8 @@ export default function App() {
       />
 
       {/* Main Multi-Page Container */}
-      <main className="flex-1 w-full">
+      {/* The header floats, so inner pages start below it */}
+      <main className={`flex-1 w-full ${activePage === 'home' ? '' : 'pt-[84px]'}`}>
         {activePage === 'home' && (
           <HomePage
             lang={lang}
@@ -66,6 +70,17 @@ export default function App() {
           <TrayectoriaPage
             lang={lang}
             onNavigate={handleNavigate}
+          />
+        )}
+
+        {activePage === 'proyectos' && (
+          <ProjectsPage
+            lang={lang}
+            projectId={projectId}
+            onOpenProject={(id) => {
+              setProjectId(id);
+              window.scrollTo({ top: 0 });
+            }}
           />
         )}
 

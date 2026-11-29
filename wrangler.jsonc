@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "ilianagbc-github-io",
+  "compatibility_date": "2026-11-01",
+  // Static site built by Vite, served by Workers Static Assets with SPA fallback.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
