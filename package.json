@@ -9,7 +9,6 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
-    "logo": "node scripts/generate-logo.cjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

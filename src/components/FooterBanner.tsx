@@ -29,8 +29,8 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
             >
               <div className="bg-paper rounded-md px-3.5 py-2">
                 <img
-                  src="/logo.png"
-                  alt="IBNB — Green Building Energy Analysis"
+                  src={`${import.meta.env.BASE_URL}logo.png`}
+                  alt="Elirbea"
                   className="h-8 w-auto object-contain"
                   referrerPolicy="no-referrer"
                 />

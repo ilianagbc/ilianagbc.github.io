@@ -37,8 +37,8 @@ export const Header: React.FC<HeaderProps> = ({
           id="brand-logo-btn"
         >
           <img
-            src="/logo.png"
-            alt="IBNB — Green Building Energy Analysis"
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="Elirbea"
             className="h-9 sm:h-11 w-auto object-contain"
             referrerPolicy="no-referrer"
           />

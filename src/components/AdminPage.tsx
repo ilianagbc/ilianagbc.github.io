@@ -109,7 +109,7 @@ export const AdminPage: React.FC = () => {
       <header className="bg-paper border-b border-rule">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <a href="/" aria-label="Ir a la web"><img src="/logo.png" alt="Elirbea" className="h-8 w-auto" /></a>
+            <a href="/" aria-label="Ir a la web"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="Elirbea" className="h-8 w-auto" /></a>
             <span className="text-xs font-mono uppercase tracking-[0.14em] text-ink-muted border-l border-rule pl-3">CRM</span>
           </div>
           <div className="flex items-center gap-3 text-sm">

@@ -33,8 +33,8 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
             <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
               <div className="rounded-lg bg-plaster border border-rule p-8 flex items-center justify-center">
                 <img
-                  src="/logo.png"
-                  alt="IBNB — Green Building Energy Analysis"
+                  src={`${import.meta.env.BASE_URL}logo.png`}
+                  alt="Elirbea"
                   className="h-16 sm:h-20 w-auto object-contain"
                   referrerPolicy="no-referrer"
                 />
