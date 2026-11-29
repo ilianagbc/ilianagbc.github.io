@@ -9,42 +9,36 @@ interface HeroSlide {
   /** File in public/images/. */
   image: string;
   alt: LocalizedString;
-  /** CSS object-position and zoom: three framings of the same render. */
+  /** CSS object-position and zoom of the photo. */
   position: string;
   zoom: number;
 }
 
-// Casa VUEL (own project) render, framed three ways until more photos are added.
-const VUEL = 'images/proyectos/vuel-fachada-sur.jpg';
-const VUEL_ALT: LocalizedString = {
-  es: 'Casa VUEL: vivienda de madera con galería acristalada y jardín, Sant Cugat del Vallès',
-  en: 'Casa VUEL: timber house with glazed gallery and garden, Sant Cugat del Vallès',
-};
-
+// Casa VUEL (own project): south façade, north façade and interior.
 const SLIDES: HeroSlide[] = [
   {
     word: { es: 'Diseñar', en: 'Design' },
     caption: { es: 'Casa VUEL · arquitectura bioclimática en madera', en: 'Casa VUEL · bioclimatic timber architecture' },
-    image: VUEL,
-    alt: VUEL_ALT,
+    image: 'images/proyectos/vuel-fachada-sur.jpg',
+    alt: { es: 'Casa VUEL: fachada sur con galería acristalada y jardín', en: 'Casa VUEL: south façade with glazed gallery and garden' },
     position: '50% 45%',
     zoom: 1,
   },
   {
     word: { es: 'Verificar', en: 'Verify' },
     caption: { es: 'Passivhaus Classic · calefacción 3,12 kWh/m²a', en: 'Passivhaus Classic · heating 3.12 kWh/m²a' },
-    image: VUEL,
-    alt: VUEL_ALT,
-    position: '22% 30%',
-    zoom: 1.35,
+    image: 'images/proyectos/portada-vuel-norte.jpg',
+    alt: { es: 'Casa VUEL: fachada norte con celosía vegetal y muro de piedra', en: 'Casa VUEL: north façade with planted screen and stone wall' },
+    position: '50% 40%',
+    zoom: 1,
   },
   {
     word: { es: 'Optimizar', en: 'Optimise' },
-    caption: { es: 'Galería solar como colchón térmico', en: 'Solar gallery as a thermal buffer' },
-    image: VUEL,
-    alt: VUEL_ALT,
-    position: '80% 70%',
-    zoom: 1.35,
+    caption: { es: 'Interior de madera con luz natural', en: 'Timber interior with natural light' },
+    image: 'images/proyectos/portada-vuel-interior.jpg',
+    alt: { es: 'Casa VUEL: salón, comedor y cocina en madera', en: 'Casa VUEL: timber living, dining and kitchen' },
+    position: '50% 50%',
+    zoom: 1,
   },
 ];
 
@@ -136,23 +130,35 @@ export const HeroSection: React.FC<{ lang: Language; onNavigate: (page: PageId) 
 
         {/* Three words + timeline */}
         <div className="pb-10 sm:pb-14">
-          <p className="font-mono text-xs text-white/70 mb-4 h-4" aria-live="polite">
-            {SLIDES[active].caption[lang]}
-          </p>
-          <div className="flex items-end justify-between gap-4">
-            {SLIDES.map((s, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-current={i === active ? 'true' : undefined}
-                className={`font-sans text-2xl sm:text-4xl lg:text-6xl font-light tracking-[-0.03em] transition-colors cursor-pointer ${
-                  i === active ? 'text-white' : 'text-white/45 hover:text-white/75'
-                }`}
-              >
-                {s.word[lang]}
-              </button>
-            ))}
+          <div className="grid grid-cols-3 items-end gap-4">
+            {SLIDES.map((s, i) => {
+              const align = i === 0 ? 'items-start text-left' : i === SLIDES.length - 1 ? 'items-end text-right' : 'items-center text-center';
+              const on = i === active;
+              return (
+                <div key={i} className={`flex flex-col ${align}`}>
+                  {/* caption sits right above its own word */}
+                  <p
+                    className={`font-mono text-[11px] sm:text-xs text-white/80 mb-3 min-h-[2.5em] flex items-end transition-[opacity,transform] duration-500 ${
+                      on ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+                    }`}
+                    aria-live={on ? 'polite' : undefined}
+                    aria-hidden={!on}
+                  >
+                    {s.caption[lang]}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-current={on ? 'true' : undefined}
+                    className={`font-sans text-2xl sm:text-4xl lg:text-6xl font-light tracking-[-0.03em] transition-colors cursor-pointer ${
+                      on ? 'text-white' : 'text-white/45 hover:text-white/75'
+                    }`}
+                  >
+                    {s.word[lang]}
+                  </button>
+                </div>
+              );
+            })}
           </div>
           <div className="relative mt-5 h-[7px]" aria-hidden="true">
             <div className="absolute left-0 right-0 top-[3px] h-px bg-white/30" />

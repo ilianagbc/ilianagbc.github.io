@@ -21,7 +21,7 @@ const base = () => import.meta.env.BASE_URL;
 /**
  * Transparent header: only the symbol and a three-line menu button float
  * over the page. mix-blend-difference makes them white over dark photos and
- * black over white sections. The menu opens as a full-screen black panel.
+ * black over white sections. The menu opens as a translucent side panel.
  */
 export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, lang, onLanguageChange }) => {
   const [open, setOpen] = useState(false);
@@ -46,17 +46,26 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, lang, on
 
   return (
     <>
-      {/* Full-screen menu */}
+      {/* Click-away layer (no tint, the page stays visible) */}
+      <button
+        type="button"
+        aria-hidden="true"
+        tabIndex={-1}
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-30 cursor-default ${open ? 'block' : 'hidden'}`}
+      />
+
+      {/* Side menu panel: covers part of the screen, translucent black */}
       <div
         id="site-menu"
-        className={`fixed inset-0 z-40 bg-pine-deep text-white transition-opacity duration-300 ${
-          open ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`fixed top-0 right-0 bottom-0 z-40 w-[86vw] max-w-[440px] bg-black/75 backdrop-blur-md text-white transition-[transform,opacity] duration-300 ease-out ${
+          open ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0 pointer-events-none'
         }`}
         aria-hidden={!open}
       >
-        <div className="h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-28 pb-10 flex flex-col">
+        <div className="h-full px-8 sm:px-10 pt-28 pb-10 flex flex-col">
           <nav aria-label={lang === 'es' ? 'Menú principal' : 'Main menu'} className="flex-1">
-            <ul className="space-y-2 sm:space-y-4">
+            <ul className="space-y-3 sm:space-y-5">
               {MENU.map((item, i) => (
                 <li key={item.id}>
                   <button
@@ -64,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, lang, on
                     tabIndex={open ? 0 : -1}
                     onClick={() => go(item.id)}
                     aria-current={activePage === item.id ? 'page' : undefined}
-                    className={`group flex items-baseline gap-5 text-left cursor-pointer text-5xl sm:text-7xl font-light tracking-[-0.03em] transition-colors ${
+                    className={`group flex items-baseline gap-5 text-left cursor-pointer text-4xl sm:text-5xl font-light tracking-[-0.03em] transition-colors ${
                       activePage === item.id ? 'text-white' : 'text-white/55 hover:text-white'
                     }`}
                   >

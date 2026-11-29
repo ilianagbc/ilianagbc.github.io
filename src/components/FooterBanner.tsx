@@ -43,15 +43,15 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
 
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href="mailto:ilianagbc@gmail.com"
+                href="mailto:info@elirbea.com"
                 className="w-9 h-9 rounded-none bg-white/8 border border-white/12 hover:bg-emerald hover:border-emerald flex items-center justify-center text-white/85 hover:text-white transition-colors"
-                title="Email: ilianagbc@gmail.com"
-                aria-label="Email: ilianagbc@gmail.com"
+                title="Email: info@elirbea.com"
+                aria-label="Email: info@elirbea.com"
               >
                 <Mail className="w-4 h-4" />
               </a>
               <a
-                href="https://www.linkedin.com/in/iliana-gbc"
+                href="https://www.linkedin.com/in/ilianabartis"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-none bg-white/8 border border-white/12 hover:bg-emerald hover:border-emerald flex items-center justify-center text-white/85 hover:text-white transition-colors"

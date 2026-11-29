@@ -165,7 +165,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
               <div className="bg-paper rounded-none border border-rule divide-y divide-rule">
                 <a
-                  href="mailto:ilianagbc@gmail.com"
+                  href="mailto:info@elirbea.com"
                   className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
                 >
                   <div className="w-9 h-9 rounded-none bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
@@ -174,13 +174,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div>
                     <span className="text-xs text-ink-muted block">Email</span>
                     <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      ilianagbc@gmail.com
+                      info@elirbea.com
                     </span>
                   </div>
                 </a>
 
                 <a
-                  href="https://www.linkedin.com/in/iliana-gbc"
+                  href="https://www.linkedin.com/in/ilianabartis"
                   target="_blank"
                   rel="noreferrer"
                   className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
@@ -191,7 +191,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div>
                     <span className="text-xs text-ink-muted block">LinkedIn</span>
                     <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      linkedin.com/in/iliana-gbc
+                      linkedin.com/in/ilianabartis
                     </span>
                   </div>
                 </a>
@@ -235,8 +235,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </h3>
                   <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
                     {lang === 'es'
-                      ? 'Ha ocurrido un problema al enviar el formulario. Por favor, inténtalo de nuevo o escríbeme directamente a ilianagbc@gmail.com.'
-                      : 'An error occurred while submitting the form. Please try again or email me directly at ilianagbc@gmail.com.'}
+                      ? 'Ha ocurrido un problema al enviar el formulario. Por favor, inténtalo de nuevo o escríbeme directamente a info@elirbea.com.'
+                      : 'An error occurred while submitting the form. Please try again or email me directly at info@elirbea.com.'}
                   </p>
                   <div className="pt-2">
                     <button
