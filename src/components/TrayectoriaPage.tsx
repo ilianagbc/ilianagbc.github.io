@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import {
   X,
-  GraduationCap,
   Plus
 } from 'lucide-react';
 import {
   Language,
   VALUES,
-  EDUCATION_DATA,
   ValueCard
 } from '../content';
 import { PageId } from './Header';
@@ -28,18 +26,9 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-            {/* Left Column: Brand Mark & Experience Anchor (4 cols) */}
+            {/* Left Column: Experience Anchor (4 cols) */}
             <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-none bg-plaster border border-rule p-8 flex items-center justify-center">
-                <img
-                  src={`${import.meta.env.BASE_URL}logo.png`}
-                  alt="Elirbea"
-                  className="h-16 sm:h-20 w-auto object-contain"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-
-              <div className="pt-6 border-t border-rule flex items-baseline gap-4">
+              <div className="pt-6 border-t border-ink flex items-baseline gap-4">
                 <span className="font-display text-5xl font-medium text-pine tabular-nums leading-none">
                   4
                 </span>
@@ -111,108 +100,6 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
             </div>
 
           </div>
-        </div>
-      </section>
-
-      {/* 2. Formación Académica Especializada */}
-      <section className="bg-mist/65 border-b border-rule py-16 lg:py-22">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-
-          <div className="flex items-center gap-3 mb-10">
-            <div className="w-9 h-9 rounded-none bg-paper border border-rule flex items-center justify-center text-emerald shrink-0">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-medium text-pine tracking-tight">
-              {lang === 'es' ? 'Formación académica especializada' : 'Specialized academic background'}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-
-            {/* UPC ETSEIB */}
-            <div className="bg-paper rounded-none border border-rule p-7 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-4">
-                  <span className="text-xs font-medium text-emerald">
-                    {lang === 'es' ? 'Universidad pública, Barcelona' : 'Public university, Barcelona'}
-                  </span>
-                </div>
-
-                <h3 className="font-display font-medium text-xl text-pine mb-5 leading-snug">
-                  {EDUCATION_DATA.upc.institution}
-                </h3>
-
-                <div className="border-y border-rule divide-y divide-rule">
-                  {EDUCATION_DATA.upc.items.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="py-4"
-                    >
-                      <div>
-                        <span className="text-xs text-ink-muted block mb-1">
-                          {idx === 0
-                            ? (lang === 'es' ? 'Posgrado / Máster universitario' : 'Graduate / Master’s degree')
-                            : (lang === 'es' ? 'Grado / Recorrido sucesivo PARS' : 'Bachelor’s / PARS track')}
-                        </span>
-                        <span className="font-display font-semibold text-sm sm:text-[15px] text-pine leading-snug block">
-                          {item.title[lang]}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <p className="pt-5 text-sm text-ink-muted leading-relaxed">
-                {lang === 'es'
-                  ? 'Fundamentos termodinámicos avanzados, transferencia de calor, integración de energías renovables y modelización matemática aplicada a la física de la edificación.'
-                  : 'Advanced thermodynamic principles, heat transfer physics, renewable energy systems integration, and computational mathematical modeling for building performance.'}
-              </p>
-            </div>
-
-            {/* UPC School */}
-            <div className="bg-paper rounded-none border border-rule p-7 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-4">
-                  <span className="text-xs font-medium text-emerald">
-                    {lang === 'es' ? 'Especialización avanzada' : 'Advanced specialization'}
-                  </span>
-                </div>
-
-                <h3 className="font-display font-medium text-xl text-pine mb-5 leading-snug">
-                  {EDUCATION_DATA.upcSchool.institution}
-                </h3>
-
-                <div className="border-y border-rule divide-y divide-rule">
-                  {EDUCATION_DATA.upcSchool.items.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="py-4"
-                    >
-                      <div>
-                        <span className="text-xs text-ink-muted block mb-1">
-                          {idx === 0
-                            ? (lang === 'es' ? 'Inteligencia artificial y automatización' : 'Artificial intelligence & automation')
-                            : (lang === 'es' ? 'Arquitectura pasiva y regenerativa' : 'Passive & regenerative architecture')}
-                        </span>
-                        <span className="font-display font-semibold text-sm sm:text-[15px] text-pine leading-snug block">
-                          {item.title[lang]}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <p className="pt-5 text-sm text-ink-muted leading-relaxed">
-                {lang === 'es'
-                  ? 'Integración de inteligencia artificial en flujos computacionales y diseño bioclimático de alta eficiencia energética.'
-                  : 'Integration of artificial intelligence into engineering computational pipelines and high-performance bioclimatic building design.'}
-              </p>
-            </div>
-
-          </div>
-
         </div>
       </section>
 

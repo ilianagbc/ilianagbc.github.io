@@ -141,7 +141,6 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-white/55 gap-3">
           <p>© {new Date().getFullYear()} Elirbea. {lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}</p>
           <div className="flex items-center gap-5">
-            <span>UPC ETSEIB Alumni</span>
             <span>Barcelona, Spain</span>
           </div>
         </div>
