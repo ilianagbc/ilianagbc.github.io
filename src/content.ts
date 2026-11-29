@@ -147,12 +147,12 @@ export const VALUES: ValueCard[] = [
       en: 'Agile turnaround times with guaranteed high quality through AI and automated workflows.'
     },
     detail: {
-      es: 'Mi metodología integra herramientas de IA avanzada como Claude, Google AI Studio y NotebookLM, combinadas con la automatización de flujos técnicos y scripts propios, lo que permite optimizar y acelerar drásticamente los plazos de entrega garantizando el máximo rigor normativo y físico.',
-      en: 'My methodology integrates advanced AI tools such as Claude, Google AI Studio, and NotebookLM, combined with technical workflow automation and custom scripts, drastically accelerating delivery times while ensuring maximum physical and regulatory rigor.'
+      es: 'Mi metodología integra herramientas de IA como Claude Pro, Gemini Plus y NotebookLM, combinadas con la automatización de flujos técnicos, lo que permite optimizar y acelerar drásticamente los plazos de entrega garantizando el máximo rigor normativo y físico.',
+      en: 'My methodology integrates AI tools such as Claude Pro, Gemini Plus and NotebookLM, combined with technical workflow automation, drastically accelerating delivery times while ensuring maximum physical and regulatory rigor.'
     },
     highlight: {
-      es: 'Automatizaciones IA, Claude & Google AI Studio, NotebookLM',
-      en: 'AI Automations, Claude & Google AI Studio, NotebookLM'
+      es: 'Claude Pro, Gemini Plus y NotebookLM',
+      en: 'Claude Pro, Gemini Plus and NotebookLM'
     }
   },
   {

@@ -19,6 +19,8 @@ export interface Service {
   appliesTo: Array<string | LocalizedString>;
   image: string;
   imageAlt: LocalizedString;
+  /** Attribution for third-party photos. */
+  credit?: string;
 }
 
 const L = (es: string, en: string): LocalizedString => ({ es, en });
@@ -78,7 +80,7 @@ export const SERVICES: Service[] = [
       { lead: L('Ahorro, CAPEX y OPEX', 'Savings, CAPEX and OPEX'), rest: L('y periodo de retorno', 'and payback') },
     ],
     appliesTo: ['BREEAM En Uso / Rehabilitación', 'LEED O+M', 'EnerPHit', L('Ayudas y subvenciones', 'Grants and subsidies')],
-    image: 'images/web/maqueta-barcelona.jpg',
+    image: 'images/web/maqueta-barcelona-detalle.jpg',
     imageAlt: L('Maqueta urbana de Barcelona', 'Urban model of Barcelona'),
   },
   {
@@ -97,8 +99,9 @@ export const SERVICES: Service[] = [
       { lead: L('Sistemas híbridos', 'Hybrid systems'), rest: L('y soluciones singulares', 'and bespoke solutions') },
     ],
     appliesTo: ['CTE DB-HE 4 / HE 5', 'BREEAM Ene 04', 'LEED Renewable Energy'],
-    image: 'images/proyectos/atom-modulo.jpg',
-    imageAlt: L('Módulo prefabricado de madera ATOM Modular', 'ATOM Modular prefabricated timber module'),
+    image: 'images/web/fotovoltaica-cubierta.jpg',
+    imageAlt: L('Placas fotovoltaicas sobre una cubierta de teja', 'Solar panels on a tiled roof'),
+    credit: 'Foto: Marta Victoria, CC BY-SA 4.0',
   },
   {
     id: 'huella-carbono',
@@ -116,7 +119,7 @@ export const SERVICES: Service[] = [
       { lead: L('Trazabilidad', 'Traceability'), rest: L('de DAP / EPD', 'of EPDs') },
     ],
     appliesTo: ['BREEAM Mat 01', 'LEED Building Life-Cycle Impact Reduction', 'Level(s)'],
-    image: 'images/proyectos/vuel-interior.jpg',
-    imageAlt: L('Interior de madera de Casa VUEL', 'Timber interior of Casa VUEL'),
+    image: 'images/proyectos/atom-modulo.jpg',
+    imageAlt: L('Módulo prefabricado de madera ATOM Modular', 'ATOM Modular prefabricated timber module'),
   },
 ];

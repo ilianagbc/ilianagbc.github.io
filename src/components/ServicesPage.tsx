@@ -52,6 +52,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, on
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700"
                 />
               </div>
+              {s.credit && (
+                <figcaption className="mt-2 text-xs text-ink-muted">
+                  <a href="https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg" target="_blank" rel="noreferrer" className="hover:text-ink">
+                    {s.credit}
+                  </a>
+                </figcaption>
+              )}
             </figure>
 
             <div className="md:col-span-8 lg:col-span-9 max-w-3xl">
