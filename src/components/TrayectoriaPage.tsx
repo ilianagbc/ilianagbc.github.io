@@ -106,8 +106,8 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
       </section>
 
       {/* 3. Why trust me — light pergola photo, three large pillars */}
-      <section className="relative overflow-hidden bg-paper text-ink py-20 lg:py-28 border-t border-rule">
-        <Backdrop src="images/web/pergola-bioclimatica.jpg" position="50% 40%" opacity={0.45} tone="fade" />
+      <section className="relative overflow-hidden bg-paper text-ink py-20 lg:py-28">
+        <Backdrop src="images/web/pergola-estructura.jpg" position="50% 30%" opacity={0.35} tone="fadeTop" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] max-w-3xl">
             {lang === 'es' ? '¿Por qué confiarme tu proyecto?' : 'Why trust me with your project?'}
