@@ -148,7 +148,7 @@ export const PROJECTS: Project[] = [
     year: 2026,
     location: L('Cuatro escenarios de clima extremo', 'Four extreme-climate scenarios'),
     tags: [L('Gemelo digital', 'Digital twin'), L('Calibración', 'Calibration'), L('Diseño pasivo', 'Passive design')],
-    cover: 'images/proyectos/atom-ola-calor.jpg',
+    cover: 'images/proyectos/atom-modulo.jpg',
     intro: L(
       'Módulo prefabricado de madera de 22 m² para emergencias climáticas, estudiado con los datos climáticos horarios y el consumo de referencia facilitados por el fabricante, ATOM Modular. El gemelo digital se calibró primero con la mejor configuración global de ATOM (MOD0013) y después se usó para optimizar el módulo y diseñar dos kits pasivos, Calor y Frío, para cuatro escenarios de clima extremo.',
       'A 22 m² prefabricated timber module for climate emergencies, studied with the hourly climate data and reference energy use supplied by the manufacturer, ATOM Modular. The digital twin was first calibrated against ATOM’s best global configuration (MOD0013), then used to optimise the module and design two passive kits, Heat and Cold, for four extreme-climate scenarios.',
