@@ -1,18 +1,9 @@
-import { Backdrop } from './Backdrop';
 import React from 'react';
-import {
-  Leaf,
-  ShieldCheck,
-  Building2,
-  Zap,
-  Cpu,
-  Sliders
-} from 'lucide-react';
-import {
-  Language,
-  SERVICES
-} from '../content';
+import { Language } from '../content';
+import { SERVICES } from '../services';
+import { Backdrop } from './Backdrop';
 import { PageId } from './Header';
+import { ServiceSymbol } from './ServiceSymbol';
 
 interface ServicesPageProps {
   lang: Language;
@@ -20,134 +11,109 @@ interface ServicesPageProps {
   onSelectServiceForQuote: (serviceTitle: string) => void;
 }
 
-export const ServicesPage: React.FC<ServicesPageProps> = ({
-  lang,
-  onNavigate,
-  onSelectServiceForQuote
-}) => {
+const base = import.meta.env.BASE_URL;
 
-  const serviceIcons = [Leaf, ShieldCheck, Building2, Zap, Cpu];
-
-  const handleHireService = (serviceName: string) => {
+export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, onSelectServiceForQuote }) => {
+  const requestQuote = (serviceName: string) => {
     onSelectServiceForQuote(serviceName);
     onNavigate('contacto');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
-
 
   return (
     <div className="page-enter">
-
-      {/* 1. Editorial Page Header */}
-      <section className="relative overflow-hidden bg-paper border-b border-rule py-12 lg:py-16">
-        <Backdrop src="images/proyectos/atom-modulo.jpg" position="50% 40%" opacity={0.25} />
+      {/* Header */}
+      <section className="relative overflow-hidden bg-paper border-b border-rule py-14 lg:py-20">
+        <Backdrop src="images/web/maqueta-puerto.jpg" position="50% 60%" opacity={0.22} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="max-w-4xl space-y-4">
-            <h1 className="font-display text-3xl sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
-              {lang === 'es'
-                ? 'Servicios especializados en edificación sostenible'
-                : 'Specialized sustainable building services'}
-            </h1>
-
-            <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-3xl">
-              {lang === 'es'
-                ? 'Simulación energética computacional, cálculo de confort lumínico/térmico, dimensionamiento renovable y análisis de ciclo de vida aplicados desde la concepción del edificio hasta su validación oficial.'
-                : 'Computational energy modeling, daylight and thermal comfort simulation, renewable sizing, and whole-building life-cycle assessment from concept design to official certification.'}
-            </p>
-          </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] max-w-4xl">
+            {lang === 'es'
+              ? 'Simulación energética para diseñar, certificar y optimizar edificios'
+              : 'Energy simulation to design, certify and optimise buildings'}
+          </h1>
+          <p className="mt-6 text-lg text-ink-muted leading-relaxed max-w-2xl">
+            {lang === 'es'
+              ? 'Elirbea convierte la simulación en decisiones de diseño. Estudios de arquitectura, ingenierías y promotoras obtienen respuestas claras en cada fase: qué diseño funciona mejor, cómo asegurar los créditos de certificación, qué rehabilitación se amortiza y cómo reducir el carbono.'
+              : 'Elirbea turns simulation into design decisions. Architects, engineers and developers get clear answers at every stage: which design performs best, how to secure certification credits, which retrofit pays back and how to cut carbon.'}
+          </p>
         </div>
       </section>
 
-      {/* 2. 5 Technical Services + 6th Custom Combined Scope Anchor */}
-      <section className="py-14 lg:py-20 bg-plaster border-b border-rule">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-
-          <div className="max-w-2xl mb-10">
-            <h2 className="font-display text-2xl sm:text-3xl font-medium text-pine tracking-tight">
-              {lang === 'es' ? 'Servicios técnicos' : 'Technical services'}
-            </h2>
-            <p className="text-sm sm:text-base text-ink-muted mt-2 leading-relaxed">
-              {lang === 'es'
-                ? 'Cómo estructuro cada servicio técnico para optimizar el rendimiento energético, el confort y la sostenibilidad de cada edificio.'
-                : 'How I structure each technical service to optimize energy performance, occupant comfort, and building sustainability.'}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICES.map((service, idx) => {
-              const Icon = serviceIcons[idx % serviceIcons.length];
-
-              return (
-                <div
-                  key={service.id}
-                  className="bg-paper rounded-none border border-rule hover:border-emerald/70 p-7 transition-colors flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <span className="text-xs font-medium text-emerald">
-                        {service.category[lang]}
-                      </span>
-                      <div className="w-9 h-9 bg-emerald-soft rounded-none flex items-center justify-center text-emerald shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                    </div>
-
-                    <h3 className="font-display text-xl font-medium text-pine mb-3 leading-snug">
-                      {service.name[lang]}
-                    </h3>
-
-                    <p className="text-sm text-ink-muted leading-relaxed">
-                      {service.description[lang]}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-rule/70">
-                    <span className="text-xs text-ink-muted">
-                      {service.software}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-
-            {/* 6th Card: Custom Combined Scope — Primary Dark Anchor */}
-            <div className="bg-pine text-white rounded-none p-7 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <span className="text-xs font-medium text-[#7dd3a5]">
-                    {lang === 'es' ? 'Alcance combinado' : 'Custom scopes'}
-                  </span>
-                  <div className="w-9 h-9 rounded-none bg-white/10 flex items-center justify-center text-white shrink-0">
-                    <Sliders className="w-4 h-4" />
-                  </div>
-                </div>
-
-                <h3 className="font-display text-2xl font-medium text-white mb-3 leading-snug">
-                  {lang === 'es' ? 'Paquetes combinados a medida' : 'Tailored multi-disciplinary bundles'}
-                </h3>
-
-                <p className="text-sm text-white/80 leading-relaxed mb-7">
-                  {lang === 'es'
-                    ? 'Puedo crear un paquete técnico a medida unificando diferentes áreas de cálculo y simulación según los requerimientos y la fase concreta de tu proyecto. Agrupa disciplinas bajo una interlocución técnica única conmigo, evitando duplicidades y optimizando costes.'
-                    : 'I can build a tailored technical bundle combining different calculation and simulation disciplines based on your project requirements and phase. Group multiple scopes under a single direct technical contact, streamlining workflows and optimizing costs.'}
-                </p>
+      {/* Services */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        {SERVICES.map((s) => (
+          <article key={s.id} id={s.id} className="py-14 lg:py-20 border-b border-rule grid md:grid-cols-12 gap-8 lg:gap-14">
+            <figure className="md:col-span-4 lg:col-span-3 group">
+              <div className="aspect-[4/5] overflow-hidden bg-mist">
+                <img
+                  src={`${base}${s.image}`}
+                  alt={s.imageAlt[lang]}
+                  loading="lazy"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700"
+                />
               </div>
+            </figure>
+
+            <div className="md:col-span-8 lg:col-span-9 max-w-3xl">
+              <ServiceSymbol kind={s.symbol} className="w-11 h-11 text-ink" />
+              <h2 className="mt-6 text-3xl sm:text-4xl font-normal leading-[1.1]">{s.name[lang]}</h2>
+              <p className="mt-2 text-ink-muted">{s.phase[lang]}</p>
+
+              <p className="mt-6 text-[17px] leading-relaxed">{s.description[lang]}</p>
+
+              <ul className="mt-8 grid sm:grid-cols-2 gap-x-10 gap-y-3 text-[15px]">
+                {s.points.map((p, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="mt-[10px] h-px w-3 bg-emerald shrink-0" aria-hidden="true" />
+                    <span>
+                      <span className="font-medium">{p.lead[lang]}</span>
+                      {p.rest[lang] && <span className="text-ink-muted"> {p.rest[lang]}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-8 pt-5 border-t border-rule text-sm text-ink-muted">
+                <span className="text-ink">{lang === 'es' ? 'Aplicable a' : 'Applies to'}:</span>{' '}
+                {s.appliesTo.map((a) => (typeof a === 'string' ? a : a[lang])).join('; ')}
+              </p>
 
               <button
-                onClick={() => {
-                  onNavigate('contacto');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="w-full inline-flex items-center justify-center bg-paper hover:bg-emerald-soft text-pine py-3 px-5 rounded-none text-sm font-semibold transition-colors cursor-pointer"
+                type="button"
+                onClick={() => requestQuote(s.name[lang])}
+                className="mt-8 inline-flex items-center border border-ink px-5 py-3 text-sm font-medium hover:bg-ink hover:text-white transition-colors cursor-pointer"
               >
-                {lang === 'es' ? 'Solicitar propuesta combinada' : 'Request combined proposal'}
+                {lang === 'es' ? 'Pedir propuesta para este servicio' : 'Request a proposal for this service'}
               </button>
             </div>
-          </div>
+          </article>
+        ))}
+      </div>
 
+      {/* Combined scope */}
+      <section className="bg-pine-deep text-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8">
+            <h2 className="text-3xl sm:text-4xl font-normal leading-[1.1]">
+              {lang === 'es' ? '¿Necesitas varios servicios a la vez?' : 'Need several services at once?'}
+            </h2>
+            <p className="mt-4 text-white/70 leading-relaxed max-w-2xl">
+              {lang === 'es'
+                ? 'Preparo un alcance a medida que une las simulaciones que tu proyecto necesita, con un único interlocutor técnico y sin duplicar trabajo.'
+                : 'I put together a tailored scope that combines the simulations your project needs, with one technical contact and no duplicated work.'}
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <button
+              type="button"
+              onClick={() => onNavigate('contacto')}
+              className="inline-flex items-center bg-white text-ink hover:bg-white/85 px-6 py-3.5 text-sm font-medium transition-colors cursor-pointer"
+            >
+              {lang === 'es' ? 'Pedir propuesta combinada' : 'Request a combined proposal'}
+            </button>
+          </div>
         </div>
       </section>
-
     </div>
   );
 };

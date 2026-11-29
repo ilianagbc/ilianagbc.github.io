@@ -24,7 +24,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
       {/* 1. Editorial Biography & Personal Profile */}
       <section className="relative overflow-hidden bg-paper border-b border-rule py-12 lg:py-20">
-        <Backdrop src="images/proyectos/vuel-interior.jpg" position="50% 30%" opacity={0.14} />
+        <Backdrop src="images/web/escalera-atrio.jpg" position="50% 40%" opacity={0.16} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 

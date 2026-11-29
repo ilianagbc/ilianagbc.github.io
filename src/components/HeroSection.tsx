@@ -13,27 +13,27 @@ interface HeroSlide {
   zoom: number;
 }
 
-// Casa VUEL (own project): night views of both façades and the interior.
+// Photos: Casa VUEL (own project). Captions describe Elirbea's work.
 const SLIDES: HeroSlide[] = [
   {
     word: { es: 'Diseñar', en: 'Design' },
-    caption: { es: 'Casa VUEL, vivienda bioclimática de madera en Sant Cugat', en: 'Casa VUEL, a bioclimatic timber house in Sant Cugat' },
-    image: 'images/proyectos/vuel-sur-noche.jpg',
-    alt: { es: 'Casa VUEL de noche: fachada sur con galería acristalada iluminada', en: 'Casa VUEL at night: south façade with the lit glazed gallery' },
+    caption: { es: 'Cientos de opciones comparadas antes de cerrar el proyecto', en: 'Hundreds of options compared before the design is fixed' },
+    image: 'images/proyectos/vuel-sur-dia.jpg',
+    alt: { es: 'Casa VUEL: fachada sur con galería y jardín', en: 'Casa VUEL: south façade with gallery and garden' },
     position: '50% 55%',
     zoom: 1,
   },
   {
     word: { es: 'Verificar', en: 'Verify' },
-    caption: { es: 'Demanda de calefacción de 3,12 kWh/m²a, dentro de Passivhaus Classic', en: 'Heating demand of 3.12 kWh/m²a, within Passivhaus Classic' },
-    image: 'images/proyectos/vuel-norte-noche.jpg',
-    alt: { es: 'Casa VUEL de noche: fachada norte con celosía de madera y muro de piedra', en: 'Casa VUEL at night: north façade with timber screen and stone wall' },
-    position: '50% 45%',
+    caption: { es: 'Créditos de energía para LEED, BREEAM, WELL y Passivhaus', en: 'Energy credits for LEED, BREEAM, WELL and Passivhaus' },
+    image: 'images/proyectos/vuel-norte-dia.jpg',
+    alt: { es: 'Casa VUEL: fachada norte con celosía vegetal y muro de piedra', en: 'Casa VUEL: north façade with planted screen and stone wall' },
+    position: '50% 40%',
     zoom: 1,
   },
   {
     word: { es: 'Optimizar', en: 'Optimise' },
-    caption: { es: 'Luz natural cenital y madera en el interior', en: 'Top light and timber inside' },
+    caption: { es: 'Rehabilitación, renovables y carbono con el retorno calculado', en: 'Retrofit, renewables and carbon with the payback worked out' },
     image: 'images/proyectos/vuel-interior.jpg',
     alt: { es: 'Casa VUEL: salón, comedor y cocina con lucernarios y madera', en: 'Casa VUEL: living, dining and kitchen with rooflights and timber' },
     position: '50% 50%',

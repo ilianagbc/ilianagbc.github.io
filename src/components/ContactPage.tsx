@@ -8,7 +8,8 @@ import {
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
-import { Language, SERVICES } from '../content';
+import { Language } from '../content';
+import { SERVICES } from '../services';
 
 interface ContactPageProps {
   lang: Language;
@@ -114,7 +115,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
       {/* Page Intro */}
       <section className="relative overflow-hidden bg-paper border-b border-rule py-12 lg:py-16">
-        <Backdrop src="images/proyectos/vuel-norte-dia.jpg" position="50% 35%" opacity={0.25} />
+        <Backdrop src="images/web/atrio-oficinas.jpg" position="50% 30%" opacity={0.2} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
             <h1 className="font-display text-3xl sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
