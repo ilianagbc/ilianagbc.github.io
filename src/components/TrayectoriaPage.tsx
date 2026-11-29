@@ -24,7 +24,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
       {/* 1. Editorial Biography & Personal Profile */}
       <section className="relative overflow-hidden bg-paper border-b border-rule py-12 lg:py-20">
-        <Backdrop src="images/web/escalera-atrio.jpg" position="50% 40%" opacity={0.16} />
+        <Backdrop src="images/web/escalera-atrio.jpg" position="50% 40%" opacity={0.45} tone="fade" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
@@ -105,47 +105,30 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
         </div>
       </section>
 
-      {/* 3. Pilares Diferenciales (Values & Methodology) */}
-      <section className="bg-plaster py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      {/* 3. Why trust me — black band, three large pillars */}
+      <section className="relative overflow-hidden bg-pine-deep text-white py-20 lg:py-28">
+        <Backdrop src="images/web/bloques-hormigon.jpg" position="50% 45%" opacity={0.3} tone="dark" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] max-w-3xl">
+            {lang === 'es' ? '¿Por qué confiarme tu proyecto?' : 'Why trust me with your project?'}
+          </h2>
 
-          <div className="max-w-2xl mb-10">
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-pine tracking-tight">
-              {lang === 'es' ? '¿Por qué confiar tu proyecto a Elirbea?' : 'Why entrust your project to Elirbea?'}
-            </h2>
-            <p className="text-base text-ink-muted mt-3 leading-relaxed">
-              {lang === 'es'
-                ? 'Haz clic en cada pilar para conocer el detalle de los flujos de trabajo aplicados.'
-                : 'Select any pillar to explore the operational workflows and technical guarantees.'}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="mt-14 lg:mt-20 grid md:grid-cols-3 gap-px bg-white/15">
             {VALUES.map((val) => (
               <button
                 key={val.id}
                 type="button"
                 onClick={() => setSelectedModalValue(val)}
-                className="text-left bg-paper p-7 rounded-none border border-rule hover:border-emerald transition-colors flex flex-col justify-between cursor-pointer group"
+                className="group text-left bg-pine-deep/85 hover:bg-white hover:text-ink p-8 lg:p-10 flex flex-col min-h-[300px] transition-colors cursor-pointer"
               >
-                <div>
-                  <h3 className="font-display font-medium text-xl text-pine mb-3 group-hover:text-emerald transition-colors">
-                    {val.title[lang]}
-                  </h3>
-
-                  <p className="text-sm text-ink-muted leading-relaxed">
-                    {val.shortDesc[lang]}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-rule/80 flex items-center justify-between text-xs font-medium text-emerald">
-                  <span>{lang === 'es' ? 'Ver detalle' : 'View details'}</span>
-                  <Plus className="w-4 h-4" />
-                </div>
+                <h3 className="text-2xl lg:text-3xl font-normal leading-snug">{val.title[lang]}</h3>
+                <p className="mt-4 text-white/70 group-hover:text-ink-muted leading-relaxed">{val.shortDesc[lang]}</p>
+                <span className="mt-auto pt-8 inline-flex items-center gap-2 text-sm text-[#9fd4b5] group-hover:text-emerald">
+                  {lang === 'es' ? 'Ver detalle' : 'See details'} <Plus className="w-4 h-4" />
+                </span>
               </button>
             ))}
           </div>
-
         </div>
       </section>
 

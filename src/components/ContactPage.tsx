@@ -423,6 +423,21 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         </div>
       </section>
 
+      {/* Closing banner: mirrors the header so the page reads as a sandwich */}
+      <section className="relative overflow-hidden bg-paper border-t border-rule py-20 lg:py-28">
+        <Backdrop src="images/web/barcelona-skyline.jpg" position="50% 50%" opacity={0.9} />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-5xl font-normal leading-[1.1]">
+            {lang === 'es' ? 'Gracias por tu confianza.' : 'Thank you for your trust.'}
+          </h2>
+          <p className="mt-4 text-lg text-ink-muted max-w-xl mx-auto">
+            {lang === 'es'
+              ? 'Leo cada mensaje personalmente y te respondo en un plazo de 48 horas laborables.'
+              : 'I read every message myself and reply within two working days.'}
+          </p>
+        </div>
+      </section>
+
     </div>
   );
 };
