@@ -8,6 +8,9 @@
  *   PATCH  /api/admin/leads/:id       update status / notes
  *   DELETE /api/admin/leads/:id       delete a lead
  *
+ * New leads trigger an email to NOTIFY_TO through Resend when RESEND_API_KEY
+ * is set (a Worker secret). Email failures never block saving the lead.
+ *
  * /api/admin/* requires a valid Cloudflare Access JWT (ACCESS_TEAM_DOMAIN +
  * ACCESS_AUD). If Access is not configured the admin API refuses every request.
  */
@@ -21,6 +24,12 @@ export interface Env {
   ACCESS_AUD?: string;
   /** Local development only (.dev.vars): skip Access and act as this email. */
   DEV_ADMIN_EMAIL?: string;
+  /** Resend API key (Worker secret). Without it no email is sent. */
+  RESEND_API_KEY?: string;
+  /** Where lead notifications go, e.g. "info@elirbea.com". */
+  NOTIFY_TO?: string;
+  /** Sender on a Resend-verified domain, e.g. "Elirbea web <web@elirbea.com>". */
+  NOTIFY_FROM?: string;
 }
 
 export const STATUSES = ['nuevo', 'contactado', 'propuesta', 'ganado', 'perdido'] as const;
@@ -71,7 +80,52 @@ async function sha256(text: string) {
 
 // ---------- Public: contact form ----------
 
-async function handleContact(request: Request, env: Env) {
+const esc = (v: string) =>
+  v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+interface NewLead {
+  name: string; email: string; company: string; phone: string;
+  projectType: string; services: string[]; message: string; lang: string;
+}
+
+/** Sends the lead to NOTIFY_TO via Resend. Reply-to is the visitor. */
+async function notifyNewLead(env: Env, lead: NewLead, adminUrl: string) {
+  if (!env.RESEND_API_KEY || !env.NOTIFY_TO || !env.NOTIFY_FROM) return;
+  const rows: Array<[string, string]> = [
+    ['Nombre', lead.name],
+    ['Email', lead.email],
+    ['Empresa', lead.company],
+    ['Teléfono', lead.phone],
+    ['Tipología', lead.projectType],
+    ['Servicios', lead.services.join(', ')],
+    ['Idioma', lead.lang.toUpperCase()],
+  ].filter(([, v]) => v) as Array<[string, string]>;
+  const html = `
+    <div style="font-family:Arial,sans-serif;color:#000;max-width:560px">
+      <h2 style="font-weight:normal">Nuevo contacto desde elirbea.com</h2>
+      <table style="border-collapse:collapse;width:100%">
+        ${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#66645f;vertical-align:top">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`).join('')}
+      </table>
+      ${lead.message ? `<p style="margin-top:20px;white-space:pre-wrap;border-top:1px solid #e4e4e1;padding-top:16px">${esc(lead.message)}</p>` : ''}
+      <p style="margin-top:24px"><a href="${adminUrl}" style="color:#000">Abrir en el CRM</a></p>
+    </div>`;
+  const text = `Nuevo contacto desde elirbea.com\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${lead.message}\n\nCRM: ${adminUrl}`;
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.NOTIFY_FROM,
+      to: [env.NOTIFY_TO],
+      reply_to: lead.email,
+      subject: `Nuevo contacto: ${lead.name}${lead.company ? ` (${lead.company})` : ''}`,
+      html,
+      text,
+    }),
+  });
+  if (!res.ok) console.error('Resend error', res.status, await res.text());
+}
+
+async function handleContact(request: Request, env: Env, ctx: ExecutionContext) {
   const origin = request.headers.get('Origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) {
     return json({ error: 'forbidden' }, 403);
@@ -110,6 +164,10 @@ async function handleContact(request: Request, env: Env) {
   }
 
   const now = new Date().toISOString();
+  const lead: NewLead = {
+    name, email, company: str(body.empresa, 200), phone: str(body.telefono, 50),
+    projectType: str(body.tipologiaActivo, 200), services, message, lang: body.lang === 'en' ? 'en' : 'es',
+  };
   await env.DB.prepare(
     `INSERT INTO leads (created_at, updated_at, name, email, company, phone, project_type, services, message, lang, ip_hash)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -117,17 +175,22 @@ async function handleContact(request: Request, env: Env) {
     .bind(
       now,
       now,
-      name,
-      email,
-      str(body.empresa, 200),
-      str(body.telefono, 50),
-      str(body.tipologiaActivo, 200),
+      lead.name,
+      lead.email,
+      lead.company,
+      lead.phone,
+      lead.projectType,
       JSON.stringify(services),
-      message,
-      body.lang === 'en' ? 'en' : 'es',
+      lead.message,
+      lead.lang,
       ipHash,
     )
     .run();
+
+  // Email in the background: the visitor gets their confirmation immediately.
+  ctx.waitUntil(
+    notifyNewLead(env, lead, new URL('/admin', request.url).toString()).catch((err) => console.error('notify failed', err)),
+  );
 
   return json({ ok: true }, 201);
 }
@@ -282,11 +345,11 @@ async function handleAdmin(request: Request, env: Env, url: URL) {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     try {
       if (url.pathname === '/api/contact') {
-        return request.method === 'POST' ? await handleContact(request, env) : json({ error: 'method_not_allowed' }, 405);
+        return request.method === 'POST' ? await handleContact(request, env, ctx) : json({ error: 'method_not_allowed' }, 405);
       }
       if (url.pathname.startsWith('/api/admin/')) return await handleAdmin(request, env, url);
       if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);

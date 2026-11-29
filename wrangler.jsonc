@@ -20,6 +20,10 @@
   // Fill these in after creating the Cloudflare Access application for /admin.
   "vars": {
     "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_AUD": "",
+    // Lead notifications via Resend. The API key is a secret:
+    // dashboard → Worker → Settings → Variables and Secrets → RESEND_API_KEY.
+    "NOTIFY_TO": "info@elirbea.com",
+    "NOTIFY_FROM": "Elirbea web <web@elirbea.com>"
   }
 }

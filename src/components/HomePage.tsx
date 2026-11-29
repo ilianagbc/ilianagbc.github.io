@@ -1,3 +1,4 @@
+import { Backdrop } from './Backdrop';
 import React from 'react';
 import { Language, INDUSTRY_BADGES } from '../content';
 import { BenefitsShowcase, AudiencePanels } from './HomeInteractive';
@@ -17,8 +18,9 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       <HeroSection lang={lang} onNavigate={onNavigate} />
 
       {/* 2. FIVE HIGHLIGHTS */}
-      <section className="bg-paper py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-paper py-20 lg:py-28">
+        <Backdrop src="images/proyectos/vuel-norte-dia.jpg" position="50% 30%" opacity={0.18} />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="mb-14 lg:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
               {lang === 'es'
@@ -32,8 +34,9 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       </section>
 
       {/* 3. SOFTWARE — black band, typographic list */}
-      <section className="bg-pine-deep text-white py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-pine-deep text-white py-20 lg:py-28">
+        <Backdrop src="images/proyectos/vuel-sur-noche.jpg" position="50% 60%" opacity={0.4} tone="dark" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] max-w-3xl">
             {lang === 'es' ? 'Las herramientas con las que calculo.' : 'The tools I calculate with.'}
           </h2>
@@ -54,8 +57,9 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       </section>
 
       {/* 4. WHO IT IS FOR */}
-      <section className="bg-paper py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-paper py-20 lg:py-28">
+        <Backdrop src="images/proyectos/vuel-interior.jpg" position="50% 40%" opacity={0.16} />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="mb-14 lg:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
               {lang === 'es'
@@ -69,8 +73,9 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       </section>
 
       {/* 5. CLOSING CALL TO ACTION */}
-      <section className="bg-mist">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 lg:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <section className="relative overflow-hidden bg-mist">
+        <Backdrop src="images/proyectos/vuel-sur-dia.jpg" position="50% 70%" opacity={0.35} />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 lg:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] text-ink max-w-3xl">
             {lang === 'es' ? '¿Hablamos de tu proyecto?' : "Let's talk about your project."}
           </h2>
