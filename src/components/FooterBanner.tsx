@@ -110,7 +110,7 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  {lang === 'es' ? 'Contacto directo' : 'Direct contact'}
+                  {lang === 'es' ? 'Contacto' : 'Contact'}
                 </button>
               </li>
             </ul>

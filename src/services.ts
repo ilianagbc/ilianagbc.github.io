@@ -100,8 +100,7 @@ export const SERVICES: Service[] = [
     ],
     appliesTo: ['CTE DB-HE 4 / HE 5', 'BREEAM Ene 04', 'LEED Renewable Energy'],
     image: 'images/web/fotovoltaica-cubierta.jpg',
-    imageAlt: L('Placas fotovoltaicas sobre una cubierta de teja', 'Solar panels on a tiled roof'),
-    credit: 'Foto: Marta Victoria, CC BY-SA 4.0',
+    imageAlt: L('Placas fotovoltaicas en la cubierta de un edificio de oficinas', 'Solar panels on an office building roof'),
   },
   {
     id: 'huella-carbono',

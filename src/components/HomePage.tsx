@@ -58,7 +58,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
 
       {/* 4. WHO IT IS FOR */}
       <section className="relative overflow-hidden bg-paper py-20 lg:py-28">
-        <Backdrop src="images/web/sala-conferencias.jpg" position="50% 30%" opacity={0.38} />
+        <Backdrop src="images/web/sala-conferencias.jpg" position="50% 30%" opacity={0.55} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="mb-14 lg:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">

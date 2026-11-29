@@ -72,33 +72,6 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     }
   },
   {
-    id: 'ingenierias',
-    title: {
-      es: 'Ingenierías',
-      en: 'Engineering Firms'
-    },
-    subtitle: {
-      es: 'Dimensionamiento de renovables, cargas térmicas horarias y gemelos digitales',
-      en: 'Renewables sizing, dynamic hourly thermal loads and building digital twins'
-    },
-    benefits: {
-      es: [
-        'Dimensionamiento técnico-económico de Solar FV, aerotermia y geotermia.',
-        'Cálculo dinámico 8.760h de demandas térmicas para evitar sobredimensionamiento.',
-        'Calibración de gemelos digitales para rehabilitación con amortización contrastada.'
-      ],
-      en: [
-        'Technical-economic sizing of PV solar, aerothermal and geothermal systems.',
-        'Dynamic 8,760h hourly simulation to prevent plant oversizing.',
-        'Calibrated digital twins for deep retrofits with validated payback periods.'
-      ]
-    },
-    ctaText: {
-      es: 'Ingenierías',
-      en: 'Engineering'
-    }
-  },
-  {
     id: 'consultorias',
     title: {
       es: 'Consultorías en edificación sostenible',
@@ -123,6 +96,33 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     ctaText: {
       es: 'Consultorías',
       en: 'Consultancies'
+    }
+  },
+  {
+    id: 'ingenierias',
+    title: {
+      es: 'Ingenierías',
+      en: 'Engineering Firms'
+    },
+    subtitle: {
+      es: 'Dimensionamiento de renovables, cargas térmicas horarias y gemelos digitales',
+      en: 'Renewables sizing, dynamic hourly thermal loads and building digital twins'
+    },
+    benefits: {
+      es: [
+        'Dimensionamiento técnico-económico de Solar FV, aerotermia y geotermia.',
+        'Cálculo dinámico 8.760h de demandas térmicas para evitar sobredimensionamiento.',
+        'Calibración de gemelos digitales para rehabilitación con amortización contrastada.'
+      ],
+      en: [
+        'Technical-economic sizing of PV solar, aerothermal and geothermal systems.',
+        'Dynamic 8,760h hourly simulation to prevent plant oversizing.',
+        'Calibrated digital twins for deep retrofits with validated payback periods.'
+      ]
+    },
+    ctaText: {
+      es: 'Ingenierías',
+      en: 'Engineering'
     }
   }
 ];
@@ -441,14 +441,16 @@ export const FOOTER_CONTENT: FooterContent = {
     },
     trustBullets: {
       es: [
-        'Trato directo conmigo',
-        'Defensa técnica en auditorías',
-        'Modelos nativos y abiertos'
+        'Hablas siempre con la ingeniera que hace los cálculos',
+        'Propuesta con alcance, plazo y precio cerrados',
+        'Modelos y resultados abiertos, listos para el assessor',
+        'Acompañamiento hasta la certificación final'
       ],
       en: [
-        'Direct contact with me',
-        'Technical defense in audits',
-        'Open and native models'
+        'You always talk to the engineer doing the calculations',
+        'Proposal with fixed scope, timeline and price',
+        'Open models and results, ready for the assessor',
+        'Support through to final certification'
       ]
     }
   },
