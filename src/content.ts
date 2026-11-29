@@ -99,30 +99,30 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     }
   },
   {
-    id: 'constructoras',
+    id: 'consultorias',
     title: {
-      es: 'Constructoras',
-      en: 'General Contractors'
+      es: 'Consultorías en edificación sostenible',
+      en: 'Sustainable building consultancies'
     },
     subtitle: {
-      es: 'Garantía de cumplimiento en obra, trazabilidad de calidades y desvíos cero',
-      en: 'Site compliance assurance, quality traceability, and zero execution deviations'
+      es: 'Capacidad de simulación especializada cuando la necesitas',
+      en: 'Specialist simulation capacity when you need it'
     },
     benefits: {
       es: [
-        'Optimización y validación técnica de materiales, espesores de aislamiento y carpinterías para evitar sobrecostes en obra.',
-        'Análisis de Ciclo de Vida (ACV) y justificación rigurosa de DAPs de proveedores.',
-        'Defensa técnica de soluciones constructivas ante auditorías y dirección facultativa.'
+        'Modelos energéticos y de confort listos para presentar a tus clientes y assessors.',
+        'Apoyo en picos de trabajo para LEED, BREEAM, WELL y Passivhaus sin ampliar plantilla.',
+        'Análisis de ciclo de vida, CFD y luz natural como servicio técnico de apoyo.'
       ],
       en: [
-        'Technical optimization and validation of building materials, insulation thicknesses, and glazing to prevent on-site cost overruns.',
-        'Life Cycle Assessment (LCA) and strict supplier EPD compliance verification.',
-        'Technical defense of construction detailing during site audits and supervision.'
+        'Energy and comfort models ready to present to your clients and assessors.',
+        'Support during busy periods for LEED, BREEAM, WELL and Passivhaus without adding headcount.',
+        'Life-cycle assessment, CFD and daylight studies as a technical back-office service.'
       ]
     },
     ctaText: {
-      es: 'Constructoras',
-      en: 'Contractors'
+      es: 'Consultorías',
+      en: 'Consultancies'
     }
   }
 ];
@@ -327,15 +327,16 @@ export interface IndustryBadge {
   name: string;
   category: string;
   description: string;
+  descriptionEn: string;
 }
 
 export const INDUSTRY_BADGES: IndustryBadge[] = [
-  { name: 'EnergyPlus', category: '', description: 'Motor de cálculo dinámico DOE' },
-  { name: 'Radiance', category: '', description: 'Simulación de luz natural y sDA' },
-  { name: 'DesignBuilder', category: '', description: 'Interfaz gráfica de simulación térmica' },
-  { name: 'TeKton 3D', category: '', description: 'Cálculo y justificación CTE DB-HE' },
-  { name: 'CYPETHERM HE Plus', category: '', description: 'Certificación oficial CTE y CEE' },
-  { name: 'AutoCAD', category: '', description: 'Diseño arquitectónico y detalle BIM/CAD' }
+  { name: 'EnergyPlus', category: '', description: 'Motor de cálculo dinámico DOE', descriptionEn: 'DOE dynamic simulation engine' },
+  { name: 'Radiance', category: '', description: 'Simulación de luz natural y sDA', descriptionEn: 'Daylight simulation and sDA' },
+  { name: 'DesignBuilder', category: '', description: 'Interfaz gráfica de simulación térmica', descriptionEn: 'Thermal simulation interface' },
+  { name: 'TeKton 3D', category: '', description: 'Cálculo y justificación CTE DB-HE', descriptionEn: 'CTE DB-HE calculation and compliance' },
+  { name: 'CYPETHERM HE Plus', category: '', description: 'Certificación oficial CTE y CEE', descriptionEn: 'Official CTE compliance and EPC' },
+  { name: 'AutoCAD', category: '', description: 'Diseño arquitectónico y detalle BIM/CAD', descriptionEn: 'Architectural design and BIM/CAD detailing' }
 ];
 
 export interface FaqItem {
