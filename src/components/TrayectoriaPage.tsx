@@ -24,7 +24,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
       {/* 1. Editorial Biography & Personal Profile */}
       <section className="relative overflow-hidden bg-paper border-b border-rule py-12 lg:py-20">
-        <Backdrop src="images/web/pergola-bioclimatica.jpg" position="50% 40%" opacity={0.3} />
+        <Backdrop src="images/web/escalera-atrio.jpg" position="50% 40%" opacity={0.45} tone="fade" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
@@ -105,25 +105,25 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
         </div>
       </section>
 
-      {/* 3. Why trust me — black band, three large pillars */}
-      <section className="relative overflow-hidden bg-pine-deep text-white py-20 lg:py-28">
-        <Backdrop src="images/web/bloques-hormigon.jpg" position="50% 45%" opacity={0.3} tone="dark" />
+      {/* 3. Why trust me — light pergola photo, three large pillars */}
+      <section className="relative overflow-hidden bg-paper text-ink py-20 lg:py-28 border-t border-rule">
+        <Backdrop src="images/web/pergola-bioclimatica.jpg" position="50% 40%" opacity={0.45} tone="fade" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] max-w-3xl">
             {lang === 'es' ? '¿Por qué confiarme tu proyecto?' : 'Why trust me with your project?'}
           </h2>
 
-          <div className="mt-14 lg:mt-20 grid md:grid-cols-3 gap-px bg-white/15">
+          <div className="mt-14 lg:mt-20 grid md:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
             {VALUES.map((val) => (
               <button
                 key={val.id}
                 type="button"
                 onClick={() => setSelectedModalValue(val)}
-                className="group text-left bg-pine-deep/85 hover:bg-white hover:text-ink p-8 lg:p-10 flex flex-col min-h-[300px] transition-colors cursor-pointer"
+                className="group text-left bg-white/85 backdrop-blur-sm hover:bg-ink hover:text-white p-8 lg:p-10 flex flex-col min-h-[300px] transition-colors cursor-pointer"
               >
                 <h3 className="text-2xl lg:text-3xl font-normal leading-snug">{val.title[lang]}</h3>
-                <p className="mt-4 text-white/70 group-hover:text-ink-muted leading-relaxed">{val.shortDesc[lang]}</p>
-                <span className="mt-auto pt-8 inline-flex items-center gap-2 text-sm text-[#9fd4b5] group-hover:text-emerald">
+                <p className="mt-4 text-ink-muted group-hover:text-white/70 leading-relaxed">{val.shortDesc[lang]}</p>
+                <span className="mt-auto pt-8 inline-flex items-center gap-2 text-sm text-emerald group-hover:text-[#9fd4b5]">
                   {lang === 'es' ? 'Ver detalle' : 'See details'} <Plus className="w-4 h-4" />
                 </span>
               </button>

@@ -21,6 +21,8 @@ export interface Service {
   imageAlt: LocalizedString;
   /** Attribution for third-party photos. */
   credit?: string;
+  /** Shown on hover instead of revealing the photo's own colour. */
+  hoverImage?: string;
 }
 
 const L = (es: string, en: string): LocalizedString => ({ es, en });
@@ -81,6 +83,7 @@ export const SERVICES: Service[] = [
     ],
     appliesTo: ['BREEAM En Uso / Rehabilitación', 'LEED O+M', 'EnerPHit', L('Ayudas y subvenciones', 'Grants and subsidies')],
     image: 'images/web/maqueta-barcelona-detalle.jpg',
+    hoverImage: 'images/web/maqueta-barcelona-color.jpg',
     imageAlt: L('Maqueta urbana de Barcelona', 'Urban model of Barcelona'),
   },
   {

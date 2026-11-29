@@ -44,13 +44,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, on
         {SERVICES.map((s) => (
           <article key={s.id} id={s.id} className="py-14 lg:py-20 border-b border-rule grid md:grid-cols-12 gap-8 lg:gap-14">
             <figure className="md:col-span-4 lg:col-span-3 group">
-              <div className="aspect-[4/5] overflow-hidden bg-mist">
+              <div className="relative aspect-[4/5] overflow-hidden bg-mist">
                 <img
                   src={`${base}${s.image}`}
                   alt={s.imageAlt[lang]}
                   loading="lazy"
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700"
                 />
+                {s.hoverImage && (
+                  <img
+                    src={`${base}${s.hoverImage}`}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                  />
+                )}
               </div>
               {s.credit && (
                 <figcaption className="mt-2 text-xs text-ink-muted">
