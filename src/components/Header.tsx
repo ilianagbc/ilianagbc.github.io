@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Brand Logo - Clicking here goes to HOME */}
         <button
           onClick={() => handleNavClick('home')}
-          className="flex items-center text-left cursor-pointer py-1 rounded-sm"
+          className="flex items-center text-left cursor-pointer py-1 rounded-none"
           title={lang === 'es' ? 'Ir al inicio' : 'Go to homepage'}
           id="brand-logo-btn"
         >
@@ -101,12 +101,12 @@ export const Header: React.FC<HeaderProps> = ({
           <span className={`h-5 w-px ${overHero ? 'bg-white/30' : 'bg-rule'}`} aria-hidden="true" />
 
           {/* Language Switcher */}
-          <div className={`flex items-center p-0.5 rounded-md border text-xs font-medium ${overHero ? 'bg-white/10 border-white/25' : 'bg-paper border-rule'}`}>
+          <div className={`flex items-center p-0.5 rounded-none border text-xs font-medium ${overHero ? 'bg-white/10 border-white/25' : 'bg-paper border-rule'}`}>
             <button
               type="button"
               id="lang-btn-es"
               onClick={() => onLanguageChange('es')}
-              className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-none transition-colors cursor-pointer ${
                 lang === 'es'
                   ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
                   : (overHero ? 'text-white/80 hover:text-white' : 'text-ink-muted hover:text-pine')
@@ -118,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="lang-btn-en"
               onClick={() => onLanguageChange('en')}
-              className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-none transition-colors cursor-pointer ${
                 lang === 'en'
                   ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
                   : (overHero ? 'text-white/80 hover:text-white' : 'text-ink-muted hover:text-pine')
@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="nav-tab-contacto"
             onClick={() => handleNavClick('contacto')}
             aria-current={activePage === 'contacto' ? 'page' : undefined}
-            className={`inline-flex items-center justify-center px-5 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center px-5 py-2.5 rounded-none text-sm font-medium transition-colors cursor-pointer ${
               overHero
                 ? 'bg-white text-pine hover:bg-emerald-soft'
                 : activePage === 'contacto'
@@ -148,11 +148,11 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Mobile controls */}
         <div className="flex items-center gap-2.5 md:hidden">
-          <div className={`flex items-center p-0.5 rounded-md border text-xs font-medium ${overHero ? 'bg-white/10 border-white/25' : 'bg-paper border-rule'}`}>
+          <div className={`flex items-center p-0.5 rounded-none border text-xs font-medium ${overHero ? 'bg-white/10 border-white/25' : 'bg-paper border-rule'}`}>
             <button
               type="button"
               onClick={() => onLanguageChange('es')}
-              className={`px-2 py-1 rounded-[4px] transition-colors ${
+              className={`px-2 py-1 rounded-none transition-colors ${
                 lang === 'es'
                   ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
                   : (overHero ? 'text-white/80' : 'text-ink-muted')
@@ -163,7 +163,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => onLanguageChange('en')}
-              className={`px-2 py-1 rounded-[4px] transition-colors ${
+              className={`px-2 py-1 rounded-none transition-colors ${
                 lang === 'en'
                   ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
                   : (overHero ? 'text-white/80' : 'text-ink-muted')
@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-md border transition-colors ${overHero ? 'border-white/30 bg-white/10 text-white' : 'border-rule bg-paper text-pine hover:bg-mist'}`}
+            className={`p-2 rounded-none border transition-colors ${overHero ? 'border-white/30 bg-white/10 text-white' : 'border-rule bg-paper text-pine hover:bg-mist'}`}
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
             id="mobile-menu-btn"
@@ -191,7 +191,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="md:hidden border-t border-rule bg-paper px-5 py-5 space-y-2">
           <button
             onClick={() => handleNavClick('home')}
-            className={`w-full text-left px-3.5 py-3 rounded-md text-sm font-medium transition-colors flex items-center justify-between ${
+            className={`w-full text-left px-3.5 py-3 rounded-none text-sm font-medium transition-colors flex items-center justify-between ${
               activePage === 'home'
                 ? 'bg-emerald-soft text-pine font-semibold border-l-2 border-emerald'
                 : 'text-ink hover:bg-plaster'
@@ -202,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => handleNavClick('servicios')}
-            className={`w-full text-left px-3.5 py-3 rounded-md text-sm font-medium transition-colors flex items-center justify-between ${
+            className={`w-full text-left px-3.5 py-3 rounded-none text-sm font-medium transition-colors flex items-center justify-between ${
               activePage === 'servicios'
                 ? 'bg-emerald-soft text-pine font-semibold border-l-2 border-emerald'
                 : 'text-ink hover:bg-plaster'
@@ -213,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => handleNavClick('trayectoria')}
-            className={`w-full text-left px-3.5 py-3 rounded-md text-sm font-medium transition-colors flex items-center justify-between ${
+            className={`w-full text-left px-3.5 py-3 rounded-none text-sm font-medium transition-colors flex items-center justify-between ${
               activePage === 'trayectoria'
                 ? 'bg-emerald-soft text-pine font-semibold border-l-2 border-emerald'
                 : 'text-ink hover:bg-plaster'
@@ -225,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="pt-2">
             <button
               onClick={() => handleNavClick('contacto')}
-              className="w-full text-center py-3 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors"
+              className="w-full text-center py-3 rounded-none text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors"
             >
               {lang === 'es' ? 'Contactar y pedir propuesta' : 'Contact & request proposal'}
             </button>

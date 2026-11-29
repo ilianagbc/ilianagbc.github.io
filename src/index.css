@@ -1,36 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* IBNB Architectural Engineering Palette (anchored to official brand mark) */
-  --color-plaster: #f6f8f6;
-  --color-paper: #ffffff;
-  --color-mist: #ebf0ec;
-  --color-pine: #073520;
-  --color-pine-deep: #052617;
-  --color-emerald: #157a4b;
-  --color-emerald-soft: #e6f2eb;
-  --color-brass: #9a6f22;
-  --color-brass-soft: #f7f1e3;
-  --color-ink: #1f2924;
-  --color-ink-muted: #526059;
-  --color-rule: #d5ded8;
-
-  /* Legacy aliases preserved for compatibility */
-  --color-nt-bg: #f6f8f6;
-  --color-nt-surface: #ffffff;
-  --color-nt-sidebar: #ebf0ec;
-  --color-nt-primary: #073520;
-  --color-nt-primary-dark: #052617;
-  --color-nt-accent: #157a4b;
-  --color-nt-accent-light: #24975e;
-  --color-nt-accent-soft: #e6f2eb;
-  --color-nt-text-main: #1f2924;
-  --color-nt-text-muted: #526059;
-  --color-nt-line: #d5ded8;
+  /* Elirbea palette: black & white, green only as an occasional accent.
+     Token names are kept from the original design so every page picks them up. */
+  --color-plaster: #ffffff;      /* page background */
+  --color-paper: #ffffff;        /* surfaces */
+  --color-mist: #f3f3f1;         /* light grey bands */
+  --color-pine: #0b0b0b;         /* primary: near-black */
+  --color-pine-deep: #000000;    /* darkest surfaces (footer, hero) */
+  --color-emerald: #1e7a4d;      /* accent green (sparingly) */
+  --color-emerald-soft: #eef4f0;
+  --color-brass: #8a8a86;        /* neutral accent */
+  --color-brass-soft: #f3f3f1;
+  --color-ink: #0b0b0b;
+  --color-ink-muted: #6b6b68;
+  --color-rule: #e4e4e1;
 }
 
 @layer base {
@@ -44,11 +32,12 @@
     background-color: var(--color-plaster);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.005em;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   :is(a, button, input, select, textarea):focus-visible {
@@ -70,7 +59,7 @@
   animation: pageFadeIn 200ms ease-out both;
 }
 
-/* Signature viewfinder corner ticks echoing the IBNB mark */
+/* Signature viewfinder corner ticks echoing the Elirbea mark */
 .ibnb-viewfinder {
   position: relative;
 }
@@ -115,4 +104,16 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Software marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }

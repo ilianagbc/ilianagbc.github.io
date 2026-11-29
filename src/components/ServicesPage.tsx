@@ -52,7 +52,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       <section className="bg-paper border-b border-rule py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-4">
-            <h1 className="font-display text-3xl sm:text-5xl font-bold text-pine tracking-[-0.03em] leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
               {lang === 'es'
                 ? 'Servicios especializados en edificación sostenible'
                 : 'Specialized sustainable building services'}
@@ -72,7 +72,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
           <div className="max-w-2xl mb-10">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-pine tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-pine tracking-tight">
               {lang === 'es' ? 'Servicios técnicos' : 'Technical services'}
             </h2>
             <p className="text-sm sm:text-base text-ink-muted mt-2 leading-relaxed">
@@ -89,19 +89,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               return (
                 <div
                   key={service.id}
-                  className="bg-paper rounded-lg border border-rule hover:border-emerald/70 p-7 transition-colors flex flex-col justify-between"
+                  className="bg-paper rounded-none border border-rule hover:border-emerald/70 p-7 transition-colors flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <span className="text-xs font-medium text-emerald">
                         {service.category[lang]}
                       </span>
-                      <div className="w-9 h-9 bg-emerald-soft rounded-md flex items-center justify-center text-emerald shrink-0">
+                      <div className="w-9 h-9 bg-emerald-soft rounded-none flex items-center justify-center text-emerald shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-pine mb-3 leading-snug">
+                    <h3 className="font-display text-xl font-medium text-pine mb-3 leading-snug">
                       {service.name[lang]}
                     </h3>
 
@@ -120,18 +120,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             })}
 
             {/* 6th Card: Custom Combined Scope — Primary Dark Anchor */}
-            <div className="bg-pine text-white rounded-lg p-7 flex flex-col justify-between">
+            <div className="bg-pine text-white rounded-none p-7 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-3 mb-5">
                   <span className="text-xs font-medium text-[#7dd3a5]">
                     {lang === 'es' ? 'Alcance combinado' : 'Custom scopes'}
                   </span>
-                  <div className="w-9 h-9 rounded-md bg-white/10 flex items-center justify-center text-white shrink-0">
+                  <div className="w-9 h-9 rounded-none bg-white/10 flex items-center justify-center text-white shrink-0">
                     <Sliders className="w-4 h-4" />
                   </div>
                 </div>
 
-                <h3 className="font-display text-2xl font-bold text-white mb-3 leading-snug">
+                <h3 className="font-display text-2xl font-medium text-white mb-3 leading-snug">
                   {lang === 'es' ? 'Paquetes combinados a medida' : 'Tailored multi-disciplinary bundles'}
                 </h3>
 
@@ -147,7 +147,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   onNavigate('contacto');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="w-full inline-flex items-center justify-center bg-paper hover:bg-emerald-soft text-pine py-3 px-5 rounded-md text-sm font-semibold transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center bg-paper hover:bg-emerald-soft text-pine py-3 px-5 rounded-none text-sm font-semibold transition-colors cursor-pointer"
               >
                 {lang === 'es' ? 'Solicitar propuesta combinada' : 'Request combined proposal'}
               </button>
@@ -162,7 +162,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
           <div className="max-w-2xl mb-10">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-pine tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-pine tracking-tight">
               {lang === 'es' ? 'Metodología de trabajo y logística' : 'Work methodology & logistics'}
             </h2>
             <p className="text-sm sm:text-base text-ink-muted mt-2 leading-relaxed">
@@ -176,7 +176,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <div className="grid lg:grid-cols-12 gap-8 items-start">
 
             {/* Left Column: Disciplined Index Tabs (4 cols) */}
-            <div className="lg:col-span-4 bg-paper border border-rule rounded-lg overflow-hidden divide-y divide-rule">
+            <div className="lg:col-span-4 bg-paper border border-rule rounded-none overflow-hidden divide-y divide-rule">
               {METHODOLOGY_STEPS.map((step, idx) => {
                 const isSelected = activeMethodologyIndex === idx;
 
@@ -194,7 +194,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     <span className={`text-xs font-medium block mb-1 ${isSelected ? 'text-emerald' : 'text-ink-muted'}`}>
                       {step.badge[lang]}
                     </span>
-                    <span className={`font-display font-bold text-[15px] block leading-snug ${isSelected ? 'text-pine' : 'text-ink'}`}>
+                    <span className={`font-display font-medium text-[15px] block leading-snug ${isSelected ? 'text-pine' : 'text-ink'}`}>
                       {step.title[lang]}
                     </span>
                   </button>
@@ -203,7 +203,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </div>
 
             {/* Right Column: Active Technical Specification Sheet (8 cols) */}
-            <div className="lg:col-span-8 bg-paper rounded-lg border border-rule p-6 sm:p-9 space-y-8">
+            <div className="lg:col-span-8 bg-paper rounded-none border border-rule p-6 sm:p-9 space-y-8">
 
               {/* Sheet Header */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-rule">
@@ -211,14 +211,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <span className="text-xs font-medium text-emerald block">
                     {currentStep.phase[lang]}
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-pine tracking-tight leading-tight">
+                  <h3 className="font-display text-2xl sm:text-3xl font-medium text-pine tracking-tight leading-tight">
                     {currentStep.title[lang]}
                   </h3>
                 </div>
 
                 <button
                   onClick={() => handleHireService(currentStep.title[lang])}
-                  className="self-start inline-flex items-center justify-center bg-pine hover:bg-emerald text-white px-5 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer shrink-0"
+                  className="self-start inline-flex items-center justify-center bg-pine hover:bg-emerald text-white px-5 py-2.5 rounded-none text-sm font-medium transition-colors cursor-pointer shrink-0"
                 >
                   {lang === 'es' ? 'Consultar esta área' : 'Inquire for this area'}
                 </button>
@@ -242,7 +242,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <span>{lang === 'es' ? 'Flujo de trabajo operativo en 4 fases' : '4-phase operating workflow'}</span>
                 </h4>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border border-rule rounded-md divide-y sm:divide-y-0 sm:divide-x divide-rule bg-plaster/50">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border border-rule rounded-none divide-y sm:divide-y-0 sm:divide-x divide-rule bg-plaster/50">
 
                   {/* Phase 01: Reception */}
                   <div className="p-4 space-y-2">
@@ -250,7 +250,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       <span className="font-mono text-xs font-semibold text-emerald tabular-nums">01</span>
                       <FileText className="w-4 h-4 text-ink-muted" />
                     </div>
-                    <span className="font-display text-sm font-bold text-pine block leading-snug">
+                    <span className="font-display text-sm font-medium text-pine block leading-snug">
                       {lang === 'es' ? 'Recepción de proyecto' : 'Project intake'}
                     </span>
                     <p className="text-xs text-ink-muted leading-relaxed">
@@ -264,7 +264,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       <span className="font-mono text-xs font-semibold text-emerald tabular-nums">02</span>
                       <Video className="w-4 h-4 text-ink-muted" />
                     </div>
-                    <span className="font-display text-sm font-bold text-pine block leading-snug">
+                    <span className="font-display text-sm font-medium text-pine block leading-snug">
                       {lang === 'es' ? 'Sesiones de seguimiento' : 'Follow-up sessions'}
                     </span>
                     <p className="text-xs text-ink-muted leading-relaxed">
@@ -278,7 +278,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       <span className="font-mono text-xs font-semibold text-emerald tabular-nums">03</span>
                       <RefreshCw className="w-4 h-4 text-ink-muted" />
                     </div>
-                    <span className="font-display text-sm font-bold text-pine block leading-snug">
+                    <span className="font-display text-sm font-medium text-pine block leading-snug">
                       {lang === 'es' ? 'Revisiones e iteraciones' : 'Reviews & iterations'}
                     </span>
                     <p className="text-xs text-ink-muted leading-relaxed">
@@ -292,7 +292,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       <span className="font-mono text-xs font-semibold text-emerald tabular-nums">04</span>
                       <Send className="w-4 h-4 text-ink-muted" />
                     </div>
-                    <span className="font-display text-sm font-bold text-pine block leading-snug">
+                    <span className="font-display text-sm font-medium text-pine block leading-snug">
                       {lang === 'es' ? 'Entrega ejecutiva' : 'Executive handover'}
                     </span>
                     <p className="text-xs text-ink-muted leading-relaxed">
@@ -305,7 +305,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
               {/* Area 2 ONLY: Official Certification Evidence Ledger */}
               {currentStep.certEvidence && (
-                <div className="bg-plaster rounded-md p-6 border border-rule border-l-[3px] border-l-brass space-y-4">
+                <div className="bg-plaster rounded-none p-6 border border-rule border-l-[3px] border-l-brass space-y-4">
                   <div className="flex items-center gap-2">
                     <Award className="w-4 h-4 text-brass shrink-0" />
                     <span className="text-sm font-semibold text-pine">

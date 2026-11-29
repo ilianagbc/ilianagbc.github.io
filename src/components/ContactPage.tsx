@@ -106,7 +106,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   const fieldClasses =
-    'w-full px-3.5 py-2.5 rounded-md border border-rule bg-plaster/50 focus:bg-paper focus:border-emerald focus:ring-2 focus:ring-emerald/15 text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors';
+    'w-full px-3.5 py-2.5 rounded-none border border-rule bg-plaster/50 focus:bg-paper focus:border-emerald focus:ring-2 focus:ring-emerald/15 text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors';
 
   return (
     <div className="page-enter">
@@ -115,7 +115,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <section className="bg-paper border-b border-rule py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <h1 className="font-display text-3xl sm:text-5xl font-bold text-pine tracking-[-0.03em] leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
               {lang === 'es' ? '¿Cómo puedo ayudarte?' : 'How can I help you?'}
             </h1>
             <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
@@ -135,12 +135,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             {/* Left Column: Direct Info (5 cols) */}
             <div className="lg:col-span-5 space-y-5">
 
-              <div className="bg-pine text-white p-7 rounded-lg space-y-5">
+              <div className="bg-pine text-white p-7 rounded-none space-y-5">
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-[#7dd3a5] block">
                     {lang === 'es' ? 'Asesoría directa' : 'Direct advisory'}
                   </span>
-                  <h2 className="font-display font-bold text-2xl text-white leading-snug">
+                  <h2 className="font-display font-medium text-2xl text-white leading-snug">
                     {lang === 'es' ? 'Trato directo conmigo' : 'Direct contact with me'}
                   </h2>
                 </div>
@@ -163,12 +163,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="bg-paper rounded-lg border border-rule divide-y divide-rule">
+              <div className="bg-paper rounded-none border border-rule divide-y divide-rule">
                 <a
                   href="mailto:ilianagbc@gmail.com"
                   className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
                 >
-                  <div className="w-9 h-9 rounded-md bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-none bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
@@ -185,7 +185,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   rel="noreferrer"
                   className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
                 >
-                  <div className="w-9 h-9 rounded-md bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-none bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
                     <Linkedin className="w-4 h-4" />
                   </div>
                   <div>
@@ -200,14 +200,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
             {/* Right Column: Form Surface (7 cols) */}
-            <div className="lg:col-span-7 relative bg-paper rounded-lg border border-rule p-6 sm:p-9">
+            <div className="lg:col-span-7 relative bg-paper rounded-none border border-rule p-6 sm:p-9">
 
               {formStatus === 'success' ? (
                 <div className="py-10 text-center space-y-4">
                   <div className="w-12 h-12 bg-emerald-soft text-emerald rounded-full flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-pine">
+                  <h3 className="font-display font-medium text-2xl text-pine">
                     {lang === 'es' ? 'Consulta enviada con éxito' : 'Inquiry sent successfully'}
                   </h3>
                   <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
@@ -219,7 +219,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setFormStatus('idle')}
-                      className="px-5 py-2.5 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-none text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
                     >
                       {lang === 'es' ? 'Enviar otra consulta' : 'Send another inquiry'}
                     </button>
@@ -230,7 +230,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="w-12 h-12 bg-red-50 text-red-700 rounded-full flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-pine">
+                  <h3 className="font-display font-medium text-2xl text-pine">
                     {lang === 'es' ? 'No se pudo enviar el mensaje' : 'Could not send message'}
                   </h3>
                   <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
@@ -242,7 +242,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setFormStatus('idle')}
-                      className="px-5 py-2.5 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-none text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
                     >
                       {lang === 'es' ? 'Reintentar' : 'Try again'}
                     </button>
@@ -289,7 +289,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                           setFormData({ ...formData, email: e.target.value });
                           if (emailError) setEmailError('');
                         }}
-                        className={`w-full px-3.5 py-2.5 rounded-md border text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors ${
+                        className={`w-full px-3.5 py-2.5 rounded-none border text-sm text-ink placeholder:text-ink-muted/65 outline-hidden transition-colors ${
                           emailError
                             ? 'border-red-600 bg-red-50/30 focus:ring-2 focus:ring-red-200'
                             : 'border-rule bg-plaster/50 focus:bg-paper focus:border-emerald focus:ring-2 focus:ring-emerald/15'
@@ -405,7 +405,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <button
                     type="submit"
                     disabled={formStatus === 'sending'}
-                    className="w-full py-3.5 rounded-md text-sm font-semibold bg-pine hover:bg-emerald text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+                    className="w-full py-3.5 rounded-none text-sm font-semibold bg-pine hover:bg-emerald text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
                   >
                     {formStatus === 'sending'
                       ? (lang === 'es' ? 'Enviando...' : 'Sending...')
