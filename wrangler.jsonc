@@ -2,42 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "ilianagbc-github-io",
-  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
-  "observability": { "enabled": true },
-  // Static site built by Vite. The Worker only runs first for the API;
-  // every other path is served from dist/ with SPA fallback to index.html.
+  // Static site built by Vite, served by Workers Static Assets with SPA fallback.
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
-  // CRM database. Created automatically on first deploy (no ID needed).
-  "d1_databases": [
-    { "binding": "DB", "database_name": "elirbea-crm" }
-  ],
-  // Fill these in after creating the Cloudflare Access application for /admin.
-  "vars": {
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
-    // Lead notifications via Resend. The API key is a secret:
-    // dashboard → Worker → Settings → Variables and Secrets → RESEND_API_KEY.
-    "NOTIFY_TO": "info@elirbea.com",
-    "NOTIFY_FROM": "Elirbea web <web@elirbea.com>"
-  },
-  // Pull-request previews (wrangler preview). They use their own database
-  // and no Access or email settings, so previews never touch real leads:
-  // the form works, the /admin panel stays locked and no email is sent.
-  "previews": {
-    "vars": {
-      "ACCESS_TEAM_DOMAIN": "",
-      "ACCESS_AUD": "",
-      "NOTIFY_TO": "",
-      "NOTIFY_FROM": ""
-    },
-    "d1_databases": [
-      { "binding": "DB", "database_name": "elirbea-crm-preview" }
-    ]
+    "not_found_handling": "single-page-application"
   }
 }

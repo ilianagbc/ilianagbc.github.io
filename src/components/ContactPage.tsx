@@ -84,12 +84,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     };
 
     try {
-      const res = await fetch('/api/contact', {
+      // Honeypot filled: a bot. Pretend success and send nothing.
+      if (honeypot) {
+        setFormStatus('success');
+        return;
+      }
+      // Google Apps Script (writes to the contact spreadsheet). no-cors: the
+      // response is opaque, so only network errors can be detected.
+      await fetch('https://script.google.com/macros/s/AKfycbwqCjh6ag-l_VABxTJw_u52kn9Yqf096NhIUlnvZ6Jf3X-YmkaZsXNoM5_ffmZT_xoV5A/exec', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, lang, website: honeypot })
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, idioma: lang })
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       setFormStatus('success');
       setFormData({
