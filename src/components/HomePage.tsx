@@ -19,7 +19,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
 
       {/* 2. FIVE HIGHLIGHTS */}
       <section className="relative overflow-hidden bg-paper py-20 lg:py-28">
-        <Backdrop src="images/web/maqueta-barcelona.jpg" position="50% 70%" opacity={0.2} />
+        <Backdrop src="images/web/atrio-vegetacion.jpg" position="50% 55%" opacity={0.32} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="mb-14 lg:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
@@ -35,7 +35,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
 
       {/* 3. SOFTWARE — black band, typographic list */}
       <section className="relative overflow-hidden bg-pine-deep text-white py-20 lg:py-28">
-        <Backdrop src="images/proyectos/vuel-sur-noche.jpg" position="50% 60%" opacity={0.4} tone="dark" />
+        <Backdrop src="images/web/bloques-hormigon.jpg" position="50% 55%" opacity={0.35} tone="dark" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] max-w-3xl">
             {lang === 'es' ? 'Las herramientas con las que calculo.' : 'The tools I calculate with.'}
@@ -58,7 +58,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
 
       {/* 4. WHO IT IS FOR */}
       <section className="relative overflow-hidden bg-paper py-20 lg:py-28">
-        <Backdrop src="images/web/sala-conferencias.jpg" position="50% 30%" opacity={0.16} />
+        <Backdrop src="images/web/barcelona-skyline.jpg" position="50% 50%" opacity={0.4} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="mb-14 lg:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] text-ink max-w-3xl">
@@ -74,7 +74,6 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
 
       {/* 5. CLOSING CALL TO ACTION */}
       <section className="relative overflow-hidden bg-mist">
-        <Backdrop src="images/proyectos/vuel-sur-dia.jpg" position="50% 70%" opacity={0.35} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 lg:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] text-ink max-w-3xl">
             {lang === 'es' ? '¿Hablamos de tu proyecto?' : "Let's talk about your project."}

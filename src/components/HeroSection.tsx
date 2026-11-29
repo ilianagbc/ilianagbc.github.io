@@ -26,17 +26,17 @@ const SLIDES: HeroSlide[] = [
   {
     word: { es: 'Verificar', en: 'Verify' },
     caption: { es: 'Créditos de energía para LEED, BREEAM, WELL y Passivhaus', en: 'Energy credits for LEED, BREEAM, WELL and Passivhaus' },
-    image: 'images/proyectos/vuel-norte-dia.jpg',
-    alt: { es: 'Casa VUEL: fachada norte con celosía vegetal y muro de piedra', en: 'Casa VUEL: north façade with planted screen and stone wall' },
-    position: '50% 40%',
+    image: 'images/proyectos/vuel-interior.jpg',
+    alt: { es: 'Casa VUEL: salón, comedor y cocina con lucernarios y madera', en: 'Casa VUEL: living, dining and kitchen with rooflights and timber' },
+    position: '50% 50%',
     zoom: 1,
   },
   {
     word: { es: 'Optimizar', en: 'Optimise' },
     caption: { es: 'Rehabilitación, renovables y carbono con el retorno calculado', en: 'Retrofit, renewables and carbon with the payback worked out' },
-    image: 'images/proyectos/vuel-interior.jpg',
-    alt: { es: 'Casa VUEL: salón, comedor y cocina con lucernarios y madera', en: 'Casa VUEL: living, dining and kitchen with rooflights and timber' },
-    position: '50% 50%',
+    image: 'images/proyectos/vuel-norte-dia.jpg',
+    alt: { es: 'Casa VUEL: fachada norte con celosía vegetal y muro de piedra', en: 'Casa VUEL: north façade with planted screen and stone wall' },
+    position: '50% 40%',
     zoom: 1,
   },
 ];
