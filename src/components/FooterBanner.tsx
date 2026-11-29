@@ -94,6 +94,17 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
               <li>
                 <button
                   onClick={() => {
+                    onNavigate('proyectos');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  {lang === 'es' ? 'Proyectos' : 'Projects'}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => {
                     onNavigate('contacto');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}

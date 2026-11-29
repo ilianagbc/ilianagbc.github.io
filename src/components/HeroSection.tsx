@@ -9,28 +9,42 @@ interface HeroSlide {
   /** File in public/images/. */
   image: string;
   alt: LocalizedString;
+  /** CSS object-position and zoom: three framings of the same render. */
+  position: string;
+  zoom: number;
 }
 
-// TEMPORARY: all three slides use the same placeholder photo until the
-// final images (sustainable buildings, timber houses, green cities) are chosen.
+// Casa VUEL (own project) render, framed three ways until more photos are added.
+const VUEL = 'images/proyectos/vuel-fachada-sur.jpg';
+const VUEL_ALT: LocalizedString = {
+  es: 'Casa VUEL: vivienda de madera con galería acristalada y jardín, Sant Cugat del Vallès',
+  en: 'Casa VUEL: timber house with glazed gallery and garden, Sant Cugat del Vallès',
+};
+
 const SLIDES: HeroSlide[] = [
   {
     word: { es: 'Diseñar', en: 'Design' },
-    caption: { es: 'Simulación paramétrica desde el anteproyecto', en: 'Parametric simulation from concept stage' },
-    image: 'images/portada-1.jpg',
-    alt: { es: 'Arquitectura contemporánea', en: 'Contemporary architecture' },
+    caption: { es: 'Casa VUEL · arquitectura bioclimática en madera', en: 'Casa VUEL · bioclimatic timber architecture' },
+    image: VUEL,
+    alt: VUEL_ALT,
+    position: '50% 45%',
+    zoom: 1,
   },
   {
     word: { es: 'Verificar', en: 'Verify' },
-    caption: { es: 'Evidencias para LEED, BREEAM y WELL', en: 'Evidence for LEED, BREEAM and WELL' },
-    image: 'images/portada-1.jpg',
-    alt: { es: 'Arquitectura contemporánea', en: 'Contemporary architecture' },
+    caption: { es: 'Passivhaus Classic · calefacción 3,12 kWh/m²a', en: 'Passivhaus Classic · heating 3.12 kWh/m²a' },
+    image: VUEL,
+    alt: VUEL_ALT,
+    position: '22% 30%',
+    zoom: 1.35,
   },
   {
     word: { es: 'Optimizar', en: 'Optimise' },
-    caption: { es: 'Menos energía, menos carbono, más confort', en: 'Less energy, less carbon, more comfort' },
-    image: 'images/portada-1.jpg',
-    alt: { es: 'Arquitectura contemporánea', en: 'Contemporary architecture' },
+    caption: { es: 'Galería solar como colchón térmico', en: 'Solar gallery as a thermal buffer' },
+    image: VUEL,
+    alt: VUEL_ALT,
+    position: '80% 70%',
+    zoom: 1.35,
   },
 ];
 
@@ -63,16 +77,24 @@ export const HeroSection: React.FC<{ lang: Language; onNavigate: (page: PageId) 
     >
       {/* Background photos (cross-fade) */}
       {SLIDES.map((s, i) => (
-        <img
+        <div
           key={i}
-          src={`${base}${s.image}`}
-          alt={i === active ? s.alt[lang] : ''}
           aria-hidden={i !== active}
-          className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] ease-out ${
-            i === active ? 'opacity-100 scale-[1.04] duration-[1400ms,7000ms]' : 'opacity-0 scale-100 duration-[1400ms,0ms]'
-          }`}
-          fetchPriority={i === 0 ? 'high' : 'low'}
-        />
+          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${i === active ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <img
+            src={`${base}${s.image}`}
+            alt={i === active ? s.alt[lang] : ''}
+            className="w-full h-full object-cover transition-transform ease-out"
+            style={{
+              objectPosition: s.position,
+              transform: `scale(${i === active ? s.zoom * 1.04 : s.zoom})`,
+              transformOrigin: s.position,
+              transitionDuration: i === active ? '7000ms' : '0ms',
+            }}
+            fetchPriority={i === 0 ? 'high' : 'low'}
+          />
+        </div>
       ))}
 
       {/* Legibility overlay */}

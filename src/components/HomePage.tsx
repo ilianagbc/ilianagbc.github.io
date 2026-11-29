@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Language, HERO_BENEFITS, INDUSTRY_BADGES, CLIENT_PROFILES } from '../content';
+import { Language, INDUSTRY_BADGES } from '../content';
+import { BenefitsShowcase, AudiencePanels } from './HomeInteractive';
 import { PageId } from './Header';
 import { HeroSection } from './HeroSection';
 
@@ -41,17 +42,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
             </h2>
           </div>
 
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-12">
-            {HERO_BENEFITS.map((b, i) => (
-              <li key={b.id} className="border-t border-ink pt-6 flex flex-col">
-                <span className="font-mono text-xs text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
-                <span className="mt-8 text-4xl lg:text-[2.6rem] font-light tracking-[-0.03em] text-ink">{b.stat}</span>
-                <span className="mt-1 text-xs uppercase tracking-[0.1em] text-emerald">{b.statLabel[lang]}</span>
-                <h3 className="mt-6 text-lg font-medium leading-snug text-ink">{b.title[lang]}</h3>
-                <p className="mt-2 text-sm text-ink-muted leading-relaxed">{b.desc[lang]}</p>
-              </li>
-            ))}
-          </ol>
+          <BenefitsShowcase lang={lang} />
         </div>
       </section>
 
@@ -102,22 +93,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
-            {CLIENT_PROFILES.map((profile) => (
-              <div key={profile.id} className="border-t border-ink pt-6">
-                <h3 className="text-xl font-medium text-ink leading-snug">{profile.title[lang]}</h3>
-                <p className="mt-3 text-sm text-ink-muted leading-relaxed">{profile.subtitle[lang]}</p>
-                <ul className="mt-6 space-y-3 text-sm text-ink">
-                  {profile.benefits[lang].map((benefit, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span className="mt-[9px] h-px w-3 bg-emerald shrink-0" aria-hidden="true" />
-                      <span className="leading-snug">{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <AudiencePanels lang={lang} />
         </div>
       </section>
 

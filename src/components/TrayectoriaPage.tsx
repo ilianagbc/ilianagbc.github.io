@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ExternalLink,
   X,
   GraduationCap,
   Plus
@@ -137,15 +136,6 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   <span className="text-xs font-medium text-emerald">
                     {lang === 'es' ? 'Universidad pública, Barcelona' : 'Public university, Barcelona'}
                   </span>
-                  <a
-                    href={EDUCATION_DATA.upc.institutionUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs font-mono text-ink-muted hover:text-pine inline-flex items-center gap-1 transition-colors"
-                  >
-                    <span>upc.edu</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
                 </div>
 
                 <h3 className="font-display font-medium text-xl text-pine mb-5 leading-snug">
@@ -154,12 +144,9 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
                 <div className="border-y border-rule divide-y divide-rule">
                   {EDUCATION_DATA.upc.items.map((item, idx) => (
-                    <a
+                    <div
                       key={idx}
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="py-4 flex items-start justify-between gap-3 group"
+                      className="py-4"
                     >
                       <div>
                         <span className="text-xs text-ink-muted block mb-1">
@@ -167,12 +154,11 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                             ? (lang === 'es' ? 'Posgrado / Máster universitario' : 'Graduate / Master’s degree')
                             : (lang === 'es' ? 'Grado / Recorrido sucesivo PARS' : 'Bachelor’s / PARS track')}
                         </span>
-                        <span className="font-display font-semibold text-sm sm:text-[15px] text-pine group-hover:text-emerald transition-colors leading-snug block">
+                        <span className="font-display font-semibold text-sm sm:text-[15px] text-pine leading-snug block">
                           {item.title[lang]}
                         </span>
                       </div>
-                      <ExternalLink className="w-4 h-4 text-ink-muted group-hover:text-emerald shrink-0 mt-1 transition-colors" />
-                    </a>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -191,15 +177,6 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   <span className="text-xs font-medium text-emerald">
                     {lang === 'es' ? 'Especialización avanzada' : 'Advanced specialization'}
                   </span>
-                  <a
-                    href={EDUCATION_DATA.upcSchool.institutionUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs font-mono text-ink-muted hover:text-pine inline-flex items-center gap-1 transition-colors"
-                  >
-                    <span>talent.upc.edu</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
                 </div>
 
                 <h3 className="font-display font-medium text-xl text-pine mb-5 leading-snug">
@@ -208,12 +185,9 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
                 <div className="border-y border-rule divide-y divide-rule">
                   {EDUCATION_DATA.upcSchool.items.map((item, idx) => (
-                    <a
+                    <div
                       key={idx}
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="py-4 flex items-start justify-between gap-3 group"
+                      className="py-4"
                     >
                       <div>
                         <span className="text-xs text-ink-muted block mb-1">
@@ -221,12 +195,11 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                             ? (lang === 'es' ? 'Inteligencia artificial y automatización' : 'Artificial intelligence & automation')
                             : (lang === 'es' ? 'Arquitectura pasiva y regenerativa' : 'Passive & regenerative architecture')}
                         </span>
-                        <span className="font-display font-semibold text-sm sm:text-[15px] text-pine group-hover:text-emerald transition-colors leading-snug block">
+                        <span className="font-display font-semibold text-sm sm:text-[15px] text-pine leading-snug block">
                           {item.title[lang]}
                         </span>
                       </div>
-                      <ExternalLink className="w-4 h-4 text-ink-muted group-hover:text-emerald shrink-0 mt-1 transition-colors" />
-                    </a>
+                    </div>
                   ))}
                 </div>
               </div>
