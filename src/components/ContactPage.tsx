@@ -164,40 +164,27 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <span>{lang === 'es' ? 'Modelos abiertos y transparentes' : 'Open and transparent model sources'}</span>
                   </div>
                 </div>
-              </div>
 
-              <div className="bg-paper rounded-none border border-rule divide-y divide-rule">
-                <a
-                  href="mailto:info@elirbea.com"
-                  className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
-                >
-                  <div className="w-9 h-9 rounded-none bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-ink-muted block">Email</span>
-                    <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      info@elirbea.com
+                <div className="border-t border-white/15 pt-5 space-y-4">
+                  <a href="mailto:info@elirbea.com" className="flex items-center gap-4 group">
+                    <span className="w-10 h-10 border border-white/25 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-ink transition-colors">
+                      <Mail className="w-4 h-4" />
                     </span>
-                  </div>
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/ilianabartis"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
-                >
-                  <div className="w-9 h-9 rounded-none bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
-                    <Linkedin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-ink-muted block">LinkedIn</span>
-                    <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      linkedin.com/in/ilianabartis
+                    <span>
+                      <span className="block text-xs text-white/55">Email</span>
+                      <span className="text-[15px] group-hover:underline underline-offset-4">info@elirbea.com</span>
                     </span>
-                  </div>
-                </a>
+                  </a>
+                  <a href="https://www.linkedin.com/in/ilianabartis" target="_blank" rel="noreferrer" className="flex items-center gap-4 group">
+                    <span className="w-10 h-10 border border-white/25 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-ink transition-colors">
+                      <Linkedin className="w-4 h-4" />
+                    </span>
+                    <span>
+                      <span className="block text-xs text-white/55">LinkedIn</span>
+                      <span className="text-[15px] group-hover:underline underline-offset-4">linkedin.com/in/ilianabartis</span>
+                    </span>
+                  </a>
+                </div>
               </div>
 
             </div>
@@ -424,8 +411,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       </section>
 
       {/* Closing banner: mirrors the header so the page reads as a sandwich */}
-      <section className="relative overflow-hidden bg-paper border-t border-rule py-20 lg:py-28">
-        <Backdrop src="images/web/barcelona-skyline.jpg" position="50% 50%" opacity={0.9} />
+      <section className="relative overflow-hidden bg-paper py-20 lg:py-28">
+        <Backdrop src="images/web/barcelona-skyline.jpg" position="50% 50%" opacity={0.9} tone="fadeTop" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-5xl font-normal leading-[1.1]">
             {lang === 'es' ? 'Gracias por tu confianza.' : 'Thank you for your trust.'}

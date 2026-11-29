@@ -10,7 +10,7 @@ export const Backdrop: React.FC<{
   position?: string;
   opacity?: number;
   /** 'fade': photo clearly visible at the top, dissolving to white at the bottom. */
-  tone?: 'light' | 'dark' | 'fade';
+  tone?: 'light' | 'dark' | 'fade' | 'fadeTop';
 }> = ({ src, position = '50% 50%', opacity = 0.22, tone = 'light' }) => (
   <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
     <img
@@ -24,6 +24,8 @@ export const Backdrop: React.FC<{
       className={`absolute inset-0 ${
         tone === 'light'
           ? 'bg-gradient-to-b from-white/70 via-white/40 to-white'
+          : tone === 'fadeTop'
+          ? 'bg-gradient-to-b from-white via-white/35 to-white/5'
           : tone === 'fade'
           ? 'bg-gradient-to-b from-white/10 via-white/45 to-white'
           : 'bg-gradient-to-b from-black/30 via-black/10 to-black/60'

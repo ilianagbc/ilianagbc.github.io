@@ -24,7 +24,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, on
     <div className="page-enter">
       {/* Header */}
       <section className="relative overflow-hidden bg-paper border-b border-rule py-14 lg:py-20">
-        <Backdrop src="images/web/maqueta-puerto.jpg" position="50% 60%" opacity={0.22} />
+        <Backdrop src="images/web/casa-bosque.jpg" position="50% 45%" opacity={0.35} />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] max-w-4xl">
             {lang === 'es'

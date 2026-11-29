@@ -42,8 +42,8 @@ export const SERVICES: Service[] = [
       { lead: L('Ventilación natural', 'Natural ventilation'), rest: L('y confort pasivo', 'and passive comfort') },
     ],
     appliesTo: ['BREEAM Ene 01, Hea 01', 'LEED EQ Daylight', 'WELL L06, T01'],
-    image: 'images/web/escalera-atrio.jpg',
-    imageAlt: L('Atrio con escalera iluminado por luz natural', 'Stair atrium lit by daylight'),
+    image: 'images/web/casa-bioclimatica.jpg',
+    imageAlt: L('Vivienda bioclimática con cubierta verde, placas solares e invernadero', 'Bioclimatic house with green roof, solar panels and sunspace'),
   },
   {
     id: 'certificacion',
