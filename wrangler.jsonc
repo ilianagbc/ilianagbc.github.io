@@ -25,5 +25,19 @@
     // dashboard → Worker → Settings → Variables and Secrets → RESEND_API_KEY.
     "NOTIFY_TO": "info@elirbea.com",
     "NOTIFY_FROM": "Elirbea web <web@elirbea.com>"
+  },
+  // Pull-request previews (wrangler preview). They use their own database
+  // and no Access or email settings, so previews never touch real leads:
+  // the form works, the /admin panel stays locked and no email is sent.
+  "previews": {
+    "vars": {
+      "ACCESS_TEAM_DOMAIN": "",
+      "ACCESS_AUD": "",
+      "NOTIFY_TO": "",
+      "NOTIFY_FROM": ""
+    },
+    "d1_databases": [
+      { "binding": "DB", "database_name": "elirbea-crm-preview" }
+    ]
   }
 }
