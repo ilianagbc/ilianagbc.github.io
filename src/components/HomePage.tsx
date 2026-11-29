@@ -15,6 +15,7 @@ import {
   FAQ_ITEMS
 } from '../content';
 import { PageId } from './Header';
+import { HeroSection } from './HeroSection';
 
 interface HomePageProps {
   lang: Language;
@@ -32,68 +33,11 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
   return (
     <div className="page-enter">
 
-      {/* 1. ARCHITECTURAL HERO — Asymmetric Editorial Split + Signature Viewfinder Frame */}
+      {/* 1. HERO — full-screen photo with Diseñar · Verificar · Optimizar */}
+      <HeroSection lang={lang} onNavigate={onNavigate} />
+
+      {/* 5 core benefits */}
       <section className="bg-plaster border-b border-rule">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-20 lg:pb-18">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-            {/* Left Column: Typography, Claim & Actions (7 cols) */}
-            <div className="lg:col-span-7 space-y-6">
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-pine tracking-[-0.03em] leading-[1.06] max-w-2xl">
-                {lang === 'es'
-                  ? 'Dando forma a la arquitectura del mañana'
-                  : 'Shaping the city of tomorrow'}
-              </h1>
-
-              <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
-                {lang === 'es'
-                  ? 'Simulación energética para diseñar, verificar y optimizar edificios.'
-                  : 'Energy simulation to design, verify and optimize buildings.'}
-              </p>
-
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  onClick={() => onNavigate('contacto')}
-                  className="inline-flex items-center justify-center bg-pine hover:bg-emerald text-white px-6 py-3 rounded-md text-sm font-medium transition-colors cursor-pointer"
-                >
-                  {lang === 'es' ? 'Contactar' : 'Contact'}
-                </button>
-                <button
-                  onClick={() => onNavigate('servicios')}
-                  className="inline-flex items-center justify-center bg-paper hover:bg-mist text-pine border border-rule px-6 py-3 rounded-md text-sm font-medium transition-colors cursor-pointer"
-                >
-                  {lang === 'es' ? 'Explorar servicios' : 'Explore services'}
-                </button>
-              </div>
-            </div>
-
-            {/* Right Column: Framed Architectural Photograph with IBNB Viewfinder Brackets (5 cols) */}
-            <div className="lg:col-span-5">
-              <div className="ibnb-viewfinder">
-                <div className="rounded-md overflow-hidden border border-rule bg-paper">
-                  <div className="aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-mist">
-                    <img
-                      src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1400&q=85"
-                      alt={lang === 'es' ? 'Arquitectura sostenible contemporánea' : 'Contemporary sustainable architecture'}
-                      className="w-full h-full object-cover object-center"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="px-4 py-3 bg-paper border-t border-rule flex items-center justify-between text-xs text-ink-muted">
-                    <span className="font-medium text-pine">Barcelona</span>
-                    <span className="font-mono tabular-nums">
-                      {lang === 'es' ? 'Simulación horaria 8.760 h/año' : '8,760 h/yr dynamic simulation'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* 5 Core Benefits — Architectural Horizontal Ledger */}
         <div className="border-t border-rule bg-paper">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-rule border-x border-rule">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Language } from '../content';
 
@@ -18,6 +18,18 @@ export const Header: React.FC<HeaderProps> = ({
   onLanguageChange
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // On the homepage the header floats, transparent, over the full-screen hero.
+  const isHome = activePage === 'home';
+  const overHero = isHome && !scrolled && !mobileMenuOpen;
 
   const handleNavClick = (page: PageId) => {
     onNavigate(page);
@@ -26,7 +38,11 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-plaster/92 backdrop-blur-md border-b border-rule">
+    <header
+      className={`${isHome ? 'fixed inset-x-0' : 'sticky'} top-0 z-50 border-b transition-colors duration-300 ${
+        overHero ? 'bg-transparent border-transparent' : 'bg-plaster/92 backdrop-blur-md border-rule'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
 
         {/* Brand Logo - Clicking here goes to HOME */}
@@ -37,10 +53,9 @@ export const Header: React.FC<HeaderProps> = ({
           id="brand-logo-btn"
         >
           <img
-            src={`${import.meta.env.BASE_URL}logo.png`}
+            src={`${import.meta.env.BASE_URL}${overHero ? 'logo-symbol-white.png' : 'logo-symbol.png'}`}
             alt="Elirbea"
-            className="h-9 sm:h-11 w-auto object-contain"
-            referrerPolicy="no-referrer"
+            className="h-10 sm:h-11 w-auto object-contain"
           />
         </button>
 
@@ -52,7 +67,9 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => handleNavClick('servicios')}
             aria-current={activePage === 'servicios' ? 'page' : undefined}
             className={`relative py-2 text-sm font-medium transition-colors cursor-pointer ${
-              activePage === 'servicios'
+              overHero
+                ? 'text-white/85 hover:text-white'
+                : activePage === 'servicios'
                 ? 'text-pine font-semibold'
                 : 'text-ink-muted hover:text-pine'
             }`}
@@ -68,7 +85,9 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => handleNavClick('trayectoria')}
             aria-current={activePage === 'trayectoria' ? 'page' : undefined}
             className={`relative py-2 text-sm font-medium transition-colors cursor-pointer ${
-              activePage === 'trayectoria'
+              overHero
+                ? 'text-white/85 hover:text-white'
+                : activePage === 'trayectoria'
                 ? 'text-pine font-semibold'
                 : 'text-ink-muted hover:text-pine'
             }`}
@@ -79,18 +98,18 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </button>
 
-          <span className="h-5 w-px bg-rule" aria-hidden="true" />
+          <span className={`h-5 w-px ${overHero ? 'bg-white/30' : 'bg-rule'}`} aria-hidden="true" />
 
           {/* Language Switcher */}
-          <div className="flex items-center bg-paper p-0.5 rounded-md border border-rule text-xs font-medium">
+          <div className={`flex items-center p-0.5 rounded-md border text-xs font-medium ${overHero ? 'bg-white/10 border-white/25' : 'bg-paper border-rule'}`}>
             <button
               type="button"
               id="lang-btn-es"
               onClick={() => onLanguageChange('es')}
               className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${
                 lang === 'es'
-                  ? 'bg-pine text-white font-semibold'
-                  : 'text-ink-muted hover:text-pine'
+                  ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
+                  : (overHero ? 'text-white/80 hover:text-white' : 'text-ink-muted hover:text-pine')
               }`}
             >
               ES
@@ -101,8 +120,8 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => onLanguageChange('en')}
               className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${
                 lang === 'en'
-                  ? 'bg-pine text-white font-semibold'
-                  : 'text-ink-muted hover:text-pine'
+                  ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
+                  : (overHero ? 'text-white/80 hover:text-white' : 'text-ink-muted hover:text-pine')
               }`}
             >
               EN
@@ -115,7 +134,9 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => handleNavClick('contacto')}
             aria-current={activePage === 'contacto' ? 'page' : undefined}
             className={`inline-flex items-center justify-center px-5 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
-              activePage === 'contacto'
+              overHero
+                ? 'bg-white text-pine hover:bg-emerald-soft'
+                : activePage === 'contacto'
                 ? 'bg-emerald text-white'
                 : 'bg-pine text-white hover:bg-emerald'
             }`}
@@ -127,12 +148,14 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Mobile controls */}
         <div className="flex items-center gap-2.5 md:hidden">
-          <div className="flex items-center bg-paper p-0.5 rounded-md border border-rule text-xs font-medium">
+          <div className={`flex items-center p-0.5 rounded-md border text-xs font-medium ${overHero ? 'bg-white/10 border-white/25' : 'bg-paper border-rule'}`}>
             <button
               type="button"
               onClick={() => onLanguageChange('es')}
               className={`px-2 py-1 rounded-[4px] transition-colors ${
-                lang === 'es' ? 'bg-pine text-white font-semibold' : 'text-ink-muted'
+                lang === 'es'
+                  ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
+                  : (overHero ? 'text-white/80' : 'text-ink-muted')
               }`}
             >
               ES
@@ -141,7 +164,9 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => onLanguageChange('en')}
               className={`px-2 py-1 rounded-[4px] transition-colors ${
-                lang === 'en' ? 'bg-pine text-white font-semibold' : 'text-ink-muted'
+                lang === 'en'
+                  ? (overHero ? 'bg-white text-pine font-semibold' : 'bg-pine text-white font-semibold')
+                  : (overHero ? 'text-white/80' : 'text-ink-muted')
               }`}
             >
               EN
@@ -150,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-md border border-rule bg-paper text-pine hover:bg-mist transition-colors"
+            className={`p-2 rounded-md border transition-colors ${overHero ? 'border-white/30 bg-white/10 text-white' : 'border-rule bg-paper text-pine hover:bg-mist'}`}
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
             id="mobile-menu-btn"
