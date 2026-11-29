@@ -922,12 +922,12 @@ export const FOOTER_CONTENT: FooterContent = {
   },
   ourStory: {
     title: {
-      es: 'Nuestra Historia · IBNB',
-      en: 'Our Story · IBNB'
+      es: 'Nuestra Historia · Elirbea',
+      en: 'Our Story · Elirbea'
     },
     desc: {
-      es: 'IBNB nace de la confluencia entre la ingeniería industrial rigurosa, la arquitectura bioclimática y la analítica computacional avanzada. Con 4 años de experiencia técnica modelizando activos singulares, fundé IBNB para ofrecer una herramienta de precisión matemática: simular antes de construir para diseñar los edificios del mañana.',
-      en: 'IBNB was founded at the crossroads of rigorous industrial engineering, bioclimatic architecture, and advanced computational analytics. With 4 years of specialized technical experience, I founded IBNB to equip teams with mathematical precision: simulate before you build to shape the cities of tomorrow.'
+      es: 'Elirbea nace de la confluencia entre la ingeniería industrial rigurosa, la arquitectura bioclimática y la analítica computacional avanzada. Con 4 años de experiencia técnica modelizando activos singulares, fundé Elirbea para ofrecer una herramienta de precisión matemática: simular antes de construir para diseñar los edificios del mañana.',
+      en: 'Elirbea was founded at the crossroads of rigorous industrial engineering, bioclimatic architecture, and advanced computational analytics. With 4 years of specialized technical experience, I founded Elirbea to equip teams with mathematical precision: simulate before you build to shape the cities of tomorrow.'
     }
   }
 };

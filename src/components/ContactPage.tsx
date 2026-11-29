@@ -8,7 +8,6 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Language, SERVICES } from '../content';
-import { BRAND } from '../brand';
 
 interface ContactPageProps {
   lang: Language;
@@ -116,7 +115,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <section className="bg-paper border-b border-rule py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <h1 className="font-display sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold text-pine tracking-[-0.03em] leading-[1.08]">
               {lang === 'es' ? '¿Cómo puedo ayudarte?' : 'How can I help you?'}
             </h1>
             <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
@@ -136,12 +135,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             {/* Left Column: Direct Info (5 cols) */}
             <div className="lg:col-span-5 space-y-5">
 
-              <div className="bg-pine text-white p-7 rounded-xl space-y-5">
+              <div className="bg-pine text-white p-7 rounded-lg space-y-5">
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-[#7dd3a5] block">
                     {lang === 'es' ? 'Asesoría directa' : 'Direct advisory'}
                   </span>
-                  <h2 className="font-display font-medium text-2xl text-white leading-snug">
+                  <h2 className="font-display font-bold text-2xl text-white leading-snug">
                     {lang === 'es' ? 'Trato directo conmigo' : 'Direct contact with me'}
                   </h2>
                 </div>
@@ -164,9 +163,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="bg-paper rounded-xl border border-rule divide-y divide-rule">
+              <div className="bg-paper rounded-lg border border-rule divide-y divide-rule">
                 <a
-                  href={`mailto:${BRAND.email}`}
+                  href="mailto:ilianagbc@gmail.com"
                   className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
                 >
                   <div className="w-9 h-9 rounded-md bg-emerald-soft text-emerald flex items-center justify-center shrink-0">
@@ -175,13 +174,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div>
                     <span className="text-xs text-ink-muted block">Email</span>
                     <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      {BRAND.email}
+                      ilianagbc@gmail.com
                     </span>
                   </div>
                 </a>
 
                 <a
-                  href={BRAND.linkedin}
+                  href="https://www.linkedin.com/in/iliana-gbc"
                   target="_blank"
                   rel="noreferrer"
                   className="p-5 flex items-center gap-4 hover:bg-plaster transition-colors group"
@@ -192,7 +191,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div>
                     <span className="text-xs text-ink-muted block">LinkedIn</span>
                     <span className="font-semibold text-sm text-pine group-hover:text-emerald transition-colors">
-                      {BRAND.linkedinLabel}
+                      linkedin.com/in/iliana-gbc
                     </span>
                   </div>
                 </a>
@@ -201,14 +200,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
             {/* Right Column: Form Surface (7 cols) */}
-            <div className="lg:col-span-7 relative bg-paper rounded-xl border border-rule p-6 sm:p-9">
+            <div className="lg:col-span-7 relative bg-paper rounded-lg border border-rule p-6 sm:p-9">
 
               {formStatus === 'success' ? (
                 <div className="py-10 text-center space-y-4">
                   <div className="w-12 h-12 bg-emerald-soft text-emerald rounded-full flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display font-medium text-2xl text-pine">
+                  <h3 className="font-display font-bold text-2xl text-pine">
                     {lang === 'es' ? 'Consulta enviada con éxito' : 'Inquiry sent successfully'}
                   </h3>
                   <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
@@ -220,7 +219,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setFormStatus('idle')}
-                      className="px-5 py-2.5 rounded-full text-sm font-medium bg-pine text-white hover:bg-pine-deep transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
                     >
                       {lang === 'es' ? 'Enviar otra consulta' : 'Send another inquiry'}
                     </button>
@@ -231,19 +230,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="w-12 h-12 bg-red-50 text-red-700 rounded-full flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display font-medium text-2xl text-pine">
+                  <h3 className="font-display font-bold text-2xl text-pine">
                     {lang === 'es' ? 'No se pudo enviar el mensaje' : 'Could not send message'}
                   </h3>
                   <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
                     {lang === 'es'
-                      ? 'Ha ocurrido un problema al enviar el formulario. Por favor, inténtalo de nuevo o escríbeme directamente a ' + BRAND.email + '.'
-                      : 'An error occurred while submitting the form. Please try again or email me directly at ' + BRAND.email + '.'}
+                      ? 'Ha ocurrido un problema al enviar el formulario. Por favor, inténtalo de nuevo o escríbeme directamente a ilianagbc@gmail.com.'
+                      : 'An error occurred while submitting the form. Please try again or email me directly at ilianagbc@gmail.com.'}
                   </p>
                   <div className="pt-2">
                     <button
                       type="button"
                       onClick={() => setFormStatus('idle')}
-                      className="px-5 py-2.5 rounded-full text-sm font-medium bg-pine text-white hover:bg-pine-deep transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors cursor-pointer"
                     >
                       {lang === 'es' ? 'Reintentar' : 'Try again'}
                     </button>
@@ -406,7 +405,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <button
                     type="submit"
                     disabled={formStatus === 'sending'}
-                    className="w-full py-3.5 rounded-full text-sm font-medium bg-pine hover:bg-pine-deep text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+                    className="w-full py-3.5 rounded-md text-sm font-semibold bg-pine hover:bg-emerald text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
                   >
                     {formStatus === 'sending'
                       ? (lang === 'es' ? 'Enviando...' : 'Sending...')

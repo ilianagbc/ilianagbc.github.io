@@ -11,10 +11,7 @@ Publicada en **https://elirbea.com** con Cloudflare Workers.
 | Ruta | Qué es |
 |---|---|
 | `src/content.ts` | Textos (ES/EN): servicios, metodología, FAQ, formación |
-| `src/projects.ts` | **Proyectos**: añade aquí cada proyecto (hay una plantilla comentada) |
-| `public/proyectos/` | Fotos de los proyectos |
-| `src/brand.ts` | Nombre, email de contacto, LinkedIn |
-| `src/components/` | Páginas: Inicio, Servicios, Proyectos, Sobre mí, Contacto y CRM (`AdminPage`) |
+| `src/components/` | Páginas: Inicio, Servicios, Trayectoria, Contacto y CRM (`AdminPage`, en `/admin`) |
 | `worker/index.ts` | Worker de Cloudflare: API del formulario y del CRM (base de datos D1) |
 | `wrangler.jsonc` | Configuración de Cloudflare |
 
@@ -52,4 +49,4 @@ Workers Builds (Cloudflare conectado a este repositorio) construye y despliega e
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
-- El nombre del Worker en Cloudflare debe coincidir con `name` en `wrangler.jsonc` (`elirbea`).
+- El nombre del Worker en Cloudflare debe coincidir con `name` en `wrangler.jsonc` (`ilianagbc-github-io`).

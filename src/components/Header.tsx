@@ -1,122 +1,210 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { Language } from '../content';
-import { Route, linkProps } from '../router';
-import { Logo } from './Logo';
+
+export type PageId = 'home' | 'servicios' | 'trayectoria' | 'contacto';
 
 interface HeaderProps {
-  route: Route;
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
   lang: Language;
-  onLanguageChange: (lang: Language) => void;
+  onLanguageChange: (newLang: Language) => void;
 }
 
-const NAV: Array<{ path: string; match: Route['page'][]; label: Record<Language, string> }> = [
-  { path: '/servicios', match: ['servicios'], label: { es: 'Servicios', en: 'Services' } },
-  { path: '/proyectos', match: ['proyectos', 'proyecto'], label: { es: 'Proyectos', en: 'Projects' } },
-  { path: '/sobre-mi', match: ['sobre-mi'], label: { es: 'Sobre mí', en: 'About' } },
-];
+export const Header: React.FC<HeaderProps> = ({
+  activePage,
+  onNavigate,
+  lang,
+  onLanguageChange
+}) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-export const Header: React.FC<HeaderProps> = ({ route, lang, onLanguageChange }) => {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => setOpen(false), [route]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const LangToggle = (
-    <div className="flex items-center rounded-full border border-rule bg-paper p-0.5 text-xs font-medium" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
-      {(['es', 'en'] as Language[]).map((l) => (
-        <button
-          key={l}
-          type="button"
-          onClick={() => onLanguageChange(l)}
-          aria-pressed={lang === l}
-          className={`px-2.5 py-1 rounded-full uppercase cursor-pointer transition-colors ${
-            lang === l ? 'bg-pine text-white' : 'text-ink-muted hover:text-pine'
-          }`}
-        >
-          {l}
-        </button>
-      ))}
-    </div>
-  );
+  const handleNavClick = (page: PageId) => {
+    onNavigate(page);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-colors ${
-        scrolled || open ? 'bg-plaster/90 backdrop-blur-md border-b border-rule' : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-        <a {...linkProps('/')} aria-label={lang === 'es' ? 'Elirbea, ir al inicio' : 'Elirbea, go to homepage'} className="rounded-sm">
-          <Logo />
-        </a>
+    <header className="sticky top-0 z-50 bg-plaster/92 backdrop-blur-md border-b border-rule">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
 
-        <nav className="hidden md:flex items-center gap-8" aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}>
-          {NAV.map((item) => {
-            const active = item.match.includes(route.page);
-            return (
-              <a
-                key={item.path}
-                {...linkProps(item.path)}
-                aria-current={active ? 'page' : undefined}
-                className={`relative py-2 text-sm transition-colors ${
-                  active ? 'text-pine font-medium' : 'text-ink-muted hover:text-pine'
-                }`}
-              >
-                {item.label[lang]}
-                {active && <span className="absolute -bottom-0.5 left-0 right-0 h-px bg-pine" />}
-              </a>
-            );
-          })}
+        {/* Brand Logo - Clicking here goes to HOME */}
+        <button
+          onClick={() => handleNavClick('home')}
+          className="flex items-center text-left cursor-pointer py-1 rounded-sm"
+          title={lang === 'es' ? 'Ir al inicio' : 'Go to homepage'}
+          id="brand-logo-btn"
+        >
+          <img
+            src="/logo.png"
+            alt="IBNB — Green Building Energy Analysis"
+            className="h-9 sm:h-11 w-auto object-contain"
+            referrerPolicy="no-referrer"
+          />
+        </button>
+
+        {/* Desktop Navigation: Only 3 tabs (Servicios, Mi Trayectoria, Contacta) - Home is accessed via logo */}
+        <nav className="hidden md:flex items-center gap-7" aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}>
+
+          <button
+            id="nav-tab-servicios"
+            onClick={() => handleNavClick('servicios')}
+            aria-current={activePage === 'servicios' ? 'page' : undefined}
+            className={`relative py-2 text-sm font-medium transition-colors cursor-pointer ${
+              activePage === 'servicios'
+                ? 'text-pine font-semibold'
+                : 'text-ink-muted hover:text-pine'
+            }`}
+          >
+            {lang === 'es' ? 'Servicios' : 'Services'}
+            {activePage === 'servicios' && (
+              <span className="absolute inset-x-0 -bottom-[22px] h-[2px] bg-emerald" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            id="nav-tab-trayectoria"
+            onClick={() => handleNavClick('trayectoria')}
+            aria-current={activePage === 'trayectoria' ? 'page' : undefined}
+            className={`relative py-2 text-sm font-medium transition-colors cursor-pointer ${
+              activePage === 'trayectoria'
+                ? 'text-pine font-semibold'
+                : 'text-ink-muted hover:text-pine'
+            }`}
+          >
+            {lang === 'es' ? 'Mi trayectoria' : 'My background'}
+            {activePage === 'trayectoria' && (
+              <span className="absolute inset-x-0 -bottom-[22px] h-[2px] bg-emerald" aria-hidden="true" />
+            )}
+          </button>
+
+          <span className="h-5 w-px bg-rule" aria-hidden="true" />
+
+          {/* Language Switcher */}
+          <div className="flex items-center bg-paper p-0.5 rounded-md border border-rule text-xs font-medium">
+            <button
+              type="button"
+              id="lang-btn-es"
+              onClick={() => onLanguageChange('es')}
+              className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${
+                lang === 'es'
+                  ? 'bg-pine text-white font-semibold'
+                  : 'text-ink-muted hover:text-pine'
+              }`}
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              id="lang-btn-en"
+              onClick={() => onLanguageChange('en')}
+              className={`px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-pine text-white font-semibold'
+                  : 'text-ink-muted hover:text-pine'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Contacta CTA */}
+          <button
+            id="nav-tab-contacto"
+            onClick={() => handleNavClick('contacto')}
+            aria-current={activePage === 'contacto' ? 'page' : undefined}
+            className={`inline-flex items-center justify-center px-5 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+              activePage === 'contacto'
+                ? 'bg-emerald text-white'
+                : 'bg-pine text-white hover:bg-emerald'
+            }`}
+          >
+            {lang === 'es' ? 'Contacta' : 'Contact'}
+          </button>
+
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
-          {LangToggle}
-          <a
-            {...linkProps('/contacto')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-pine hover:bg-pine-deep text-white text-sm font-medium px-5 py-2.5 transition-colors"
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2.5 md:hidden">
+          <div className="flex items-center bg-paper p-0.5 rounded-md border border-rule text-xs font-medium">
+            <button
+              type="button"
+              onClick={() => onLanguageChange('es')}
+              className={`px-2 py-1 rounded-[4px] transition-colors ${
+                lang === 'es' ? 'bg-pine text-white font-semibold' : 'text-ink-muted'
+              }`}
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              onClick={() => onLanguageChange('en')}
+              className={`px-2 py-1 rounded-[4px] transition-colors ${
+                lang === 'en' ? 'bg-pine text-white font-semibold' : 'text-ink-muted'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-md border border-rule bg-paper text-pine hover:bg-mist transition-colors"
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            id="mobile-menu-btn"
           >
-            {lang === 'es' ? 'Hablemos' : "Let's talk"}
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? (lang === 'es' ? 'Cerrar menú' : 'Close menu') : (lang === 'es' ? 'Abrir menú' : 'Open menu')}
-          className="md:hidden p-2 -mr-2 rounded-md text-pine cursor-pointer"
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
       </div>
 
-      {open && (
-        <div id="mobile-menu" className="md:hidden border-t border-rule bg-plaster">
-          <nav className="px-5 py-4 flex flex-col" aria-label={lang === 'es' ? 'Navegación móvil' : 'Mobile navigation'}>
-            {[...NAV, { path: '/contacto', match: ['contacto'] as Route['page'][], label: { es: 'Contacto', en: 'Contact' } }].map((item) => (
-              <a
-                key={item.path}
-                {...linkProps(item.path)}
-                aria-current={item.match.includes(route.page) ? 'page' : undefined}
-                className={`py-3 font-display text-2xl border-b border-rule/70 ${
-                  item.match.includes(route.page) ? 'text-pine' : 'text-ink-muted'
-                }`}
-              >
-                {item.label[lang]}
-              </a>
-            ))}
-            <div className="pt-5">{LangToggle}</div>
-          </nav>
+      {/* Mobile Drawer Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-rule bg-paper px-5 py-5 space-y-2">
+          <button
+            onClick={() => handleNavClick('home')}
+            className={`w-full text-left px-3.5 py-3 rounded-md text-sm font-medium transition-colors flex items-center justify-between ${
+              activePage === 'home'
+                ? 'bg-emerald-soft text-pine font-semibold border-l-2 border-emerald'
+                : 'text-ink hover:bg-plaster'
+            }`}
+          >
+            <span>{lang === 'es' ? 'Inicio' : 'Home'}</span>
+          </button>
+
+          <button
+            onClick={() => handleNavClick('servicios')}
+            className={`w-full text-left px-3.5 py-3 rounded-md text-sm font-medium transition-colors flex items-center justify-between ${
+              activePage === 'servicios'
+                ? 'bg-emerald-soft text-pine font-semibold border-l-2 border-emerald'
+                : 'text-ink hover:bg-plaster'
+            }`}
+          >
+            <span>{lang === 'es' ? 'Servicios y metodología' : 'Services & methodology'}</span>
+          </button>
+
+          <button
+            onClick={() => handleNavClick('trayectoria')}
+            className={`w-full text-left px-3.5 py-3 rounded-md text-sm font-medium transition-colors flex items-center justify-between ${
+              activePage === 'trayectoria'
+                ? 'bg-emerald-soft text-pine font-semibold border-l-2 border-emerald'
+                : 'text-ink hover:bg-plaster'
+            }`}
+          >
+            <span>{lang === 'es' ? 'Mi trayectoria' : 'My background'}</span>
+          </button>
+
+          <div className="pt-2">
+            <button
+              onClick={() => handleNavClick('contacto')}
+              className="w-full text-center py-3 rounded-md text-sm font-medium bg-pine text-white hover:bg-emerald transition-colors"
+            >
+              {lang === 'es' ? 'Contactar y pedir propuesta' : 'Contact & request proposal'}
+            </button>
+          </div>
         </div>
       )}
     </header>
