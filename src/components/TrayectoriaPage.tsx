@@ -11,11 +11,10 @@ import {
   EDUCATION_DATA,
   ValueCard
 } from '../content';
-import { PageId } from './Header';
+import { Logo } from './Logo';
 
 interface TrayectoriaPageProps {
   lang: Language;
-  onNavigate: (page: PageId) => void;
 }
 
 export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
@@ -31,17 +30,12 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
             {/* Left Column: Brand Mark & Experience Anchor (4 cols) */}
             <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-lg bg-plaster border border-rule p-8 flex items-center justify-center">
-                <img
-                  src="/logo.png"
-                  alt="IBNB — Green Building Energy Analysis"
-                  className="h-16 sm:h-20 w-auto object-contain"
-                  referrerPolicy="no-referrer"
-                />
+              <div className="rounded-xl bg-plaster border border-rule p-8 flex items-center justify-center">
+                <Logo className="scale-150 origin-center" />
               </div>
 
               <div className="pt-6 border-t border-rule flex items-baseline gap-4">
-                <span className="font-display text-5xl font-bold text-pine tabular-nums leading-none">
+                <span className="font-display text-5xl font-medium text-pine tabular-nums leading-none">
                   4
                 </span>
                 <span className="text-sm text-ink-muted leading-snug">
@@ -54,7 +48,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
             {/* Right Column: Monograph Biography (8 cols) */}
             <div className="lg:col-span-8 space-y-6">
-              <h1 className="font-display text-3xl sm:text-5xl font-bold text-pine tracking-[-0.03em] leading-[1.08]">
+              <h1 className="font-display sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
                 {lang === 'es' ? 'Sobre mí, Iliana' : 'About me, Iliana'}
               </h1>
 
@@ -62,11 +56,11 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                 <p>
                   {lang === 'es' ? (
                     <>
-                      Soy ingeniera especializada en <strong className="font-semibold text-pine">simulación dinámica computacional, certificación ambiental de edificios y descarbonización del entorno construido</strong>. A través de <strong className="font-semibold text-pine">IBNB green building energy analysis</strong>, ayudo a estudios de arquitectura, promotoras e ingenierías a transformar intuiciones de diseño en decisiones numéricas contrastadas.
+                      Soy ingeniera especializada en <strong className="font-semibold text-pine">simulación dinámica computacional, certificación ambiental de edificios y descarbonización del entorno construido</strong>. A través de <strong className="font-semibold text-pine">Elirbea</strong>, ayudo a estudios de arquitectura, promotoras e ingenierías a transformar intuiciones de diseño en decisiones numéricas contrastadas.
                     </>
                   ) : (
                     <>
-                      I am an engineer specialized in <strong className="font-semibold text-pine">computational dynamic simulation, environmental certifications, and built environment decarbonization</strong>. Through <strong className="font-semibold text-pine">IBNB green building energy analysis</strong>, I help architecture firms, developers, and engineering teams translate design intuitions into empirically validated numerical decisions.
+                      I am an engineer specialized in <strong className="font-semibold text-pine">computational dynamic simulation, environmental certifications, and built environment decarbonization</strong>. Through <strong className="font-semibold text-pine">Elirbea</strong>, I help architecture firms, developers, and engineering teams translate design intuitions into empirically validated numerical decisions.
                     </>
                   )}
                 </p>
@@ -123,7 +117,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
             <div className="w-9 h-9 rounded-md bg-paper border border-rule flex items-center justify-center text-emerald shrink-0">
               <GraduationCap className="w-5 h-5" />
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-pine tracking-tight">
+            <h2 className="font-display sm:text-3xl font-medium text-pine tracking-tight">
               {lang === 'es' ? 'Formación académica especializada' : 'Specialized academic background'}
             </h2>
           </div>
@@ -131,7 +125,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
           <div className="grid md:grid-cols-2 gap-6">
 
             {/* UPC ETSEIB */}
-            <div className="bg-paper rounded-lg border border-rule p-7 flex flex-col justify-between">
+            <div className="bg-paper rounded-xl border border-rule p-7 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="text-xs font-medium text-emerald">
@@ -148,7 +142,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   </a>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-pine mb-5 leading-snug">
+                <h3 className="font-display font-medium text-xl text-pine mb-5 leading-snug">
                   {EDUCATION_DATA.upc.institution}
                 </h3>
 
@@ -185,7 +179,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
             </div>
 
             {/* UPC School */}
-            <div className="bg-paper rounded-lg border border-rule p-7 flex flex-col justify-between">
+            <div className="bg-paper rounded-xl border border-rule p-7 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="text-xs font-medium text-emerald">
@@ -202,7 +196,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   </a>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-pine mb-5 leading-snug">
+                <h3 className="font-display font-medium text-xl text-pine mb-5 leading-snug">
                   {EDUCATION_DATA.upcSchool.institution}
                 </h3>
 
@@ -248,8 +242,8 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
           <div className="max-w-2xl mb-10">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-pine tracking-tight">
-              {lang === 'es' ? '¿Por qué confiar tu proyecto a IBNB?' : 'Why entrust your project to IBNB?'}
+            <h2 className="font-display sm:text-4xl font-medium text-pine tracking-tight">
+              {lang === 'es' ? '¿Por qué confiar tu proyecto a Elirbea?' : 'Why entrust your project to Elirbea?'}
             </h2>
             <p className="text-base text-ink-muted mt-3 leading-relaxed">
               {lang === 'es'
@@ -264,10 +258,10 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                 key={val.id}
                 type="button"
                 onClick={() => setSelectedModalValue(val)}
-                className="text-left bg-paper p-7 rounded-lg border border-rule hover:border-emerald transition-colors flex flex-col justify-between cursor-pointer group"
+                className="text-left bg-paper p-7 rounded-xl border border-rule hover:border-emerald transition-colors flex flex-col justify-between cursor-pointer group"
               >
                 <div>
-                  <h3 className="font-display font-bold text-xl text-pine mb-3 group-hover:text-emerald transition-colors">
+                  <h3 className="font-display font-medium text-xl text-pine mb-3 group-hover:text-emerald transition-colors">
                     {val.title[lang]}
                   </h3>
 
@@ -295,7 +289,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
           aria-modal="true"
           aria-labelledby="value-modal-title"
         >
-          <div className="bg-paper rounded-lg max-w-lg w-full p-7 sm:p-8 border border-rule shadow-xl relative">
+          <div className="bg-paper rounded-xl max-w-lg w-full p-7 sm:p-8 border border-rule shadow-xl relative">
             <button
               type="button"
               onClick={() => setSelectedModalValue(null)}
@@ -307,7 +301,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
             <h3
               id="value-modal-title"
-              className="font-display text-2xl font-bold text-pine mb-3 pr-10"
+              className="font-display text-2xl font-medium text-pine mb-3 pr-10"
             >
               {selectedModalValue.title[lang]}
             </h3>

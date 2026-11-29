@@ -1,265 +1,267 @@
 import React, { useState } from 'react';
-import {
-  CheckCircle2,
-  Building2,
-  Award,
-  Zap,
-  ChevronDown,
-  Layers
-} from 'lucide-react';
-import {
-  Language,
-  HERO_BENEFITS,
-  INDUSTRY_BADGES,
-  CLIENT_PROFILES,
-  FAQ_ITEMS
-} from '../content';
-import { PageId } from './Header';
+import { ArrowRight, ArrowUpRight, Plus, Minus } from 'lucide-react';
+import { Language, INDUSTRY_BADGES, CLIENT_PROFILES, FAQ_ITEMS, SERVICES } from '../content';
+import { PROJECTS } from '../projects';
+import { linkProps } from '../router';
+import { EnergyHeatmap } from './EnergyHeatmap';
+import { ProjectCard } from './ProjectsPage';
 
-interface HomePageProps {
-  lang: Language;
-  onNavigate: (page: PageId) => void;
-  onSelectService?: (serviceName: string) => void;
-}
+const STATS: Array<{ value: string; label: Record<Language, string> }> = [
+  { value: '8.760', label: { es: 'horas simuladas por año, no medias mensuales', en: 'hours simulated per year, not monthly averages' } },
+  { value: 'LEED · BREEAM · WELL', label: { es: 'evidencias para certificación', en: 'certification evidence' } },
+  { value: '1:1', label: { es: 'trato directo con la ingeniera, sin intermediarios', en: 'direct contact with the engineer, no middlemen' } },
+];
 
-export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
-  const [openFaqId, setOpenFaqId] = useState<string | null>(null);
+const PROCESS: Array<{ title: Record<Language, string>; text: Record<Language, string> }> = [
+  {
+    title: { es: 'Recepción', en: 'Intake' },
+    text: {
+      es: 'Me envías planos o modelo (IFC, DWG, PDF), ubicación y objetivos. Te devuelvo alcance, plazo y presupuesto cerrado.',
+      en: 'You send drawings or model (IFC, DWG, PDF), location and goals. I reply with scope, timeline and a fixed quote.',
+    },
+  },
+  {
+    title: { es: 'Modelado', en: 'Modelling' },
+    text: {
+      es: 'Construyo el modelo energético y simulo el edificio hora a hora con clima real y perfiles de uso.',
+      en: 'I build the energy model and simulate the building hour by hour with real weather and usage profiles.',
+    },
+  },
+  {
+    title: { es: 'Iteración', en: 'Iteration' },
+    text: {
+      es: 'Comparamos alternativas de envolvente, instalaciones y protecciones solares en sesiones de seguimiento contigo.',
+      en: 'We compare envelope, systems and shading alternatives in review sessions together.',
+    },
+  },
+  {
+    title: { es: 'Entrega', en: 'Delivery' },
+    text: {
+      es: 'Informe ejecutivo con recomendaciones priorizadas, evidencias para certificación y el modelo nativo.',
+      en: 'Executive report with prioritised recommendations, certification evidence and the native model.',
+    },
+  },
+];
 
-  const toggleFaq = (id: string) => {
-    setOpenFaqId(prev => (prev === id ? null : id));
-  };
+export const HomePage: React.FC<{ lang: Language }> = ({ lang }) => {
+  const [openFaq, setOpenFaq] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+  const featured = PROJECTS.filter((p) => p.featured).slice(0, 3);
 
   return (
     <div className="page-enter">
-
-      {/* 1. ARCHITECTURAL HERO — Asymmetric Editorial Split + Signature Viewfinder Frame */}
-      <section className="bg-plaster border-b border-rule">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-20 lg:pb-18">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-            {/* Left Column: Typography, Claim & Actions (7 cols) */}
-            <div className="lg:col-span-7 space-y-6">
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-pine tracking-[-0.03em] leading-[1.06] max-w-2xl">
-                {lang === 'es'
-                  ? 'Dando forma a la arquitectura del mañana'
-                  : 'Shaping the city of tomorrow'}
-              </h1>
-
-              <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
-                {lang === 'es'
-                  ? 'Simulación energética para diseñar, verificar y optimizar edificios.'
-                  : 'Energy simulation to design, verify and optimize buildings.'}
+      {/* HERO */}
+      <section className="relative -mt-[72px] pt-[72px] overflow-hidden border-b border-rule">
+        <div className="absolute inset-0 blueprint-grid [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-24 lg:pb-24">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald mb-6">
+                {lang === 'es' ? 'Simulación energética · Barcelona' : 'Energy simulation · Barcelona'}
               </p>
-
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  onClick={() => onNavigate('contacto')}
-                  className="inline-flex items-center justify-center bg-pine hover:bg-emerald text-white px-6 py-3 rounded-md text-sm font-medium transition-colors cursor-pointer"
+              <h1 className="font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.4rem] text-pine">
+                {lang === 'es' ? (
+                  <>Edificios que consumen menos, <em className="text-emerald">demostrado</em> antes de construirlos.</>
+                ) : (
+                  <>Buildings that use less energy, <em className="text-emerald">proven</em> before they are built.</>
+                )}
+              </h1>
+              <p className="mt-7 text-lg text-ink-muted leading-relaxed max-w-xl">
+                {lang === 'es'
+                  ? 'Simulación energética dinámica y certificación ambiental para estudios de arquitectura, promotoras e ingenierías. Decisiones de diseño con números, no con intuición.'
+                  : 'Dynamic energy simulation and green building certification for architects, developers and engineers. Design decisions backed by numbers, not intuition.'}
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a
+                  {...linkProps('/contacto')}
+                  className="inline-flex items-center gap-2 rounded-full bg-pine hover:bg-pine-deep text-white px-6 py-3.5 text-sm font-medium transition-colors"
                 >
-                  {lang === 'es' ? 'Contactar' : 'Contact'}
-                </button>
-                <button
-                  onClick={() => onNavigate('servicios')}
-                  className="inline-flex items-center justify-center bg-paper hover:bg-mist text-pine border border-rule px-6 py-3 rounded-md text-sm font-medium transition-colors cursor-pointer"
+                  {lang === 'es' ? 'Cuéntame tu proyecto' : 'Tell me about your project'}
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <a
+                  {...linkProps('/servicios')}
+                  className="inline-flex items-center gap-2 rounded-full border border-pine/25 hover:border-pine text-pine px-6 py-3.5 text-sm font-medium transition-colors bg-paper/60"
                 >
-                  {lang === 'es' ? 'Explorar servicios' : 'Explore services'}
-                </button>
+                  {lang === 'es' ? 'Ver servicios' : 'See services'}
+                </a>
               </div>
             </div>
 
-            {/* Right Column: Framed Architectural Photograph with IBNB Viewfinder Brackets (5 cols) */}
             <div className="lg:col-span-5">
-              <div className="ibnb-viewfinder">
-                <div className="rounded-md overflow-hidden border border-rule bg-paper">
-                  <div className="aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-mist">
-                    <img
-                      src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1400&q=85"
-                      alt={lang === 'es' ? 'Arquitectura sostenible contemporánea' : 'Contemporary sustainable architecture'}
-                      className="w-full h-full object-cover object-center"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="px-4 py-3 bg-paper border-t border-rule flex items-center justify-between text-xs text-ink-muted">
-                    <span className="font-medium text-pine">Barcelona</span>
-                    <span className="font-mono tabular-nums">
-                      {lang === 'es' ? 'Simulación horaria 8.760 h/año' : '8,760 h/yr dynamic simulation'}
-                    </span>
-                  </div>
-                </div>
+              <div className="viewfinder">
+                <EnergyHeatmap lang={lang} />
               </div>
             </div>
-
           </div>
-        </div>
 
-        {/* 5 Core Benefits — Architectural Horizontal Ledger */}
-        <div className="border-t border-rule bg-paper">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-rule border-x border-rule">
-              {HERO_BENEFITS.map((b) => (
-                <div
-                  key={b.id}
-                  className="px-5 py-5 flex items-start gap-3"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-emerald shrink-0 mt-0.5" />
-                  <span className="text-sm font-medium text-pine leading-snug">
-                    {b.title[lang]}
-                  </span>
-                </div>
-              ))}
+          <dl className="mt-16 lg:mt-20 grid sm:grid-cols-3 gap-px bg-rule border border-rule rounded-xl overflow-hidden">
+            {STATS.map((s) => (
+              <div key={s.value} className="bg-paper/85 px-6 py-5">
+                <dt className="sr-only">{s.label[lang]}</dt>
+                <dd>
+                  <span className="block font-display text-2xl text-pine">{s.value}</span>
+                  <span className="block mt-1 text-sm text-ink-muted">{s.label[lang]}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* SOFTWARE */}
+      <section className="border-b border-rule bg-paper">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-12">
+          <p className="text-xs uppercase tracking-[0.14em] text-ink-muted shrink-0">
+            {lang === 'es' ? 'Herramientas de cálculo' : 'Calculation tools'}
+          </p>
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+            {INDUSTRY_BADGES.map((b) => (
+              <li key={b.name} className="font-display text-lg text-pine/80" title={b.description}>
+                {b.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald mb-4">
+                {lang === 'es' ? 'Servicios' : 'Services'}
+              </p>
+              <h2 className="font-display text-4xl sm:text-5xl text-pine leading-[1.05]">
+                {lang === 'es' ? 'De la primera idea a la certificación.' : 'From first sketch to certification.'}
+              </h2>
+              <a {...linkProps('/servicios')} className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-pine hover:text-emerald transition-colors">
+                {lang === 'es' ? 'Ver todos los servicios' : 'See all services'} <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
+            <ol className="lg:col-span-8 border-t border-rule">
+              {SERVICES.map((s, i) => (
+                <li key={s.id}>
+                  <a
+                    {...linkProps('/servicios')}
+                    className="group grid grid-cols-[auto_1fr_auto] gap-x-5 sm:gap-x-8 items-baseline py-7 border-b border-rule"
+                  >
+                    <span className="font-mono text-xs text-ink-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                    <span>
+                      <span className="block font-display text-2xl sm:text-[1.7rem] text-pine group-hover:text-emerald transition-colors">
+                        {s.name[lang]}
+                      </span>
+                      <span className="block mt-2 text-[15px] text-ink-muted leading-relaxed max-w-2xl">
+                        {s.description[lang]}
+                      </span>
+                    </span>
+                    <ArrowUpRight className="w-5 h-5 text-ink-muted group-hover:text-emerald group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* 2. SOFTWARE & MOTORES DE SIMULACIÓN — Calibrated 6-Column Specification Strip */}
-      <section className="bg-paper border-b border-rule py-14 lg:py-16">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-7">
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-pine tracking-tight">
-              {lang === 'es' ? 'Software y motores de simulación' : 'Simulation software & engines'}
-            </h2>
-            <span className="text-xs font-mono text-ink-muted tabular-nums">
-              {lang === 'es' ? '6 entornos validados' : '6 validated engines'}
-            </span>
+      {/* FEATURED PROJECTS */}
+      {featured.length > 0 && (
+        <section className="py-20 lg:py-28 bg-paper border-y border-rule">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+              <h2 className="font-display text-4xl sm:text-5xl text-pine">
+                {lang === 'es' ? 'Proyectos' : 'Projects'}
+              </h2>
+              <a {...linkProps('/proyectos')} className="inline-flex items-center gap-2 text-sm font-medium text-pine hover:text-emerald">
+                {lang === 'es' ? 'Ver todos' : 'See all'} <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {featured.map((p) => <ProjectCard key={p.slug} project={p} lang={lang} />)}
+            </div>
           </div>
+        </section>
+      )}
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-l border-rule">
-            {INDUSTRY_BADGES.map((badge, idx) => (
-              <div
-                key={idx}
-                className="border-r border-b border-rule bg-paper hover:bg-plaster px-4 py-6 flex flex-col justify-between transition-colors min-h-[104px]"
-              >
-                <span className="font-display font-bold text-base text-pine leading-tight">
-                  {badge.name === 'CYPETHERM HE Plus' ? (
-                    <>
-                      CYPETHERM<br />HE Plus
-                    </>
-                  ) : (
-                    badge.name
-                  )}
-                </span>
-                {lang === 'es' && badge.description && (
-                  <span className="text-xs text-ink-muted mt-3 leading-snug">
-                    {badge.description}
-                  </span>
-                )}
+      {/* PROCESS */}
+      <section className="py-20 lg:py-28 bg-pine text-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9fd4b5] mb-4">
+            {lang === 'es' ? 'Cómo trabajo' : 'How I work'}
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl leading-[1.05] max-w-2xl">
+            {lang === 'es' ? 'Un proceso claro, con plazos y entregables definidos.' : 'A clear process, with defined timelines and deliverables.'}
+          </h2>
+          <ol className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 rounded-xl overflow-hidden">
+            {PROCESS.map((step, i) => (
+              <li key={i} className="bg-pine p-7">
+                <span className="font-mono text-xs text-[#9fd4b5] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-6 font-display text-2xl">{step.title[lang]}</h3>
+                <p className="mt-3 text-sm text-white/70 leading-relaxed">{step.text[lang]}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* AUDIENCE */}
+      <section className="py-20 lg:py-28 border-b border-rule">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <h2 className="font-display text-4xl sm:text-5xl text-pine leading-[1.05] max-w-2xl">
+            {lang === 'es' ? 'Para quién trabajo' : 'Who I work with'}
+          </h2>
+          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+            {CLIENT_PROFILES.map((p) => (
+              <div key={p.id} className="border-t-2 border-pine pt-6">
+                <h3 className="font-display text-xl text-pine">{p.title[lang]}</h3>
+                <p className="mt-2 text-sm text-ink-muted leading-relaxed">{p.subtitle[lang]}</p>
+                <ul className="mt-5 space-y-2 text-sm text-ink">
+                  {p.benefits[lang].map((b, i) => (
+                    <li key={i} className="flex gap-2.5">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brass shrink-0" />
+                      <span className="leading-snug">{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* 3. ¿A QUIÉN VAN DIRIGIDOS LOS ANÁLISIS? — Structured 4-Column Stakeholder Band */}
-      <section className="bg-mist/65 border-b border-rule py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-
-          <div className="max-w-2xl mb-12">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-pine tracking-tight">
-              {lang === 'es' ? '¿A quién van dirigidos los análisis?' : 'Who are the analyses for?'}
+      {/* FAQ */}
+      <section className="py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <h2 className="font-display text-4xl sm:text-5xl text-pine">
+              {lang === 'es' ? 'Preguntas frecuentes' : 'Frequently asked'}
             </h2>
-            <p className="text-base text-ink-muted mt-3 leading-relaxed">
-              {lang === 'es'
-                ? 'Soluciones técnicas para cada agente de la edificación.'
-                : 'Technical solutions for every building stakeholder.'}
-            </p>
           </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CLIENT_PROFILES.map((profile, i) => {
-              const icons = [Building2, Award, Zap, Layers];
-              const Icon = icons[i % icons.length];
-
+          <div className="lg:col-span-8 border-t border-rule">
+            {FAQ_ITEMS.map((item) => {
+              const isOpen = openFaq === item.id;
               return (
-                <div
-                  key={profile.id}
-                  className="bg-paper border border-rule border-t-2 border-t-pine rounded-lg p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-9 h-9 rounded-md bg-emerald-soft text-pine flex items-center justify-center mb-5">
-                      <Icon className="w-4 h-4 text-emerald" />
-                    </div>
-                    <h3 className="font-display font-bold text-lg text-pine mb-2 leading-snug">
-                      {profile.title[lang]}
-                    </h3>
-                    <p className="text-sm text-ink-muted leading-relaxed mb-5">
-                      {profile.subtitle[lang]}
-                    </p>
-                    <ul className="space-y-2.5 text-sm text-ink pt-5 border-t border-rule/80">
-                      {profile.benefits[lang].map((benefit, bIdx) => (
-                        <li key={bIdx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald shrink-0 mt-0.5" />
-                          <span className="leading-snug">{benefit}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div key={item.id} className="border-b border-rule">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : item.id)}
+                    aria-expanded={isOpen}
+                    className="w-full text-left py-6 flex items-start justify-between gap-6 cursor-pointer group"
+                  >
+                    <span className="font-display text-xl text-pine group-hover:text-emerald transition-colors">
+                      {item.question[lang]}
+                    </span>
+                    {isOpen ? <Minus className="w-5 h-5 mt-1 text-pine shrink-0" /> : <Plus className="w-5 h-5 mt-1 text-ink-muted shrink-0" />}
+                  </button>
+                  {isOpen && (
+                    <p className="pb-7 pr-10 text-[15px] text-ink-muted leading-relaxed max-w-[68ch]">{item.answer[lang]}</p>
+                  )}
                 </div>
               );
             })}
           </div>
-
         </div>
       </section>
-
-      {/* 4. FAQ — Editorial 12-Column Hairline Accordion */}
-      <section className="bg-plaster py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-            <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-pine tracking-tight">
-                FAQ
-              </h2>
-              <p className="text-base text-ink-muted mt-3 leading-relaxed max-w-sm">
-                {lang === 'es'
-                  ? 'Respuestas directas sobre plazos, entregables y metodología.'
-                  : 'Direct answers on timelines, deliverables, and methodology.'}
-              </p>
-            </div>
-
-            <div className="lg:col-span-8 border-t border-rule divide-y divide-rule">
-              {FAQ_ITEMS.map((item) => {
-                const isOpen = openFaqId === item.id;
-
-                return (
-                  <div key={item.id}>
-                    <button
-                      onClick={() => toggleFaq(item.id)}
-                      aria-expanded={isOpen}
-                      className="w-full text-left py-5 flex items-center justify-between gap-6 cursor-pointer group"
-                    >
-                      <span className="font-display font-semibold text-base sm:text-lg text-pine group-hover:text-emerald transition-colors leading-snug">
-                        {item.question[lang]}
-                      </span>
-                      <span
-                        className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                          isOpen
-                            ? 'bg-pine border-pine text-white'
-                            : 'bg-paper border-rule text-ink-muted group-hover:border-emerald group-hover:text-pine'
-                        }`}
-                      >
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`} />
-                      </span>
-                    </button>
-
-                    {isOpen && (
-                      <div className="pb-6 pr-10 text-[15px] text-ink-muted leading-relaxed max-w-[66ch]">
-                        {item.answer[lang]}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 };
