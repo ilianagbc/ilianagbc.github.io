@@ -109,7 +109,7 @@ export const AdminPage: React.FC = () => {
       <header className="bg-paper border-b border-rule">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <a href="/" aria-label="Ir a la web"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="Elirbea" className="h-8 w-auto" /></a>
+            <a href="/" aria-label="Ir a la web"><img src={`${import.meta.env.BASE_URL}logo-symbol.png`} alt="Elirbea" className="h-9 w-auto" /></a>
             <span className="text-xs font-mono uppercase tracking-[0.14em] text-ink-muted border-l border-rule pl-3">CRM</span>
           </div>
           <div className="flex items-center gap-3 text-sm">
@@ -311,6 +311,17 @@ const LeadPanel: React.FC<{
             {lead.phone && <a href={`tel:${lead.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-pine hover:text-emerald"><Phone className="w-4 h-4" /> {lead.phone}</a>}
             {lead.company && <p className="flex items-center gap-2 text-ink"><Building2 className="w-4 h-4 text-ink-muted" /> {lead.company}</p>}
           </div>
+
+          <a
+            href={`mailto:${lead.email}?subject=${encodeURIComponent(lead.lang === 'en' ? 'Your enquiry to Elirbea' : 'Tu consulta a Elirbea')}&body=${encodeURIComponent(
+              (lead.lang === 'en' ? `Hello ${lead.name.split(' ')[0]},\n\nThank you for getting in touch.\n\n` : `Hola ${lead.name.split(' ')[0]},\n\nGracias por tu mensaje.\n\n`) +
+                '\n\n---\n' + (lead.message ? `> ${lead.message.replace(/\n/g, '\n> ')}` : ''),
+            )}`}
+            onClick={() => { if (lead.status === 'nuevo') void run({ status: 'contactado' }); }}
+            className="flex items-center justify-center gap-2 w-full bg-ink text-white hover:bg-emerald px-5 py-3 text-sm font-medium transition-colors"
+          >
+            <Mail className="w-4 h-4" /> Responder por email
+          </a>
 
           <label className="block">
             <span className="text-xs uppercase tracking-[0.12em] text-ink-muted">Estado</span>
