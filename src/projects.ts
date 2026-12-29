@@ -177,7 +177,7 @@ export const PROJECTS: Project[] = [
                 { at: 24, label: L('24 h', '24:00') },
               ],
               yTicks: [0, 10, 20, 30, 40],
-              band: { from: 20, to: 25, label: L('Confort 20–25 °C', 'Comfort 20–25 °C'), labelBelow: true },
+              band: { from: 20, to: 23, label: L('Confort 20–23 °C', 'Comfort 20–23 °C'), labelBelow: true },
               series: [
                 { label: L('Exterior', 'Outdoors'), tone: 'grey', start: 1, step: 1, labelAt: [15.3, 5.5], values: [5.5, 4.4, 3.7, 3.7, 3.7, 3.5, 3.1, 3.3, 5.4, 8.0, 10.3, 12.3, 13.4, 14.4, 14.7, 14.7, 14.1, 12.6, 10.8, 8.6, 7.2, 5.5, 4.9, 4.9] },
                 { label: L('Salón', 'Living room'), tone: 'ink', start: 1, step: 1, labelAt: [15.3, 16.6], values: [21.4, 21.4, 21.1, 20.8, 20.8, 20.8, 20.8, 20.8, 20.8, 21.2, 21.7, 22.3, 22.7, 23.2, 23.2, 23.2, 23.2, 22.7, 22.6, 22.6, 22.2, 22.0, 22.0, 22.0] },
