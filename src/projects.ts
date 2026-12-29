@@ -18,16 +18,32 @@ export interface ProjectImage {
   caption: LocalizedString;
   /** Show the whole image (drawings, charts) instead of filling the frame. */
   contain?: boolean;
-  /** Dense chart: larger thumbnail, and pannable at reading size when zoomed on a phone. */
-  chart?: boolean;
 }
 
 export interface ProjectBarChart {
-  title: LocalizedString;
-  unit: LocalizedString;
-  decimals: number;
+  kind: 'bars';
+  unit: string;
   bars: Array<{ label: LocalizedString; value: number }>;
-  note?: LocalizedString;
+}
+
+/** Temperatures in °C over time. */
+export interface ProjectLineChart {
+  kind: 'lines';
+  /** Read out by screen readers. */
+  summary: LocalizedString;
+  xDomain: [number, number];
+  xTicks: Array<{ at: number; label: LocalizedString }>;
+  yTicks: number[];
+  band?: { from: number; to: number; label: LocalizedString };
+  /** Values sampled from `start` every `step`; `labelAt` is [x, °C]. */
+  series: Array<{ label: LocalizedString; tone: 'ink' | 'green' | 'grey'; start: number; step: number; values: number[]; labelAt: [number, number] }>;
+}
+
+export interface ProjectResult {
+  title: LocalizedString;
+  text: LocalizedString;
+  source: string;
+  chart: ProjectLineChart | ProjectBarChart;
 }
 
 export interface ProjectBlock {
@@ -46,7 +62,7 @@ export interface Project {
   intro: LocalizedString;
   facts: ProjectFact[];
   kpis: ProjectKpi[];
-  sections: Array<{ heading: LocalizedString; blocks: ProjectBlock[]; imagesTitle?: LocalizedString; images?: ProjectImage[]; charts?: ProjectBarChart[] }>;
+  sections: Array<{ heading: LocalizedString; blocks: ProjectBlock[]; images?: ProjectImage[]; results?: ProjectResult[] }>;
   credits?: LocalizedString;
 }
 
@@ -124,84 +140,78 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        heading: L('Resultados: Passivhaus y WELL Residential', 'Results: Passivhaus and WELL Residential'),
-        blocks: [
+        heading: L('Resultados', 'Results'),
+        blocks: [],
+        // Curves traced from the MATLAB figures of the project portfolio (≈ ±0.5 °C).
+        results: [
           {
-            title: L('Confort de los ocupantes', 'Occupant comfort'),
-            text: L(
-              'Ventilación controlada por demanda y sistema de climatización para el control de temperatura y humedad, verificados con CO₂, temperatura y humedad a lo largo del año y en los solsticios.',
-              'Demand-controlled ventilation and HVAC for temperature and humidity control, verified through CO₂, temperature and humidity over the year and at the solstices.',
-            ),
+            title: L('Confort estable todo el año', 'Steady comfort all year round'),
+            text: L('El interior se mantiene en torno a 20–25 °C mientras el exterior cambia con las estaciones.', 'Indoors stays around 20–25 °C while the outdoors follows the seasons.'),
+            source: 'MATLAB',
+            chart: {
+              kind: 'lines',
+              summary: L('Temperatura media semanal a lo largo del año: interior en torno a 20–25 °C, exterior entre 7 y 27 °C.', 'Weekly mean temperature over the year: indoors around 20–25 °C, outdoors between 7 and 27 °C.'),
+              xDomain: [0, 365],
+              xTicks: [
+                { at: 0, label: L('Ene', 'Jan') },
+                { at: 31, label: L('Feb', 'Feb') },
+                { at: 59, label: L('Mar', 'Mar') },
+                { at: 90, label: L('Abr', 'Apr') },
+                { at: 120, label: L('May', 'May') },
+                { at: 151, label: L('Jun', 'Jun') },
+                { at: 181, label: L('Jul', 'Jul') },
+                { at: 212, label: L('Ago', 'Aug') },
+                { at: 243, label: L('Sep', 'Sep') },
+                { at: 273, label: L('Oct', 'Oct') },
+                { at: 304, label: L('Nov', 'Nov') },
+                { at: 334, label: L('Dic', 'Dec') },
+              ],
+              yTicks: [0, 10, 20, 30],
+              band: { from: 20, to: 25, label: L('Confort 20–25 °C', 'Comfort 20–25 °C') },
+              series: [
+                { label: L('Exterior', 'Outdoors'), tone: 'grey', start: 3.5, step: 365 / 52, labelAt: [75, 6], values: [7.8, 7.1, 8.1, 7.9, 8.6, 9.9, 10.1, 9.1, 10.1, 11.0, 10.3, 10.5, 11.1, 11.5, 14.8, 14.1, 15.3, 16.2, 16.3, 19.7, 19.4, 18.0, 22.4, 21.2, 22.2, 24.4, 24.4, 23.8, 27.0, 24.8, 25.6, 25.0, 21.9, 24.3, 22.6, 21.6, 23.0, 21.8, 17.0, 19.5, 18.9, 18.8, 15.4, 13.8, 11.9, 11.7, 13.3, 9.9, 7.3, 10.4, 10.4, 7.0] },
+                { label: L('Interior', 'Indoors'), tone: 'ink', start: 3.5, step: 365 / 52, labelAt: [50, 23.2], values: [20.2, 20.8, 20.1, 20.4, 21.3, 21.4, 22.0, 21.7, 20.9, 20.8, 21.0, 21.2, 21.7, 21.6, 22.3, 22.8, 23.3, 23.7, 23.6, 24.0, 24.4, 24.2, 24.8, 24.7, 24.7, 25.3, 25.3, 25.4, 25.4, 25.4, 25.3, 25.2, 25.1, 25.3, 25.0, 24.7, 24.6, 24.5, 23.9, 24.1, 24.2, 23.7, 23.2, 22.6, 22.3, 22.0, 21.8, 21.3, 20.7, 20.7, 20.8, 20.4] },
+              ],
+            },
           },
           {
-            title: L('Balance eléctrico', 'Electricity balance'),
-            text: L(
-              'Consumo anual de 6.233 kWh. La fotovoltaica genera 4.428 kWh/año, de los que se autoconsumen 2.347 kWh (cobertura del 37,7 % de la demanda). Se importan 3.885 kWh y quedan 2.080 kWh de excedente.',
-              'Annual consumption of 6,233 kWh. PV generates 4,428 kWh/yr, of which 2,347 kWh are self-consumed (37.7 % of demand). 3,885 kWh are imported and 2,080 kWh are surplus.',
-            ),
-          },
-        ],
-        imagesTitle: L('Gráficos de resultados, MATLAB', 'Results charts, MATLAB'),
-        images: [
-          { src: 'images/proyectos/vuel-matlab-co2.jpg', caption: L('CO₂ y ventilación mecánica por estancia, semana de control (8–14 de diciembre)', 'CO₂ and mechanical ventilation by room, control week (8–14 December)'), contain: true, chart: true },
-          { src: 'images/proyectos/vuel-matlab-temperatura-humedad.jpg', caption: L('Temperatura y humedad relativa a lo largo del año', 'Temperature and relative humidity over the year'), contain: true, chart: true },
-          { src: 'images/proyectos/vuel-matlab-solsticio-verano.jpg', caption: L('Solsticio de verano, 21 de junio: temperatura operativa, ocupación y refrigeración', 'Summer solstice, 21 June: operative temperature, occupancy and cooling'), contain: true, chart: true },
-          { src: 'images/proyectos/vuel-matlab-solsticio-invierno.jpg', caption: L('Solsticio de invierno, 21 de diciembre: temperatura operativa, ocupación y calefacción', 'Winter solstice, 21 December: operative temperature, occupancy and heating'), contain: true, chart: true },
-          { src: 'images/proyectos/vuel-matlab-proteccion-solar.jpg', caption: L('Protección solar y apertura de ventanas en los dormitorios, año completo', 'Solar shading and window opening in the bedrooms, full year'), contain: true, chart: true },
-          { src: 'images/proyectos/vuel-matlab-galeria-salon.jpg', caption: L('Galería conectada al salón-comedor-cocina, tres días de invierno', 'Gallery connected to the living, dining and kitchen area, three winter days'), contain: true, chart: true },
-        ],
-      },
-      {
-        heading: L('Huella de carbono: One Click LCA', 'Carbon footprint: One Click LCA'),
-        blocks: [
-          {
-            title: L('Ciclo de vida completo', 'Whole life cycle'),
-            text: L(
-              '580 kg CO₂e/m², 139 t CO₂e en 60 años, según EN 15978 y la metodología Level(s).',
-              '580 kg CO₂e/m², 139 t CO₂e over 60 years, following EN 15978 and the Level(s) methodology.',
-            ),
+            title: L('La galería, captador solar en invierno', 'The gallery, a winter solar collector'),
+            text: L('En un día de invierno la galería alcanza 33 °C con 15 °C en el exterior y cede calor al salón.', 'On a winter day the gallery reaches 33 °C with 15 °C outdoors and passes heat to the living room.'),
+            source: 'MATLAB',
+            chart: {
+              kind: 'lines',
+              summary: L('Temperatura en un día de invierno: la galería llega a 33 °C, el salón se mantiene entre 21 y 23 °C y el exterior va de 3 a 15 °C.', 'Temperature on a winter day: the gallery reaches 33 °C, the living room stays between 21 and 23 °C and outdoors ranges from 3 to 15 °C.'),
+              xDomain: [1, 24],
+              xTicks: [
+                { at: 1, label: L('1 h', '1:00') },
+                { at: 6, label: L('6 h', '6:00') },
+                { at: 12, label: L('12 h', '12:00') },
+                { at: 18, label: L('18 h', '18:00') },
+                { at: 24, label: L('24 h', '24:00') },
+              ],
+              yTicks: [0, 10, 20, 30, 40],
+              series: [
+                { label: L('Exterior', 'Outdoors'), tone: 'grey', start: 1, step: 1, labelAt: [15.3, 5.5], values: [5.5, 4.4, 3.7, 3.7, 3.7, 3.5, 3.1, 3.3, 5.4, 8.0, 10.3, 12.3, 13.4, 14.4, 14.7, 14.7, 14.1, 12.6, 10.8, 8.6, 7.2, 5.5, 4.9, 4.9] },
+                { label: L('Salón', 'Living room'), tone: 'ink', start: 1, step: 1, labelAt: [15.3, 16.6], values: [21.4, 21.4, 21.1, 20.8, 20.8, 20.8, 20.8, 20.8, 20.8, 21.2, 21.7, 22.3, 22.7, 23.2, 23.2, 23.2, 23.2, 22.7, 22.6, 22.6, 22.2, 22.0, 22.0, 22.0] },
+                { label: L('Galería', 'Gallery'), tone: 'green', start: 1, step: 1, labelAt: [14.6, 35.5], values: [24.4, 24.1, 23.8, 23.4, 23.2, 22.7, 22.5, 22.6, 23.5, 25.6, 27.9, 30.2, 32.3, 33.3, 33.2, 32.3, 30.4, 28.2, 26.9, 25.7, 24.8, 23.9, 23.3, 22.9] },
+              ],
+            },
           },
           {
-            title: L('Carbono embebido y circularidad', 'Embodied carbon and circularity'),
-            text: L(
-              'Carbono embebido de 246 kg CO₂e/m², clase A. Circularidad global del 37 %, entre entrada de recursos y recuperación.',
-              'Embodied carbon of 246 kg CO₂e/m², class A. Overall circularity of 37 %, combining resource input and recovery.',
-            ),
-          },
-        ],
-        charts: [
-          {
-            title: L('Emisiones por fase del ciclo de vida', 'Emissions by life-cycle stage'),
-            unit: L('Toneladas de CO₂e en 60 años', 'Tonnes of CO₂e over 60 years'),
-            decimals: 2,
-            bars: [
-              { label: L('B6 Energía de uso', 'B6 Operational energy'), value: 68.1 },
-              { label: L('C1–C4 Fin de vida', 'C1–C4 End of life'), value: 55.4 },
-              { label: L('B4–B5 Sustituciones', 'B4–B5 Replacements'), value: 10.3 },
-              { label: L('A5 Construcción', 'A5 Construction'), value: 3.33 },
-              { label: L('B7 Consumo de agua', 'B7 Water use'), value: 2.15 },
-              { label: L('A4 Transporte', 'A4 Transport'), value: 0.72 },
-            ],
-            note: L(
-              'A1–A3: −0,76 t CO₂e con balance biogénico. No implica ausencia de emisiones en la fabricación de los materiales.',
-              'A1–A3: −0.76 t CO₂e with biogenic balance. This does not mean material manufacturing is emission-free.',
-            ),
-          },
-          {
-            title: L('Materiales con mayor impacto', 'Highest-impact materials'),
-            unit: L('Toneladas de CO₂e en fabricación, A1–A3', 'Tonnes of CO₂e in manufacturing, A1–A3'),
-            decimals: 1,
-            bars: [
-              { label: L('Hormigón armado', 'Reinforced concrete'), value: 9 },
-              { label: L('Acristalamiento de control solar', 'Solar-control glazing'), value: 4.2 },
-              { label: L('Paneles fotovoltaicos', 'PV panels'), value: 3.6 },
-              { label: L('Mortero de reparación', 'Repair mortar'), value: 3.1 },
-              { label: L('Madera contralaminada (CLT)', 'Cross-laminated timber (CLT)'), value: 2.8 },
-            ],
-            note: L(
-              '44,0 t CO₂e en materiales; estos cinco grupos suponen el 51,7 %.',
-              '44.0 t CO₂e in materials; these five groups account for 51.7 %.',
-            ),
+            title: L('139 t CO₂e en 60 años', '139 t CO₂e over 60 years'),
+            text: L('Ciclo de vida completo, con balance biogénico. Carbono embebido de 246 kg CO₂e/m², clase A.', 'Whole life cycle, with biogenic balance. Embodied carbon of 246 kg CO₂e/m², class A.'),
+            source: 'One Click LCA',
+            chart: {
+              kind: 'bars',
+              unit: 't CO₂e',
+              bars: [
+                { label: L('Energía de uso', 'Operational energy'), value: 68.1 },
+                { label: L('Fin de vida', 'End of life'), value: 55.4 },
+                { label: L('Sustituciones', 'Replacements'), value: 10.3 },
+                // A1–A3 (−0.76) + A4 (0.72) + A5 (3.33) + B7 (2.15)
+                { label: L('Resto de fases', 'Other stages'), value: 5.44 },
+              ],
+            },
           },
         ],
       },

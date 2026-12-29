@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, X } from 'lucide-react';
 import { Language } from '../content';
-import { PROJECTS, Project, ProjectBarChart, ProjectImage } from '../projects';
+import { PROJECTS, Project, ProjectImage } from '../projects';
+import { BarChart, LineChart } from './ResultCharts';
 
 const base = import.meta.env.BASE_URL;
 
@@ -53,36 +54,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ lang, projectId, onO
         ))}
       </section>
     </div>
-  );
-};
-
-/** Horizontal bars, one hue, every value labelled. */
-const BarChart: React.FC<{ chart: ProjectBarChart; lang: Language }> = ({ chart, lang }) => {
-  const max = Math.max(...chart.bars.map((b) => b.value));
-  const format = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', {
-    minimumFractionDigits: chart.decimals,
-    maximumFractionDigits: chart.decimals,
-  });
-
-  return (
-    <figure className="border-t border-ink pt-5">
-      <h3 className="text-lg font-medium">{chart.title[lang]}</h3>
-      <p className="mt-1 text-sm text-ink-muted">{chart.unit[lang]}</p>
-      <ul className="mt-7 space-y-5">
-        {chart.bars.map((b, i) => (
-          <li key={i}>
-            <div className="flex items-baseline justify-between gap-4 text-sm sm:text-base">
-              <span>{b.label[lang]}</span>
-              <span className="font-medium tabular-nums">{format.format(b.value)}</span>
-            </div>
-            <div className="mt-2 h-3 bg-mist" aria-hidden="true">
-              <div className="h-full bg-emerald rounded-r-[4px]" style={{ width: `${(b.value / max) * 100}%` }} />
-            </div>
-          </li>
-        ))}
-      </ul>
-      {chart.note && <figcaption className="mt-6 text-sm text-ink-muted leading-relaxed">{chart.note[lang]}</figcaption>}
-    </figure>
   );
 };
 
@@ -165,12 +136,11 @@ const ProjectDetail: React.FC<{
             )}
           </div>
 
-          {s.imagesTitle && <h3 className="mt-16 text-xl font-medium">{s.imagesTitle[lang]}</h3>}
           {s.images && s.images.length > 0 && (
-            <div className={`${s.imagesTitle ? 'mt-6' : 'mt-12'} grid gap-6 ${s.images.length === 2 || s.images[0].chart ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+            <div className={`mt-12 grid gap-6 ${s.images.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
               {s.images.map((img, j) => (
-                <figure key={j} className={s.images!.length % 2 === 1 && j === 0 && s.images!.length > 3 && !img.chart ? 'sm:col-span-2 lg:col-span-3' : ''}>
-                  <button type="button" onClick={() => setZoom(img)} className={`block w-full ${img.chart ? 'aspect-[7/5]' : 'aspect-[3/2]'} overflow-hidden cursor-zoom-in ${img.contain ? 'bg-white border border-rule' : 'bg-mist'}`} aria-label={img.caption[lang]}>
+                <figure key={j} className={s.images!.length % 2 === 1 && j === 0 && s.images!.length > 3 ? 'sm:col-span-2 lg:col-span-3' : ''}>
+                  <button type="button" onClick={() => setZoom(img)} className={`block w-full aspect-[3/2] overflow-hidden cursor-zoom-in ${img.contain ? 'bg-white border border-rule' : 'bg-mist'}`} aria-label={img.caption[lang]}>
                     <img src={`${base}${img.src}`} alt={img.caption[lang]} loading="lazy" className={`w-full h-full ${img.contain ? 'object-contain p-2' : 'object-cover'}`} />
                   </button>
                   <figcaption className="mt-3 text-sm text-ink-muted">{img.caption[lang]}</figcaption>
@@ -179,11 +149,18 @@ const ProjectDetail: React.FC<{
             </div>
           )}
 
-          {s.charts && (
-            <div className="mt-12 grid lg:grid-cols-2 gap-x-10 gap-y-14">
-              {s.charts.map((c, j) => <BarChart key={j} chart={c} lang={lang} />)}
+          {s.results?.map((r, j) => (
+            <div key={j} className="mt-12 lg:mt-16 border-t border-rule pt-8 grid lg:grid-cols-12 gap-x-10 gap-y-8">
+              <div className="lg:col-span-4">
+                <h3 className="text-xl sm:text-2xl font-normal leading-snug">{r.title[lang]}</h3>
+                <p className="mt-3 text-ink-muted leading-relaxed">{r.text[lang]}</p>
+                <p className="mt-4 text-sm text-ink-muted">{lang === 'es' ? 'Análisis' : 'Analysis'}: {r.source}</p>
+              </div>
+              <div className="lg:col-span-8 min-w-0">
+                {r.chart.kind === 'lines' ? <LineChart chart={r.chart} lang={lang} /> : <BarChart chart={r.chart} lang={lang} />}
+              </div>
             </div>
-          )}
+          ))}
         </section>
       ))}
 
@@ -215,13 +192,7 @@ const ProjectDetail: React.FC<{
           <button type="button" onClick={() => setZoom(null)} className="absolute top-4 right-4 p-3 text-white cursor-pointer" aria-label={lang === 'es' ? 'Cerrar' : 'Close'}>
             <X className="w-6 h-6" />
           </button>
-          {zoom.chart ? (
-            <div className="max-w-full max-h-[75vh] lg:max-h-[82vh] overflow-auto bg-white">
-              <img src={`${base}${zoom.src}`} alt={zoom.caption[lang]} className="block w-[760px] max-w-none lg:w-auto lg:max-w-full lg:max-h-[82vh]" />
-            </div>
-          ) : (
-            <img src={`${base}${zoom.src}`} alt={zoom.caption[lang]} className="max-w-full max-h-[82vh] object-contain bg-white" />
-          )}
+          <img src={`${base}${zoom.src}`} alt={zoom.caption[lang]} className="max-w-full max-h-[82vh] object-contain bg-white" />
           <p className="mt-4 text-sm text-white/75 text-center">{zoom.caption[lang]}</p>
         </div>,
         document.body,
