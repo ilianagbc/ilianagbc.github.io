@@ -13,7 +13,6 @@ export interface Service {
   symbol: ServiceSymbol;
   name: LocalizedString;
   phase: LocalizedString;
-  /** **Double asterisks** mark bold text. */
   description: LocalizedString;
   points: ServicePoint[];
   /** Standards and credits the service covers (plain strings are the same in both languages). */
@@ -54,8 +53,8 @@ export const SERVICES: Service[] = [
     name: L('Certificación internacional: créditos de energía', 'International certification: energy credits'),
     phase: L('Proyecto y fin de obra', 'Design and completion'),
     description: L(
-      'Simulación para LEED, BREEAM y WELL, centrada en los créditos de energía que más puntúan. El modelo se adapta al alcance de cada certificación: edificio completo en **Nueva construcción**; envolvente, zonas comunes e instalaciones centrales en **Core & Shell**; iluminación, climatización y confort en **Diseño interior**.',
-      'Simulation for LEED, BREEAM and WELL, focused on the energy credits that score the most. The model adapts to the scope of each certification: the whole building in **New Construction**; envelope, common areas and central systems in **Core & Shell**; lighting, HVAC and comfort in **Interior Design**.',
+      'Simulación para LEED, BREEAM y WELL, centrada en los créditos de energía que más puntúan. El modelo se adapta al alcance de cada certificación: edificio completo en Nueva Construcción; envolvente, zonas comunes e instalaciones centrales en Core & Shell; iluminación, climatización y confort en Diseño Interior.',
+      'Simulation for LEED, BREEAM and WELL, focused on the energy credits that score the most. The model adapts to the scope of each certification: the whole building in New Construction; envelope, common areas and central systems in Core & Shell; lighting, HVAC and comfort in Interior Design.',
     ),
     points: [
       { lead: L('Modelización energética', 'Energy modelling'), rest: L('para los créditos clave', 'for the key credits') },

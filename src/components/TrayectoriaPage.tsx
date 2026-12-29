@@ -23,7 +23,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
     <div className="page-enter">
 
       {/* 1. Editorial Biography & Personal Profile */}
-      <section className="relative overflow-hidden bg-paper border-b border-rule py-12 lg:py-20">
+      <section className="relative overflow-clip bg-paper border-b border-rule py-12 lg:py-20">
         <Backdrop src="images/web/escalera-atrio.jpg" position="50% 40%" opacity={0.45} tone="fade" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -40,6 +40,13 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                     : 'Years of experience in engineering and dynamic simulation'}
                 </span>
               </div>
+              <img
+                src={`${import.meta.env.BASE_URL}images/web/iliana.jpg`}
+                alt="Iliana, Elirbea"
+                width={800}
+                height={800}
+                className="hidden lg:block w-full h-auto rounded-full"
+              />
             </div>
 
             {/* Right Column: Monograph Biography (8 cols) */}
@@ -53,7 +60,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   alt="Iliana, Elirbea"
                   width={800}
                   height={800}
-                  className="w-36 h-36 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full object-cover shrink-0"
+                  className="w-40 h-40 sm:w-64 sm:h-64 lg:hidden rounded-full object-cover shrink-0"
                 />
               </div>
 

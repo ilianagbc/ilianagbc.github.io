@@ -143,12 +143,12 @@ export const VALUES: ValueCard[] = [
       en: 'Fast Delivery'
     },
     shortDesc: {
-      es: 'Soy eficiente y estoy comprometida con los plazos de entrega.',
-      en: 'I work efficiently and I am committed to delivery deadlines.'
+      es: 'Eficiencia y compromiso con los plazos de entrega acordados.',
+      en: 'Efficiency and commitment to the agreed delivery deadlines.'
     },
     detail: {
-      es: 'Las tareas de menor valor están automatizadas; las que de verdad aportan al proyecto las hago yo. Así aseguro los plazos y dedico el tiempo al análisis, al criterio técnico y a la calidad de cada entrega.',
-      en: 'Lower-value tasks are automated; the ones that truly add to the project I do myself. This secures deadlines and leaves the time for analysis, technical judgement and the quality of every delivery.'
+      es: 'Metodología de trabajo eficiente, con automatización de las tareas de menor valor y dedicación plena a las que aportan valor al proyecto: análisis, criterio técnico y control de calidad. Plazos asegurados sin renunciar al rigor de cada entrega.',
+      en: 'An efficient working method, with lower-value tasks automated and full dedication to those that add value to the project: analysis, technical judgement and quality control. Secured deadlines without compromising the rigour of every delivery.'
     },
     highlight: {
       es: 'Eficiencia, Plazos asegurados, Criterio técnico',
