@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, X } from 'lucide-react';
 import { Language } from '../content';
-import { PROJECTS, Project, ProjectImage } from '../projects';
-import { BarChart, LineChart } from './ResultCharts';
+import { PROJECTS, Project, ProjectImage, ProjectKpi } from '../projects';
+import { LineChart } from './ResultCharts';
 
 const base = import.meta.env.BASE_URL;
 
@@ -57,6 +57,32 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ lang, projectId, onO
   );
 };
 
+/** Large figures on black. */
+const KpiBand: React.FC<{ kpis: ProjectKpi[]; lang: Language; title?: string; source?: string }> = ({ kpis, lang, title, source }) => (
+  <section className="bg-pine-deep text-white">
+    <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16">
+      {title && (
+        <div className="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h2 className="text-3xl sm:text-4xl font-normal leading-[1.1]">{title}</h2>
+          {source && <p className="text-sm text-white/55">{source}</p>}
+        </div>
+      )}
+      <dl className={`grid ${title ? 'grid-cols-2 gap-x-5 gap-y-10' : 'sm:grid-cols-2 gap-x-8 gap-y-12'} lg:grid-cols-4 lg:gap-x-8`}>
+        {kpis.map((k, i) => (
+          <div key={i} className="border-t border-white/25 pt-6">
+            <dd className="text-5xl lg:text-6xl font-light tracking-[-0.03em]">
+              {k.value}
+              {k.unit && <span className={`${title && k.unit.length > 2 ? 'block mt-2 text-base sm:inline sm:mt-0 sm:ml-2 sm:text-lg' : 'ml-2 text-lg'} text-white/60 tracking-normal`}>{k.unit}</span>}
+            </dd>
+            <dt className="mt-3 text-base text-[#9fd4b5]">{k.label[lang]}</dt>
+            {k.note && <p className="mt-2 text-sm text-white/55">{k.note[lang]}</p>}
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
+
 const ProjectDetail: React.FC<{
   project: Project;
   lang: Language;
@@ -102,24 +128,13 @@ const ProjectDetail: React.FC<{
       </section>
 
       {/* KPIs on black */}
-      <section className="bg-pine-deep text-white">
-        <dl className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-          {project.kpis.map((k, i) => (
-            <div key={i} className="border-t border-white/25 pt-6">
-              <dd className="text-5xl lg:text-6xl font-light tracking-[-0.03em]">
-                {k.value}
-                {k.unit && <span className="ml-2 text-lg text-white/60 tracking-normal">{k.unit}</span>}
-              </dd>
-              <dt className="mt-3 text-base text-[#9fd4b5]">{k.label[lang]}</dt>
-              {k.note && <p className="mt-2 text-sm text-white/55">{k.note[lang]}</p>}
-            </div>
-          ))}
-        </dl>
-      </section>
+      <KpiBand kpis={project.kpis} lang={lang} />
 
       {/* Sections */}
-      {project.sections.map((s, i) => (
-        <section key={i} className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 lg:py-24 border-b border-rule">
+      {project.sections.map((s, i) => s.kpis ? (
+        <KpiBand key={i} kpis={s.kpis} lang={lang} title={s.heading[lang]} source={s.source} />
+      ) : (
+        <section key={i} className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 ${s.results ? 'py-14 lg:py-16' : 'py-16 lg:py-24 border-b border-rule'}`}>
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <h2 className="text-3xl sm:text-4xl font-normal leading-[1.1]">{s.heading[lang]}</h2>
@@ -149,18 +164,19 @@ const ProjectDetail: React.FC<{
             </div>
           )}
 
-          {s.results?.map((r, j) => (
-            <div key={j} className="mt-12 lg:mt-16 border-t border-rule pt-8 grid lg:grid-cols-12 gap-x-10 gap-y-8">
-              <div className="lg:col-span-4">
-                <h3 className="text-xl sm:text-2xl font-normal leading-snug">{r.title[lang]}</h3>
-                <p className="mt-3 text-ink-muted leading-relaxed">{r.text[lang]}</p>
-                <p className="mt-4 text-sm text-ink-muted">{lang === 'es' ? 'Análisis' : 'Analysis'}: {r.source}</p>
-              </div>
-              <div className="lg:col-span-8 min-w-0">
-                {r.chart.kind === 'lines' ? <LineChart chart={r.chart} lang={lang} /> : <BarChart chart={r.chart} lang={lang} />}
-              </div>
+          {s.results && (
+            <div className="mt-10 grid md:grid-cols-2 gap-x-10 gap-y-12">
+              {s.results.map((r, j) => (
+                <figure key={j} className="min-w-0 border-t border-ink pt-5">
+                  <figcaption>
+                    <h3 className="text-lg font-medium">{r.title[lang]}</h3>
+                    <p className="mt-1 text-sm text-ink-muted">{r.text[lang]} {r.source}.</p>
+                  </figcaption>
+                  <div className="mt-6"><LineChart chart={r.chart} lang={lang} /></div>
+                </figure>
+              ))}
             </div>
-          ))}
+          )}
         </section>
       ))}
 

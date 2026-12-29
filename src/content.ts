@@ -51,8 +51,8 @@ export const CLIENT_PROFILES: ClientProfile[] = [
       en: 'Developers & Investors'
     },
     subtitle: {
-      es: 'Revalorización de activos, CEE A y certificaciones LEED, BREEAM y WELL',
-      en: 'Asset value enhancement, EPC A ratings and LEED, BREEAM & WELL certifications'
+      es: 'Revalorización de activos y certificaciones LEED, BREEAM y WELL',
+      en: 'Asset value enhancement and LEED, BREEAM & WELL certifications'
     },
     benefits: {
       es: [
@@ -295,8 +295,8 @@ export const HERO_BENEFITS: HeroBenefit[] = [
       en: 'Regulatory compliance resolved'
     },
     desc: {
-      es: 'Cumplimiento matemático garantizado de CTE DB-HE y CEE para el registro en el ICAEN sin desvíos.',
-      en: 'Guaranteed mathematical compliance with building codes and EPC for ICAEN registration.'
+      es: 'Cumplimiento del CTE DB-HE justificado con cálculo, sin desvíos.',
+      en: 'Building code compliance (CTE DB-HE) backed by calculation, with no deviations.'
     },
     stat: '100%',
     statLabel: { es: 'Cumplimiento', en: 'Compliance' }
@@ -326,7 +326,7 @@ export interface IndustryBadge {
 export const INDUSTRY_BADGES: IndustryBadge[] = [
   { name: 'EnergyPlus', category: '', description: 'Motor de cálculo dinámico DOE', descriptionEn: 'DOE dynamic simulation engine' },
   { name: 'DesignBuilder', category: '', description: 'Interfaz gráfica de simulación térmica', descriptionEn: 'Thermal simulation interface' },
-  { name: 'CYPETHERM HE Plus', category: '', description: 'Certificación oficial CTE y CEE', descriptionEn: 'Official CTE compliance and EPC' },
+  { name: 'CYPETHERM HE Plus', category: '', description: 'Cálculo y justificación CTE DB-HE', descriptionEn: 'CTE DB-HE calculation and compliance' },
   { name: 'AutoCAD', category: '', description: 'Diseño arquitectónico y detalle BIM/CAD', descriptionEn: 'Architectural design and BIM/CAD detailing' },
   { name: 'Rhino 3D', category: '', description: 'Modelado 3D de geometrías complejas', descriptionEn: '3D modelling of complex geometry' },
   { name: 'Grasshopper', category: '', description: 'Diseño paramétrico y optimización', descriptionEn: 'Parametric design and optimisation' },

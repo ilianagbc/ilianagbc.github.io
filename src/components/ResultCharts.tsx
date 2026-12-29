@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Language } from '../content';
-import { ProjectBarChart, ProjectLineChart } from '../projects';
+import { ProjectLineChart } from '../projects';
 
 const TONES = { ink: '#000000', green: '#1e7a4d', grey: '#8a8a86' };
 
@@ -28,13 +28,13 @@ export const LineChart: React.FC<{ chart: ProjectLineChart; lang: Language }> = 
     return () => observer.disconnect();
   }, []);
 
-  const height = width < 500 ? 260 : 340;
+  const height = width < 500 ? 210 : 240;
   const m = { top: 14, right: 10, bottom: 30, left: 30 };
   const [x0, x1] = chart.xDomain;
   const yMax = chart.yTicks[chart.yTicks.length - 1];
   const x = (v: number) => m.left + ((v - x0) / (x1 - x0)) * (width - m.left - m.right);
   const y = (v: number) => height - m.bottom - (v / yMax) * (height - m.top - m.bottom);
-  const ticks = width < 500 ? chart.xTicks.filter((_, i) => i % 2 === 0) : chart.xTicks;
+  const ticks = width < 620 ? chart.xTicks.filter((_, i) => i % 2 === 0) : chart.xTicks;
 
   return (
     <div ref={box}>
@@ -64,27 +64,5 @@ export const LineChart: React.FC<{ chart: ProjectLineChart; lang: Language }> = 
         </svg>
       )}
     </div>
-  );
-};
-
-/** Horizontal bars, one hue, every value labelled. */
-export const BarChart: React.FC<{ chart: ProjectBarChart; lang: Language }> = ({ chart, lang }) => {
-  const max = Math.max(...chart.bars.map((b) => b.value));
-  const format = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-  return (
-    <ul className="space-y-6">
-      {chart.bars.map((b, i) => (
-        <li key={i}>
-          <div className="flex items-baseline justify-between gap-4">
-            <span>{b.label[lang]}</span>
-            <span className="tabular-nums">{format.format(b.value)} <span className="text-sm text-ink-muted">{chart.unit}</span></span>
-          </div>
-          <div className="mt-2.5 h-2 bg-mist" aria-hidden="true">
-            <div className="h-full bg-emerald rounded-r-[4px]" style={{ width: `${(b.value / max) * 100}%` }} />
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 };

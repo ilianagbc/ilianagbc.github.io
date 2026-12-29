@@ -20,15 +20,8 @@ export interface ProjectImage {
   contain?: boolean;
 }
 
-export interface ProjectBarChart {
-  kind: 'bars';
-  unit: string;
-  bars: Array<{ label: LocalizedString; value: number }>;
-}
-
 /** Temperatures in °C over time. */
 export interface ProjectLineChart {
-  kind: 'lines';
   /** Read out by screen readers. */
   summary: LocalizedString;
   xDomain: [number, number];
@@ -43,7 +36,7 @@ export interface ProjectResult {
   title: LocalizedString;
   text: LocalizedString;
   source: string;
-  chart: ProjectLineChart | ProjectBarChart;
+  chart: ProjectLineChart;
 }
 
 export interface ProjectBlock {
@@ -62,7 +55,7 @@ export interface Project {
   intro: LocalizedString;
   facts: ProjectFact[];
   kpis: ProjectKpi[];
-  sections: Array<{ heading: LocalizedString; blocks: ProjectBlock[]; images?: ProjectImage[]; results?: ProjectResult[] }>;
+  sections: Array<{ heading: LocalizedString; blocks: ProjectBlock[]; images?: ProjectImage[]; results?: ProjectResult[]; /** Shown as a black band of figures. */ kpis?: ProjectKpi[]; source?: string }>;
   credits?: LocalizedString;
 }
 
@@ -146,10 +139,9 @@ export const PROJECTS: Project[] = [
         results: [
           {
             title: L('Confort estable todo el año', 'Steady comfort all year round'),
-            text: L('El interior se mantiene en torno a 20–25 °C mientras el exterior cambia con las estaciones.', 'Indoors stays around 20–25 °C while the outdoors follows the seasons.'),
+            text: L('Interior en torno a 20–25 °C en cualquier estación.', 'Around 20–25 °C indoors in every season.'),
             source: 'MATLAB',
             chart: {
-              kind: 'lines',
               summary: L('Temperatura media semanal a lo largo del año: interior en torno a 20–25 °C, exterior entre 7 y 27 °C.', 'Weekly mean temperature over the year: indoors around 20–25 °C, outdoors between 7 and 27 °C.'),
               xDomain: [0, 365],
               xTicks: [
@@ -175,11 +167,10 @@ export const PROJECTS: Project[] = [
             },
           },
           {
-            title: L('La galería, captador solar en invierno', 'The gallery, a winter solar collector'),
-            text: L('En un día de invierno la galería alcanza 33 °C con 15 °C en el exterior y cede calor al salón.', 'On a winter day the gallery reaches 33 °C with 15 °C outdoors and passes heat to the living room.'),
+            title: L('La galería capta el sol en invierno', 'The gallery captures winter sun'),
+            text: L('Alcanza 33 °C con 15 °C fuera y cede calor al salón.', 'It reaches 33 °C with 15 °C outside and warms the living room.'),
             source: 'MATLAB',
             chart: {
-              kind: 'lines',
               summary: L('Temperatura en un día de invierno: la galería llega a 33 °C, el salón se mantiene entre 21 y 23 °C y el exterior va de 3 a 15 °C.', 'Temperature on a winter day: the gallery reaches 33 °C, the living room stays between 21 and 23 °C and outdoors ranges from 3 to 15 °C.'),
               xDomain: [1, 24],
               xTicks: [
@@ -197,23 +188,19 @@ export const PROJECTS: Project[] = [
               ],
             },
           },
-          {
-            title: L('139 t CO₂e en 60 años', '139 t CO₂e over 60 years'),
-            text: L('Ciclo de vida completo, con balance biogénico. Carbono embebido de 246 kg CO₂e/m², clase A.', 'Whole life cycle, with biogenic balance. Embodied carbon of 246 kg CO₂e/m², class A.'),
-            source: 'One Click LCA',
-            chart: {
-              kind: 'bars',
-              unit: 't CO₂e',
-              bars: [
-                { label: L('Energía de uso', 'Operational energy'), value: 68.1 },
-                { label: L('Fin de vida', 'End of life'), value: 55.4 },
-                { label: L('Sustituciones', 'Replacements'), value: 10.3 },
-                // A1–A3 (−0.76) + A4 (0.72) + A5 (3.33) + B7 (2.15)
-                { label: L('Resto de fases', 'Other stages'), value: 5.44 },
-              ],
-            },
-          },
         ],
+      },
+      {
+        heading: L('Huella de carbono', 'Carbon footprint'),
+        blocks: [],
+        // One Click LCA
+        kpis: [
+          { value: '580', unit: 'kg CO₂e/m²', label: L('Ciclo de vida completo', 'Whole life cycle'), note: L('139 t CO₂e en 60 años', '139 t CO₂e over 60 years') },
+          { value: '246', unit: 'kg CO₂e/m²', label: L('Carbono embebido', 'Embodied carbon'), note: L('Clase A', 'Class A') },
+          { value: '49', unit: '%', label: L('Energía de uso', 'Operational energy'), note: L('del total del ciclo de vida', 'of the whole life cycle') },
+          { value: '37', unit: '%', label: L('Circularidad', 'Circularity'), note: L('Entrada de recursos y recuperación', 'Resource input and recovery') },
+        ],
+        source: 'One Click LCA',
       },
     ],
     credits: L(
