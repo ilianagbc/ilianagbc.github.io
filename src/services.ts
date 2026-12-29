@@ -118,7 +118,7 @@ export const SERVICES: Service[] = [
       { lead: L('Trazabilidad', 'Traceability'), rest: L('de DAP / EPD', 'of EPDs') },
     ],
     appliesTo: ['BREEAM Mat 01', 'LEED Building Life-Cycle Impact Reduction', 'Level(s)'],
-    image: 'images/proyectos/atom-modulo.jpg',
-    imageAlt: L('Módulo prefabricado de madera ATOM Modular', 'ATOM Modular prefabricated timber module'),
+    image: 'images/web/obra-madera.jpg',
+    imageAlt: L('Edificio de madera en obra con vigas y bloques de materiales naturales', 'Timber building under construction with beams and natural-material blocks'),
   },
 ];
