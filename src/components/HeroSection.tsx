@@ -25,7 +25,7 @@ const SLIDES: HeroSlide[] = [
   },
   {
     word: { es: 'Verificar', en: 'Verify' },
-    caption: { es: 'Créditos de energía para LEED, BREEAM, WELL y Passivhaus', en: 'Energy credits for LEED, BREEAM, WELL and Passivhaus' },
+    caption: { es: 'Créditos de energía para LEED, BREEAM y WELL', en: 'Energy credits for LEED, BREEAM and WELL' },
     image: 'images/proyectos/vuel-interior.jpg',
     alt: { es: 'Casa VUEL: salón, comedor y cocina con lucernarios y madera', en: 'Casa VUEL: living, dining and kitchen with rooflights and timber' },
     position: '50% 50%',

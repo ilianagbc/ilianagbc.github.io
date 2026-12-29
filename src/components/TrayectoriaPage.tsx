@@ -114,7 +114,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
           </h2>
 
           <div className="mt-14 lg:mt-20 grid md:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
-            {VALUES.map((val) => (
+            {VALUES.map((val) => val.detail ? (
               <button
                 key={val.id}
                 type="button"
@@ -127,6 +127,11 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   {lang === 'es' ? 'Ver detalle' : 'See details'} <Plus className="w-4 h-4" />
                 </span>
               </button>
+            ) : (
+              <div key={val.id} className="bg-white/85 backdrop-blur-sm p-8 lg:p-10 min-h-[300px]">
+                <h3 className="text-2xl lg:text-3xl font-normal leading-snug">{val.title[lang]}</h3>
+                <p className="mt-4 text-ink-muted leading-relaxed">{val.shortDesc[lang]}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -158,11 +163,11 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
             </h3>
 
             <p className="text-[15px] text-ink leading-relaxed mb-5">
-              {selectedModalValue.detail[lang]}
+              {selectedModalValue.detail?.[lang]}
             </p>
 
             <div className="pt-4 border-t border-rule text-sm text-emerald">
-              {selectedModalValue.highlight[lang]}
+              {selectedModalValue.highlight?.[lang]}
             </div>
           </div>
         </div>

@@ -30,12 +30,12 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     benefits: {
       es: [
         'Simulación paramétrica de envolventes y protecciones solares en anteproyecto.',
-        'Estudios de iluminación natural (Radiance) y ventilación pasiva o CFD.',
+        'Estudios de iluminación natural y ventilación pasiva o CFD.',
         'Evidencias justificativas para cumplimiento de CTE y sellos ambientales.'
       ],
       en: [
         'Parametric envelope and solar shading simulation at conceptual design stage.',
-        'Daylight studies (Radiance) and natural ventilation or CFD models.',
+        'Daylight studies and natural ventilation or CFD models.',
         'Substantiating technical evidence for building codes and environmental certifications.'
       ]
     },
@@ -131,8 +131,9 @@ export interface ValueCard {
   id: string;
   title: LocalizedString;
   shortDesc: LocalizedString;
-  detail: LocalizedString;
-  highlight: LocalizedString;
+  /** Without a detail, the card is plain text and opens nothing. */
+  detail?: LocalizedString;
+  highlight?: LocalizedString;
 }
 
 export const VALUES: ValueCard[] = [
@@ -143,16 +144,8 @@ export const VALUES: ValueCard[] = [
       en: 'Fast Delivery'
     },
     shortDesc: {
-      es: 'Agilidad en los plazos con máxima calidad asegurada mediante IA y automatización.',
-      en: 'Agile turnaround times with guaranteed high quality through AI and automated workflows.'
-    },
-    detail: {
-      es: 'Mi metodología integra herramientas de IA como Claude Pro, Gemini Plus y NotebookLM, combinadas con la automatización de flujos técnicos, lo que permite optimizar y acelerar drásticamente los plazos de entrega garantizando el máximo rigor normativo y físico.',
-      en: 'My methodology integrates AI tools such as Claude Pro, Gemini Plus and NotebookLM, combined with technical workflow automation, drastically accelerating delivery times while ensuring maximum physical and regulatory rigor.'
-    },
-    highlight: {
-      es: 'Claude Pro, Gemini Plus y NotebookLM',
-      en: 'Claude Pro, Gemini Plus and NotebookLM'
+      es: 'Soy eficiente y estoy comprometida con los plazos de entrega.',
+      en: 'I work efficiently and I am committed to delivery deadlines.'
     }
   },
   {
@@ -332,9 +325,7 @@ export interface IndustryBadge {
 
 export const INDUSTRY_BADGES: IndustryBadge[] = [
   { name: 'EnergyPlus', category: '', description: 'Motor de cálculo dinámico DOE', descriptionEn: 'DOE dynamic simulation engine' },
-  { name: 'Radiance', category: '', description: 'Simulación de luz natural y sDA', descriptionEn: 'Daylight simulation and sDA' },
   { name: 'DesignBuilder', category: '', description: 'Interfaz gráfica de simulación térmica', descriptionEn: 'Thermal simulation interface' },
-  { name: 'TeKton 3D', category: '', description: 'Cálculo y justificación CTE DB-HE', descriptionEn: 'CTE DB-HE calculation and compliance' },
   { name: 'CYPETHERM HE Plus', category: '', description: 'Certificación oficial CTE y CEE', descriptionEn: 'Official CTE compliance and EPC' },
   { name: 'AutoCAD', category: '', description: 'Diseño arquitectónico y detalle BIM/CAD', descriptionEn: 'Architectural design and BIM/CAD detailing' },
   { name: 'Rhino 3D', category: '', description: 'Modelado 3D de geometrías complejas', descriptionEn: '3D modelling of complex geometry' },
