@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Language } from '../content';
 import { SERVICES } from '../services';
 import { Backdrop } from './Backdrop';
@@ -12,6 +12,29 @@ interface ServicesPageProps {
 }
 
 const base = import.meta.env.BASE_URL;
+
+/** Black and white; takes its colour on hover or, on touch screens, while it crosses the middle of the screen. */
+const ServicePhoto: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
+  const ref = useRef<HTMLImageElement>(null);
+  const [centred, setCentred] = useState(false);
+
+  useEffect(() => {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => setCentred(entry.isIntersecting), { rootMargin: '-40% 0px -40% 0px' });
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className={`w-full h-full object-cover group-hover:grayscale-0 transition-[filter] duration-700 ${centred ? 'grayscale-0' : 'grayscale'}`}
+    />
+  );
+};
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, onSelectServiceForQuote }) => {
   const requestQuote = (serviceName: string) => {
@@ -44,21 +67,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, on
           <article key={s.id} id={s.id} className="py-14 lg:py-20 border-b border-rule grid md:grid-cols-12 gap-8 lg:gap-14">
             <figure className="md:col-span-4 lg:col-span-3 group">
               <div className="relative aspect-[4/5] overflow-hidden bg-mist">
-                <img
-                  src={`${base}${s.image}`}
-                  alt={s.imageAlt[lang]}
-                  loading="lazy"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700"
-                />
-                {s.hoverImage && (
-                  <img
-                    src={`${base}${s.hoverImage}`}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                  />
-                )}
+                <ServicePhoto src={`${base}${s.image}`} alt={s.imageAlt[lang]} />
               </div>
               {s.credit && (
                 <figcaption className="mt-2 text-xs text-ink-muted">

@@ -43,7 +43,7 @@ export const LineChart: React.FC<{ chart: ProjectLineChart; lang: Language }> = 
           {chart.band && (
             <>
               <rect x={m.left} width={width - m.left - m.right} y={y(chart.band.to)} height={y(chart.band.from) - y(chart.band.to)} fill="var(--color-mist)" />
-              <text x={width - m.right} y={y(chart.band.to) - 8} textAnchor="end" fill="var(--color-ink-muted)">{chart.band.label[lang]}</text>
+              <text x={chart.band.labelBelow ? m.left : width - m.right} y={chart.band.labelBelow ? y(chart.band.from) + 18 : y(chart.band.to) - 8} textAnchor={chart.band.labelBelow ? 'start' : 'end'} fill="var(--color-ink-muted)">{chart.band.label[lang]}</text>
             </>
           )}
           {chart.yTicks.map((t, i) => (

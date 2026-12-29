@@ -21,8 +21,6 @@ export interface Service {
   imageAlt: LocalizedString;
   /** Attribution for third-party photos. */
   credit?: string;
-  /** Shown on hover instead of revealing the photo's own colour. */
-  hoverImage?: string;
 }
 
 const L = (es: string, en: string): LocalizedString => ({ es, en });
@@ -82,9 +80,8 @@ export const SERVICES: Service[] = [
       { lead: L('Ahorro, CAPEX y OPEX', 'Savings, CAPEX and OPEX'), rest: L('y periodo de retorno', 'and payback') },
     ],
     appliesTo: ['BREEAM En Uso / Rehabilitación', 'LEED O+M', 'EnerPHit', L('Ayudas y subvenciones', 'Grants and subsidies')],
-    image: 'images/web/maqueta-barcelona-detalle.jpg',
-    hoverImage: 'images/web/maqueta-barcelona-color.jpg',
-    imageAlt: L('Maqueta urbana de Barcelona', 'Urban model of Barcelona'),
+    image: 'images/web/maqueta-eixample.jpg',
+    imageAlt: L('Maqueta del Eixample de Barcelona con la Sagrada Família', 'Model of Barcelona’s Eixample with the Sagrada Família'),
   },
   {
     id: 'renovables',
