@@ -8,6 +8,13 @@ export interface ServicePoint {
   rest: LocalizedString;
 }
 
+/** A way the service changes with the kind of project. */
+export interface ServiceVariant {
+  name: LocalizedString;
+  schemes: LocalizedString;
+  text: LocalizedString;
+}
+
 export interface Service {
   id: string;
   symbol: ServiceSymbol;
@@ -15,6 +22,7 @@ export interface Service {
   phase: LocalizedString;
   description: LocalizedString;
   points: ServicePoint[];
+  variants?: { title: LocalizedString; items: ServiceVariant[] };
   /** Standards and credits the service covers (plain strings are the same in both languages). */
   appliesTo: Array<string | LocalizedString>;
   image: string;
@@ -53,8 +61,8 @@ export const SERVICES: Service[] = [
     name: L('Certificación internacional: créditos de energía', 'International certification: energy credits'),
     phase: L('Proyecto y fin de obra', 'Design and completion'),
     description: L(
-      'Simulación para LEED, BREEAM y WELL, centrada en los créditos de energía que más puntúan. Cada modelo se construye para asegurar créditos.',
-      'Simulation for LEED, BREEAM and WELL, focused on the energy credits that score the most. Each model is built to secure credits.',
+      'Simulación para LEED, BREEAM y WELL, centrada en los créditos de energía que más puntúan. Cada modelo se construye para asegurar créditos. El sistema de certificación y el alcance del modelo cambian según qué parte del edificio está en tus manos, así que lo primero es definir qué se certifica y qué créditos son alcanzables.',
+      'Simulation for LEED, BREEAM and WELL, focused on the energy credits that score the most. Each model is built to secure credits. The rating system and the scope of the model depend on which part of the building is in your hands, so the first step is to define what is being certified and which credits are within reach.',
     ),
     points: [
       { lead: L('Modelización energética', 'Energy modelling'), rest: L('para los créditos clave', 'for the key credits') },
@@ -62,6 +70,43 @@ export const SERVICES: Service[] = [
       { lead: L('CFD', 'CFD'), rest: L('de flujo de aire y ventilación natural', 'of airflow and natural ventilation') },
       { lead: L('Documentación', 'Documentation'), rest: L('lista para el assessor', 'ready for the assessor') },
     ],
+    variants: {
+      title: L('Según el tipo de proyecto', 'By type of project'),
+      items: [
+        {
+          name: L('Nueva construcción', 'New construction'),
+          schemes: L('LEED BD+C New Construction, BREEAM Nueva Construcción, WELL', 'LEED BD+C New Construction, BREEAM New Construction, WELL'),
+          text: L(
+            'Se certifica el edificio completo. El modelo incluye envolvente, climatización, iluminación y renovables, y se compara con un edificio de referencia. Cuanto antes se empieza, más margen hay: orientación, huecos y protecciones solares todavía se pueden cambiar.',
+            'The whole building is certified. The model covers envelope, HVAC, lighting and renewables, and is compared with a reference building. The earlier it starts, the more room there is: orientation, openings and solar shading can still change.',
+          ),
+        },
+        {
+          name: L('Core & Shell', 'Core & Shell'),
+          schemes: L('LEED BD+C Core and Shell, BREEAM Shell and Core, WELL Core', 'LEED BD+C Core and Shell, BREEAM Shell and Core, WELL Core'),
+          text: L(
+            'Para promotores que entregan el edificio sin acabar los espacios de alquiler. Se certifican la envolvente, las zonas comunes y las instalaciones centrales; las zonas de los inquilinos se simulan con hipótesis de uso justificadas. Deja el camino preparado para que cada inquilino certifique después su interior.',
+            'For developers who hand over the building with the tenant spaces unfinished. The envelope, common areas and central systems are certified; tenant areas are simulated with justified assumptions of use. It paves the way for each tenant to certify their own interior later.',
+          ),
+        },
+        {
+          name: L('Diseño interior', 'Interior design'),
+          schemes: L('LEED ID+C, BREEAM Fit-Out, WELL', 'LEED ID+C, BREEAM Fit-Out, WELL'),
+          text: L(
+            'Para oficinas, locales y hoteles que se implantan en un edificio existente. La envolvente viene dada, así que los créditos se ganan en iluminación, equipos, climatización de la zona, luz natural y confort térmico de las personas.',
+            'For offices, retail and hotels fitting out space in an existing building. The envelope is a given, so credits are earned through lighting, equipment, local HVAC, daylight and occupants’ thermal comfort.',
+          ),
+        },
+        {
+          name: L('Edificios en uso', 'Buildings in use'),
+          schemes: L('LEED O+M, BREEAM En Uso', 'LEED O+M, BREEAM In-Use'),
+          text: L(
+            'Se certifica cómo funciona el edificio, con consumos reales. La simulación sirve para detectar desviaciones y decidir qué mejoras suman más puntos.',
+            'What is certified is how the building performs, based on real consumption. Simulation helps to spot deviations and decide which improvements earn the most points.',
+          ),
+        },
+      ],
+    },
     appliesTo: ['LEED v4.1 / v5 Optimize Energy Performance', 'BREEAM Ene 01, Hea 04', 'WELL T01, A06'],
     image: 'images/web/atrio-oficinas.jpg',
     imageAlt: L('Atrio de oficinas con lucernario', 'Office atrium with rooflight'),

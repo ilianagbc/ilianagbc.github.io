@@ -134,7 +134,7 @@ const ProjectDetail: React.FC<{
       {project.sections.map((s, i) => s.kpis ? (
         <KpiBand key={i} kpis={s.kpis} lang={lang} title={s.heading[lang]} source={s.source} />
       ) : (
-        <section key={i} className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 ${s.results ? 'py-14 lg:py-16' : 'py-16 lg:py-24 border-b border-rule'}`}>
+        <section key={i} className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 lg:py-24 border-b border-rule`}>
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <h2 className="text-3xl sm:text-4xl font-normal leading-[1.1]">{s.heading[lang]}</h2>
@@ -152,9 +152,9 @@ const ProjectDetail: React.FC<{
           </div>
 
           {s.images && s.images.length > 0 && (
-            <div className={`mt-12 grid gap-6 ${s.images.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+            <div className={`mt-12 grid gap-6 ${s.images.length === 2 ? 'sm:grid-cols-2' : s.images.length === 5 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
               {s.images.map((img, j) => (
-                <figure key={j} className={s.images!.length % 2 === 1 && j === 0 && s.images!.length > 3 ? 'sm:col-span-2 lg:col-span-3' : ''}>
+                <figure key={j} className={s.images!.length % 2 === 1 && j === 0 && s.images!.length > 3 ? 'sm:col-span-2 lg:col-span-full' : ''}>
                   <button type="button" onClick={() => setZoom(img)} className={`block w-full aspect-[3/2] overflow-hidden cursor-zoom-in ${img.contain ? 'bg-white border border-rule' : 'bg-mist'}`} aria-label={img.caption[lang]}>
                     <img src={`${base}${img.src}`} alt={img.caption[lang]} loading="lazy" className={`w-full h-full ${img.contain ? 'object-contain p-2' : 'object-cover'}`} />
                   </button>
@@ -165,7 +165,7 @@ const ProjectDetail: React.FC<{
           )}
 
           {s.results && (
-            <div className="mt-10 grid md:grid-cols-2 gap-x-10 gap-y-12">
+            <div className="mt-16 grid md:grid-cols-2 gap-x-10 gap-y-12">
               {s.results.map((r, j) => (
                 <figure key={j} className="min-w-0 border-t border-ink pt-5">
                   <figcaption>

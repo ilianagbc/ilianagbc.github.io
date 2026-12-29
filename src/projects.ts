@@ -131,10 +131,6 @@ export const PROJECTS: Project[] = [
           { src: 'images/proyectos/vuel-ventilacion-nocturna.jpg', caption: L('Ventilación nocturna controlada por temperatura', 'Temperature-controlled night ventilation') , contain: true },
           { src: 'images/proyectos/vuel-colchon-termico.jpg', caption: L('La galería como colchón térmico', 'The gallery as a thermal buffer') , contain: true },
         ],
-      },
-      {
-        heading: L('Resultados', 'Results'),
-        blocks: [],
         // Curves traced from the MATLAB figures of the project portfolio (≈ ±0.5 °C).
         results: [
           {
