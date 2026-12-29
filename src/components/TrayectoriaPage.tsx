@@ -41,7 +41,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                 </span>
               </div>
               <img
-                src={`${import.meta.env.BASE_URL}images/web/iliana.jpg`}
+                src={`${import.meta.env.BASE_URL}images/web/iliana-retrato.jpg`}
                 alt="Iliana, Elirbea"
                 width={800}
                 height={800}
@@ -56,7 +56,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   {lang === 'es' ? 'Sobre mí, Iliana' : 'About me, Iliana'}
                 </h1>
                 <img
-                  src={`${import.meta.env.BASE_URL}images/web/iliana.jpg`}
+                  src={`${import.meta.env.BASE_URL}images/web/iliana-retrato.jpg`}
                   alt="Iliana, Elirbea"
                   width={800}
                   height={800}
