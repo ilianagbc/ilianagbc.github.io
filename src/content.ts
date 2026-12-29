@@ -147,12 +147,12 @@ export const VALUES: ValueCard[] = [
       en: 'I work efficiently and I am committed to delivery deadlines.'
     },
     detail: {
-      es: 'Tengo automatizados los procesos repetitivos de cada proyecto: la preparación de modelos, el tratamiento de resultados y la generación de gráficos e informes. Así aseguro el plazo acordado y dedico el tiempo a lo importante: analizar, revisar y proponer mejoras.',
-      en: 'I have automated the repetitive processes in every project: model preparation, results processing, and the production of charts and reports. This secures the agreed deadline and leaves the time for what matters: analysing, reviewing and proposing improvements.'
+      es: 'Las tareas de menor valor están automatizadas; las que de verdad aportan al proyecto las hago yo. Así aseguro los plazos y dedico el tiempo al análisis, al criterio técnico y a la calidad de cada entrega.',
+      en: 'Lower-value tasks are automated; the ones that truly add to the project I do myself. This secures deadlines and leaves the time for analysis, technical judgement and the quality of every delivery.'
     },
     highlight: {
-      es: 'Procesos automatizados, Plazos acordados, Revisión técnica',
-      en: 'Automated processes, Agreed deadlines, Technical review'
+      es: 'Eficiencia, Plazos asegurados, Criterio técnico',
+      en: 'Efficiency, Secured deadlines, Technical judgement'
     }
   },
   {

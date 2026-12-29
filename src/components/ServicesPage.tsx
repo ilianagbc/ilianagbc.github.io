@@ -74,7 +74,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, on
               <h2 className="mt-6 text-3xl sm:text-4xl font-normal leading-[1.1]">{s.name[lang]}</h2>
               <p className="mt-2 text-ink-muted">{s.phase[lang]}</p>
 
-              <p className="mt-6 text-[17px] leading-relaxed">{s.description[lang]}</p>
+              <p className="mt-6 text-[17px] leading-relaxed">
+                {s.description[lang].split('**').map((part, i) => (i % 2 ? <strong key={i} className="font-semibold">{part}</strong> : part))}
+              </p>
 
               <ul className="mt-8 grid sm:grid-cols-2 gap-x-10 gap-y-3 text-[15px]">
                 {s.points.map((p, i) => (

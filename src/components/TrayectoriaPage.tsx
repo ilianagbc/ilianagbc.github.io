@@ -51,9 +51,9 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                 <img
                   src={`${import.meta.env.BASE_URL}images/web/iliana.jpg`}
                   alt="Iliana, Elirbea"
-                  width={480}
-                  height={480}
-                  className="w-24 h-24 sm:w-36 sm:h-36 rounded-full object-cover shrink-0"
+                  width={800}
+                  height={800}
+                  className="w-36 h-36 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full object-cover shrink-0"
                 />
               </div>
 
