@@ -88,23 +88,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, on
                 ))}
               </ul>
 
-              {s.variants && (
-                <div className="mt-12">
-                  <h3 className="text-xl font-medium">{s.variants.title[lang]}</h3>
-                  <dl className="mt-5 border-t border-ink divide-y divide-rule">
-                    {s.variants.items.map((v, i) => (
-                      <div key={i} className="py-6 grid sm:grid-cols-[200px_1fr] gap-x-10 gap-y-2">
-                        <dt className="text-lg leading-snug">{v.name[lang]}</dt>
-                        <dd>
-                          <p className="text-[15px] leading-relaxed">{v.text[lang]}</p>
-                          <p className="mt-2 text-sm text-ink-muted">{v.schemes[lang]}</p>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              )}
-
               <p className="mt-8 pt-5 border-t border-rule text-sm text-ink-muted">
                 <span className="text-ink">{lang === 'es' ? 'Aplicable a' : 'Applies to'}:</span>{' '}
                 {s.appliesTo.map((a) => (typeof a === 'string' ? a : a[lang])).join('; ')}

@@ -44,9 +44,18 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
 
             {/* Right Column: Monograph Biography (8 cols) */}
             <div className="lg:col-span-8 space-y-6">
-              <h1 className="font-display text-3xl sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
-                {lang === 'es' ? 'Sobre mí, Iliana' : 'About me, Iliana'}
-              </h1>
+              <div className="flex items-center justify-between gap-6">
+                <h1 className="font-display text-3xl sm:text-5xl font-medium text-pine tracking-[-0.03em] leading-[1.08]">
+                  {lang === 'es' ? 'Sobre mí, Iliana' : 'About me, Iliana'}
+                </h1>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/web/iliana.jpg`}
+                  alt="Iliana, Elirbea"
+                  width={480}
+                  height={480}
+                  className="w-24 h-24 sm:w-36 sm:h-36 rounded-full object-cover shrink-0"
+                />
+              </div>
 
               <div className="text-[15px] sm:text-base text-ink space-y-4 leading-[1.72] max-w-[66ch]">
                 <p>
@@ -114,7 +123,7 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
           </h2>
 
           <div className="mt-14 lg:mt-20 grid md:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
-            {VALUES.map((val) => val.detail ? (
+            {VALUES.map((val) => (
               <button
                 key={val.id}
                 type="button"
@@ -127,11 +136,6 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
                   {lang === 'es' ? 'Ver detalle' : 'See details'} <Plus className="w-4 h-4" />
                 </span>
               </button>
-            ) : (
-              <div key={val.id} className="bg-white/85 backdrop-blur-sm p-8 lg:p-10 min-h-[300px]">
-                <h3 className="text-2xl lg:text-3xl font-normal leading-snug">{val.title[lang]}</h3>
-                <p className="mt-4 text-ink-muted leading-relaxed">{val.shortDesc[lang]}</p>
-              </div>
             ))}
           </div>
         </div>
@@ -163,11 +167,11 @@ export const TrayectoriaPage: React.FC<TrayectoriaPageProps> = ({ lang }) => {
             </h3>
 
             <p className="text-[15px] text-ink leading-relaxed mb-5">
-              {selectedModalValue.detail?.[lang]}
+              {selectedModalValue.detail[lang]}
             </p>
 
             <div className="pt-4 border-t border-rule text-sm text-emerald">
-              {selectedModalValue.highlight?.[lang]}
+              {selectedModalValue.highlight[lang]}
             </div>
           </div>
         </div>

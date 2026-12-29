@@ -131,9 +131,8 @@ export interface ValueCard {
   id: string;
   title: LocalizedString;
   shortDesc: LocalizedString;
-  /** Without a detail, the card is plain text and opens nothing. */
-  detail?: LocalizedString;
-  highlight?: LocalizedString;
+  detail: LocalizedString;
+  highlight: LocalizedString;
 }
 
 export const VALUES: ValueCard[] = [
@@ -146,6 +145,14 @@ export const VALUES: ValueCard[] = [
     shortDesc: {
       es: 'Soy eficiente y estoy comprometida con los plazos de entrega.',
       en: 'I work efficiently and I am committed to delivery deadlines.'
+    },
+    detail: {
+      es: 'Tengo automatizados los procesos repetitivos de cada proyecto: la preparación de modelos, el tratamiento de resultados y la generación de gráficos e informes. Así aseguro el plazo acordado y dedico el tiempo a lo importante: analizar, revisar y proponer mejoras.',
+      en: 'I have automated the repetitive processes in every project: model preparation, results processing, and the production of charts and reports. This secures the agreed deadline and leaves the time for what matters: analysing, reviewing and proposing improvements.'
+    },
+    highlight: {
+      es: 'Procesos automatizados, Plazos acordados, Revisión técnica',
+      en: 'Automated processes, Agreed deadlines, Technical review'
     }
   },
   {
