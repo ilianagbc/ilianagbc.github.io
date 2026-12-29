@@ -23,7 +23,6 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
             <button
               onClick={() => {
                 onNavigate('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="inline-flex items-center text-left cursor-pointer rounded-none"
             >
@@ -73,7 +72,6 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
                 <button
                   onClick={() => {
                     onNavigate('servicios');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
@@ -84,7 +82,6 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
                 <button
                   onClick={() => {
                     onNavigate('trayectoria');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
@@ -95,7 +92,6 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
                 <button
                   onClick={() => {
                     onNavigate('proyectos');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
@@ -106,7 +102,6 @@ export const FooterBanner: React.FC<FooterBannerProps> = ({ lang, onNavigate }) 
                 <button
                   onClick={() => {
                     onNavigate('contacto');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >

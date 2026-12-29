@@ -336,7 +336,11 @@ export const INDUSTRY_BADGES: IndustryBadge[] = [
   { name: 'DesignBuilder', category: '', description: 'Interfaz gráfica de simulación térmica', descriptionEn: 'Thermal simulation interface' },
   { name: 'TeKton 3D', category: '', description: 'Cálculo y justificación CTE DB-HE', descriptionEn: 'CTE DB-HE calculation and compliance' },
   { name: 'CYPETHERM HE Plus', category: '', description: 'Certificación oficial CTE y CEE', descriptionEn: 'Official CTE compliance and EPC' },
-  { name: 'AutoCAD', category: '', description: 'Diseño arquitectónico y detalle BIM/CAD', descriptionEn: 'Architectural design and BIM/CAD detailing' }
+  { name: 'AutoCAD', category: '', description: 'Diseño arquitectónico y detalle BIM/CAD', descriptionEn: 'Architectural design and BIM/CAD detailing' },
+  { name: 'Rhino 3D', category: '', description: 'Modelado 3D de geometrías complejas', descriptionEn: '3D modelling of complex geometry' },
+  { name: 'Grasshopper', category: '', description: 'Diseño paramétrico y optimización', descriptionEn: 'Parametric design and optimisation' },
+  { name: 'MATLAB', category: '', description: 'Análisis de datos y gráficos de resultados', descriptionEn: 'Data analysis and results plotting' },
+  { name: 'One Click LCA', category: '', description: 'Análisis de ciclo de vida y huella de carbono', descriptionEn: 'Life cycle assessment and carbon footprint' }
 ];
 
 export interface FaqItem {

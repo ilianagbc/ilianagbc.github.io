@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Language } from './content';
 import { Header, PageId } from './components/Header';
 import { FooterBanner } from './components/FooterBanner';
@@ -14,11 +14,19 @@ export default function App() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [projectId, setProjectId] = useState<string | null>(null);
 
-  // Smooth scroll to top on page change
+  const [visit, setVisit] = useState(0);
+
+  // Every navigation lands at the very top. It runs once the new page is in the
+  // DOM and jumps instantly: a smooth scroll started from the old page gets cut
+  // short on phones when the content is swapped, leaving you near the bottom.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [visit]);
+
   const handleNavigate = (page: PageId) => {
     setActivePage(page);
     setProjectId(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setVisit((v) => v + 1);
   };
 
   // Helper when selecting a service from card or methodology
@@ -26,8 +34,7 @@ export default function App() {
     setSelectedServices(prev =>
       prev.includes(serviceName) ? prev : [...prev, serviceName]
     );
-    setActivePage('contacto');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    handleNavigate('contacto');
   };
 
   const toggleService = (name: string) => {
@@ -79,7 +86,7 @@ export default function App() {
             projectId={projectId}
             onOpenProject={(id) => {
               setProjectId(id);
-              window.scrollTo({ top: 0 });
+              setVisit((v) => v + 1);
             }}
           />
         )}

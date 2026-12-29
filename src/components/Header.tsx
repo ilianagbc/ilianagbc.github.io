@@ -41,7 +41,6 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, lang, on
   const go = (page: PageId) => {
     setOpen(false);
     onNavigate(page);
-    window.scrollTo({ top: 0 });
   };
 
   return (

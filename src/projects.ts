@@ -18,6 +18,16 @@ export interface ProjectImage {
   caption: LocalizedString;
   /** Show the whole image (drawings, charts) instead of filling the frame. */
   contain?: boolean;
+  /** Dense chart: larger thumbnail, and pannable at reading size when zoomed on a phone. */
+  chart?: boolean;
+}
+
+export interface ProjectBarChart {
+  title: LocalizedString;
+  unit: LocalizedString;
+  decimals: number;
+  bars: Array<{ label: LocalizedString; value: number }>;
+  note?: LocalizedString;
 }
 
 export interface ProjectBlock {
@@ -36,7 +46,7 @@ export interface Project {
   intro: LocalizedString;
   facts: ProjectFact[];
   kpis: ProjectKpi[];
-  sections: Array<{ heading: LocalizedString; blocks: ProjectBlock[]; images?: ProjectImage[] }>;
+  sections: Array<{ heading: LocalizedString; blocks: ProjectBlock[]; imagesTitle?: LocalizedString; images?: ProjectImage[]; charts?: ProjectBarChart[] }>;
   credits?: LocalizedString;
 }
 
@@ -64,7 +74,7 @@ export const PROJECTS: Project[] = [
       { label: L('Ocupación', 'Occupancy'), value: L('4 personas', '4 people') },
       { label: L('Plantas', 'Storeys'), value: L('2', '2') },
       { label: L('Simulación', 'Simulation'), value: L('Anual, 8.760 h', 'Annual, 8,760 h') },
-      { label: L('Herramienta', 'Tool'), value: L('DesignBuilder v2025.1.1', 'DesignBuilder v2025.1.1') },
+      { label: L('Herramienta', 'Tool'), value: L('DesignBuilder v2025.1.1, MATLAB, One Click LCA', 'DesignBuilder v2025.1.1, MATLAB, One Click LCA') },
     ],
     kpis: [
       { value: '3,12', unit: 'kWh/m²a', label: L('Demanda de calefacción', 'Heating demand'), note: L('Passivhaus Classic ≤ 15', 'Passivhaus Classic ≤ 15') },
@@ -128,6 +138,69 @@ export const PROJECTS: Project[] = [
             text: L(
               'Consumo anual de 6.233 kWh. La fotovoltaica genera 4.428 kWh/año, de los que se autoconsumen 2.347 kWh (cobertura del 37,7 % de la demanda). Se importan 3.885 kWh y quedan 2.080 kWh de excedente.',
               'Annual consumption of 6,233 kWh. PV generates 4,428 kWh/yr, of which 2,347 kWh are self-consumed (37.7 % of demand). 3,885 kWh are imported and 2,080 kWh are surplus.',
+            ),
+          },
+        ],
+        imagesTitle: L('Gráficos de resultados, MATLAB', 'Results charts, MATLAB'),
+        images: [
+          { src: 'images/proyectos/vuel-matlab-co2.jpg', caption: L('CO₂ y ventilación mecánica por estancia, semana de control (8–14 de diciembre)', 'CO₂ and mechanical ventilation by room, control week (8–14 December)'), contain: true, chart: true },
+          { src: 'images/proyectos/vuel-matlab-temperatura-humedad.jpg', caption: L('Temperatura y humedad relativa a lo largo del año', 'Temperature and relative humidity over the year'), contain: true, chart: true },
+          { src: 'images/proyectos/vuel-matlab-solsticio-verano.jpg', caption: L('Solsticio de verano, 21 de junio: temperatura operativa, ocupación y refrigeración', 'Summer solstice, 21 June: operative temperature, occupancy and cooling'), contain: true, chart: true },
+          { src: 'images/proyectos/vuel-matlab-solsticio-invierno.jpg', caption: L('Solsticio de invierno, 21 de diciembre: temperatura operativa, ocupación y calefacción', 'Winter solstice, 21 December: operative temperature, occupancy and heating'), contain: true, chart: true },
+          { src: 'images/proyectos/vuel-matlab-proteccion-solar.jpg', caption: L('Protección solar y apertura de ventanas en los dormitorios, año completo', 'Solar shading and window opening in the bedrooms, full year'), contain: true, chart: true },
+          { src: 'images/proyectos/vuel-matlab-galeria-salon.jpg', caption: L('Galería conectada al salón-comedor-cocina, tres días de invierno', 'Gallery connected to the living, dining and kitchen area, three winter days'), contain: true, chart: true },
+        ],
+      },
+      {
+        heading: L('Huella de carbono: One Click LCA', 'Carbon footprint: One Click LCA'),
+        blocks: [
+          {
+            title: L('Ciclo de vida completo', 'Whole life cycle'),
+            text: L(
+              '580 kg CO₂e/m², 139 t CO₂e en 60 años, según EN 15978 y la metodología Level(s).',
+              '580 kg CO₂e/m², 139 t CO₂e over 60 years, following EN 15978 and the Level(s) methodology.',
+            ),
+          },
+          {
+            title: L('Carbono embebido y circularidad', 'Embodied carbon and circularity'),
+            text: L(
+              'Carbono embebido de 246 kg CO₂e/m², clase A. Circularidad global del 37 %, entre entrada de recursos y recuperación.',
+              'Embodied carbon of 246 kg CO₂e/m², class A. Overall circularity of 37 %, combining resource input and recovery.',
+            ),
+          },
+        ],
+        charts: [
+          {
+            title: L('Emisiones por fase del ciclo de vida', 'Emissions by life-cycle stage'),
+            unit: L('Toneladas de CO₂e en 60 años', 'Tonnes of CO₂e over 60 years'),
+            decimals: 2,
+            bars: [
+              { label: L('B6 Energía de uso', 'B6 Operational energy'), value: 68.1 },
+              { label: L('C1–C4 Fin de vida', 'C1–C4 End of life'), value: 55.4 },
+              { label: L('B4–B5 Sustituciones', 'B4–B5 Replacements'), value: 10.3 },
+              { label: L('A5 Construcción', 'A5 Construction'), value: 3.33 },
+              { label: L('B7 Consumo de agua', 'B7 Water use'), value: 2.15 },
+              { label: L('A4 Transporte', 'A4 Transport'), value: 0.72 },
+            ],
+            note: L(
+              'A1–A3: −0,76 t CO₂e con balance biogénico. No implica ausencia de emisiones en la fabricación de los materiales.',
+              'A1–A3: −0.76 t CO₂e with biogenic balance. This does not mean material manufacturing is emission-free.',
+            ),
+          },
+          {
+            title: L('Materiales con mayor impacto', 'Highest-impact materials'),
+            unit: L('Toneladas de CO₂e en fabricación, A1–A3', 'Tonnes of CO₂e in manufacturing, A1–A3'),
+            decimals: 1,
+            bars: [
+              { label: L('Hormigón armado', 'Reinforced concrete'), value: 9 },
+              { label: L('Acristalamiento de control solar', 'Solar-control glazing'), value: 4.2 },
+              { label: L('Paneles fotovoltaicos', 'PV panels'), value: 3.6 },
+              { label: L('Mortero de reparación', 'Repair mortar'), value: 3.1 },
+              { label: L('Madera contralaminada (CLT)', 'Cross-laminated timber (CLT)'), value: 2.8 },
+            ],
+            note: L(
+              '44,0 t CO₂e en materiales; estos cinco grupos suponen el 51,7 %.',
+              '44.0 t CO₂e in materials; these five groups account for 51.7 %.',
             ),
           },
         ],

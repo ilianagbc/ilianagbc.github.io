@@ -17,7 +17,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onNavigate, on
   const requestQuote = (serviceName: string) => {
     onSelectServiceForQuote(serviceName);
     onNavigate('contacto');
-    window.scrollTo({ top: 0 });
   };
 
   return (
